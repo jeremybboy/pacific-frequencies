@@ -1,11 +1,8 @@
 /* Private editorial photographs, with original proportions preserved in galleries. */
-.private-notice{border-left:2px solid var(--tangerine);padding:8px 12px;background:transparent;margin-bottom:24px;font:600 12px/1.45 var(--font);color:var(--accent)}
+.private-notice{border-left:2px solid var(--accent);padding:8px 12px;background:transparent;margin-bottom:24px;font:600 12px/1.45 var(--font);color:var(--accent)}
 .private-notice span{display:block;font-weight:400;letter-spacing:0;color:var(--muted);font-size:12px;margin-top:3px}
-.hero-grid:has(.lead-photo){grid-template-columns:1.42fr 1fr;gap:12px;align-items:start}
 .field-photo{margin:0;min-width:0;break-inside:avoid}
 .field-photo img{display:block;width:100%;height:auto;background:var(--soft)}
-.lead-photo img{height:clamp(220px,31vw,408px);object-fit:cover;object-position:center 50%}
-.lead-photo:nth-child(2) img{object-position:center 38%}
 .field-photo figcaption{padding:8px 0 14px;line-height:1.4}
 .field-photo figcaption strong{display:block;color:var(--ink);font-size:15px;letter-spacing:-.02em;margin-bottom:3px}
 .field-photo figcaption span{display:block;color:var(--muted);font:13px/1.45 var(--font)}
@@ -14,8 +11,8 @@
 .field-gallery{margin:12px 0 30px}
 .photo-grid{column-count:3;column-gap:18px}
 .photo-grid .field-photo{display:inline-block;width:100%;vertical-align:top;margin-bottom:12px}
-@media(max-width:760px){.photo-grid{column-count:2;column-gap:12px}.hero-grid:has(.lead-photo){grid-template-columns:1.2fr 1fr;gap:8px}.lead-photo img{height:clamp(140px,40vw,250px)}.field-photo figcaption strong{font-size:13px}.field-photo figcaption span{font-size:12px}}
-@media(max-width:480px){.private-notice{margin-bottom:16px}.hero-grid:has(.lead-photo){grid-template-columns:1.2fr 1fr}.lead-photo img{height:150px}.field-photo figcaption small{font-size:9px}.lead-photo figcaption span{font-size:11px}.photo-grid{column-gap:10px}.field-gallery{margin-bottom:18px}}
+@media(max-width:760px){.photo-grid{column-count:2;column-gap:12px}.field-photo figcaption strong{font-size:13px}.field-photo figcaption span{font-size:12px}}
+@media(max-width:480px){.private-notice{margin-bottom:16px}.field-photo figcaption small{font-size:9px}.photo-grid{column-gap:10px}.field-gallery{margin-bottom:18px}}
 @media(max-width:330px){.photo-grid{column-count:1}}
 
 .reference-story{margin:28px 0 36px;padding-top:15px;border-top:1px solid var(--line)}

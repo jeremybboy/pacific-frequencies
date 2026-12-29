@@ -5,3 +5,5 @@ The canonical archive comprises JSON entity, source, media and relationship reco
 GitHub Actions runs archive validation, generation and tests on pull requests. After a push to protected `main`, the workflow uploads the regenerated `site/index.html` and the public source index `llms.txt` to the Pages environment.
 
 The Reading Room is a curated JSON index referencing canonical source IDs, rendered in both public and local private editions. `site/` is the only public build directory. The local private photo overlay reads the ignored manifest and derivative files; it is never part of the public artifact. A rights-approved public-photo exporter should be a separate reviewed feature. The historical `scripts/seed_data.py` is not an ongoing build step.
+
+The magazine build reads `content/stories.json` and uses the first entry as the cover. Remaining stories appear in the featured grid. Stable article fragments connect the cover, credits, inline citations, publisher links and related archive entries inside the same portable page. The section index selects featured items by canonical entity ID. Local artwork placements are optional and live under ignored `private/`.

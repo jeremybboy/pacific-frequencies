@@ -25,8 +25,21 @@ class TestArchive(unittest.TestCase):
  def test_reading_room(self):
   d=load();self.assertGreaterEqual(sum(len(g['items']) for g in d['reading_room']),60)
   d['reading_room'][0]['items'][0]['source_id']='not-a-real-source';self.assertTrue(validate(d))
+ def test_editorial_story_requires_public_image_and_known_evidence(self):
+  data=load()
+  data['stories'][0]['image']='ssla-documentary'
+  data['stories'][0]['body'][0]['sources']=['unknown-editorial-source']
+  errors=validate(data)
+  self.assertTrue(any('credited public photo' in error for error in errors))
+  self.assertTrue(any('unknown source' in error for error in errors))
  def test_html(self):
   with tempfile.TemporaryDirectory() as t:
    p=Path(t)/'index.html';build(p);html=p.read_text();page=Page();page.feed(html)
    self.assertEqual(len(page.ids),len(set(page.ids)));self.assertEqual(page.h1,1);self.assertTrue(all(m.get('alt') for m in page.img));self.assertTrue(all(h[1:] in page.ids for h in page.hrefs if h.startswith('#')));self.assertIn('Future Music',html);self.assertIn('Perfect Circuit',html);self.assertIn('id="reading-room"',html);self.assertIn('https://torturetheartist.net/2026/08/30/interview-adam-rose/',html);self.assertNotIn('src="https://www.youtube',html)
+   for story in load()['stories']:
+    self.assertIn(f'story-{story["id"]}',page.ids)
+    self.assertIn(f'#story-{story["id"]}',page.hrefs)
+   self.assertLess(page.ids.index('cover'),page.ids.index('featured'))
+   self.assertLess(page.ids.index('featured'),page.ids.index('issue-contents'))
+   self.assertLess(page.ids.index('issue-contents'),page.ids.index('journey'))
 if __name__=='__main__':unittest.main()

@@ -1,0 +1,86 @@
+[
+  {
+    "id": "los-angeles-on-record",
+    "title": "Los Angeles, on record",
+    "section": "scenes",
+    "kind": "Reported feature",
+    "intro": "From the bins at Agora to the dance floor at Sunday Sessions, follow the records that give people a place to meet.",
+    "image": "skyline-image",
+    "body": [
+      {
+        "text": "In Tanzform’s interview with Agora Records, the shop describes what goes into its bins: domestic arrivals, international imports and secondhand records chosen with care. The selection gives a visitor a way into a scene through the records its participants are bringing back into circulation.",
+        "sources": ["agora-interview"]
+      },
+      {
+        "text": "Sunday Sessions brings the same physical format into a different setting. As the organizers tell Trommel, vinyl is central to a recurring Sunday gathering. The TROI documentary follows the collective and puts it in conversation with Agora and MELT.",
+        "sources": ["ssla-feature", "ssla-film"]
+      },
+      {
+        "text": "Deep Steppe offers a point of entry through listening. Its Glendale Dub release credits Krane, Miro and Adam Rose. Start there, then read Rose’s account of the punk, surf and psychedelic influences he brings to the music and of the community he wants to build around it.",
+        "sources": ["glendale", "adam-interview"]
+      }
+    ],
+    "related": ["agora", "sunday-sessions", "melt", "adam-rose"],
+    "links": [
+      {"kind": "Read", "source": "agora-interview"},
+      {"kind": "Listen", "source": "glendale"},
+      {"kind": "Watch", "source": "ssla-film"}
+    ]
+  },
+  {
+    "id": "cruising-to-low-rider",
+    "title": "A groove built for cruising",
+    "section": "culture",
+    "kind": "Archive feature",
+    "intro": "WAR’s “Low Rider” takes us from a studio jam to the car clubs the band knew in Los Angeles.",
+    "image": "lowrider-image",
+    "body": [
+      {
+        "text": "WAR traces “Low Rider” to a studio jam. The band later described the record’s connection to the Los Angeles car clubs it knew. Its account gives us two places to listen from: the room in which the band worked out the groove and the streets where the track took on a life of its own.",
+        "sources": ["war-story", "war-cruise"]
+      },
+      {
+        "text": "The Smithsonian’s lowrider history follows customized cars as expressions of community identity across the Southwest and Southern California. It also traces how lowriders became part of the visual language of West Coast hip-hop. Marc Levin’s 2007 photograph documents a separate moment at Festival de los Gente, where a lowrider bicycle carried the visual vocabulary into another form.",
+        "sources": ["lowrider-smithsonian", "lowrider-photo"]
+      },
+      {
+        "text": "On a first listen, follow the bass and percussion. Then notice how much motion they suggest while the pattern stays in place. That tension between movement and repetition is one way to hear why the record makes such a good companion for a drive.",
+        "sources": ["war-video"]
+      }
+    ],
+    "related": ["war", "low-rider", "lowrider-culture"],
+    "links": [
+      {"kind": "Listen", "source": "war-video"},
+      {"kind": "Read", "source": "cruise-night"},
+      {"kind": "Read", "source": "war-cruise"}
+    ]
+  },
+  {
+    "id": "the-drum-machine-in-the-room",
+    "title": "The drum machine in the room",
+    "section": "sound-lab",
+    "kind": "Listening essay",
+    "intro": "An Egyptian Lover warehouse soundcheck opens a route into LA machine funk, drum machines and the shops that keep hardware within reach.",
+    "image": "tr08-reference",
+    "body": [
+      {
+        "text": "The Egyptian Lover’s notes for “Everything She Wants” trace the idea to an LA warehouse soundcheck with Brian Ellis and David Zylberman. An 808 beat was already playing as they worked through the idea. The account is a useful way into the track: listen for what the drum pattern leaves open for the musicians around it.",
+        "sources": ["egyptian-story"]
+      },
+      {
+        "text": "For a present-day route into the hardware, Perfect Circuit’s Burbank showroom offers a look at instruments and effects in one room. Future Music in Highland Park is another point of entry for used instruments and repairs.",
+        "sources": ["pc-showroom", "future-music"]
+      },
+      {
+        "text": "The photographed Roland TR-08 is a later remake of the TR-808. It is a reference for the instrument family, not a photograph of the machine at that soundcheck. The Egyptian Lover’s lecture gives the artist his own space to describe his approach to the instrument.",
+        "sources": ["tr08-photo", "egyptian-lecture"]
+      }
+    ],
+    "related": ["egyptian-lover", "tr808", "perfect-circuit", "future-music"],
+    "links": [
+      {"kind": "Listen", "source": "egyptian-track"},
+      {"kind": "Watch", "source": "pc-video"},
+      {"kind": "Visit", "source": "pc-showroom"}
+    ]
+  }
+]

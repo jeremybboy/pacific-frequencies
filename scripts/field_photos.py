@@ -42,19 +42,23 @@ def load_field_photos():
     return rows
 
 
-def render_photo(row, hero=False):
+def render_photo(row, editorial=False):
     title = escape(row['title']); caption = escape(row['caption']); alt = escape(row['alt'],quote=True)
-    width,height = row['dimensions']; cls = 'field-photo' + (' lead-photo' if hero else '')
+    width,height = row['dimensions']; cls = 'field-photo'
+    if editorial:
+        cls += ' documentary-photo'
     loading = 'eager'
     credit = ('Context supplied by Harold Al Souk / private review' if row.get('caption_status') == 'owner_supplied' else
               'Supplied reference / rights pending' if row.get('story') or row.get('caption_status') == 'reference_context_pending' else
               'User-supplied collection / private review')
+    if editorial:
+        credit = (row.get('creator') or 'Photographer not confirmed') + ' · ' + credit
     context = ''.join(f'<small><a href="{escape(s["url"],quote=True)}">Context source ↗</a>: {escape(s["supports"])}</small>' for s in row.get('context_sources',[]) if s.get('url','').startswith('https://') and s.get('supports'))
     # Natural proportions are retained in editorial galleries; hero uses CSS framing only.
     return (f'<figure class="{cls}"><img class="field-image" src="{row["data_uri"]}" '
             f'alt="{alt}" width="{width}" height="{height}" loading="{loading}" decoding="auto">'
             f'<figcaption><strong>{title}</strong><span>{caption}</span>'
-            f'<small>{credit}</small>{context}</figcaption></figure>')
+            f'<small>{escape(credit)}</small>{context}</figcaption></figure>')
 
 
 def render_gallery(rows, section):
@@ -71,5 +75,7 @@ def render_reference_stories(rows, section):
     for key,title in stories:
         images = [r for r in rows if r.get('story') == key]
         if not images: continue
+        if not images:
+            continue
         out.append(f'<section class="reference-story" aria-label="{title} reference images"><div class="photo-section-label">Private reference</div><h3><a href="#{key}">{title}</a></h3><div class="photo-grid">'+''.join(render_photo(r) for r in images)+'</div></section>')
     return ''.join(out)

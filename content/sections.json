@@ -1,8 +1,8 @@
 [
- {"id":"culture","title":"Culture","intro":"Cruising, street culture, regional histories and archival materials. California contains many distinct traditions, not one monolithic sound."},
- {"id":"music","title":"Music","intro":"Listen to records, compare production choices and read the original catalog notes. The curated journey is an editorial lens, not an exhaustive canon."},
- {"id":"people","title":"People","intro":"Artists, producers, labels and their documented relationships. Geographic labels describe the connection supported by the source, not a claim about current residence."},
- {"id":"scenes","title":"Scenes","intro":"Independent record shops, electronic instrument spaces, studios, collectives and festivals. This is cultural research, not an event calendar."},
- {"id":"sound-lab","title":"Sound Lab","intro":"A study of instruments, timing, bass, dub space and the conditions that make a groove feel alive. The observations below are research questions, not genre rules."},
- {"id":"field-notes","title":"Field Notes","intro":"A personal notebook for original photographs, records, visits and studio experiments. Private photographs and unpublished experiences stay out of the public build until approved."}
+ {"id":"culture","title":"Culture","featured_entity":"lowrider-culture","intro":"Cruising, street culture, regional histories and archival materials. California contains many distinct traditions, not one monolithic sound."},
+ {"id":"music","title":"Music","featured_entity":"glendale-dub","intro":"Listen to records, compare production choices and read the original catalog notes. The curated journey is an editorial lens, not an exhaustive canon."},
+ {"id":"people","title":"People","featured_entity":"adam-rose","intro":"Artists, producers, labels and their documented relationships. Geographic labels describe the connection supported by the source, not a claim about current residence."},
+ {"id":"scenes","title":"Scenes","featured_entity":"agora","intro":"Independent record shops, electronic instrument spaces, studios, collectives and festivals. This is cultural research, not an event calendar."},
+ {"id":"sound-lab","title":"Sound Lab","featured_entity":"tr808","intro":"A study of instruments, timing, bass, dub space and the conditions that make a groove feel alive. The observations below are research questions, not genre rules."},
+ {"id":"field-notes","title":"Field Notes","index_text":"Record digging, visits and studio experiments.","intro":"A personal notebook for original photographs, records, visits and studio experiments. Private photographs and unpublished experiences stay out of the public build until approved."}
 ]

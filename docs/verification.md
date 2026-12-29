@@ -31,3 +31,9 @@ The prototype passes local structural and browser interaction gates; publication
 - An HTTP HEAD check returned 200 for 67 of 76 Reading Room and media URLs, including the Adam Rose interview and all five publisher video pages. Nine URLs returned access or connection errors with HEAD, and several were independently retrievable by browser or search index. URL checks do not establish playback.
 - The original handoff generated five expected YouTube player URLs with network requests blocked. The public edition links directly to the publishers. The Pages workflow packages only the generated HTML and public source index, with deployment gated on a push to protected `main`.
 - The typography pass loaded the bundled Instrument Sans font in both editions at 320, 390, 768 and 1440 CSS pixels. Chrome verified keyboard entry, navigation, photo decoding and horizontal fit at each width.
+
+## Magazine edition
+
+- Chrome verified both editions at 320, 390, 768 and 1440 CSS pixels. All visible and lazy-loaded photographs decoded, and the cover, feature and article photographs kept their natural proportions. The local build rendered all 52 supplied references once.
+- The cover link, contents, citation targets, related stories, archive search and Reading Room worked locally. Public articles opened with JavaScript disabled. The article media lists use publisher links, with playback outside this review.
+- Fourteen of the 18 article reference URLs returned HTTP 200 to a HEAD request. The four that rejected that request were found through the publisher page or search index.

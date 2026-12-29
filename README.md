@@ -2,7 +2,7 @@
 
 *A French musician’s exploration of California’s electronic soul.*
 
-An independent, content-first archive of LA and wider California underground electronic music, initiated by Harold Al Souk / SoukSounds. This first research edition connects historical roots, contemporary records, artists, shops, instruments and places through traceable sources.
+An independent magazine and cultural archive of Los Angeles and California electronic music by Harold Al Souk / SoukSounds. This first research edition connects historical roots, contemporary records, artists, shops, instruments and places through traceable sources.
 
 **[Open the built research edition](site/index.html)** (local browser after download; GitHub does not render repository HTML as a live page). [Reading Room data](content/reading-room.json) · [Source directory](data/sources.json). [Project status](PROJECT_STATE.md) · [Verification](docs/verification.md) · [Editorial guidelines](docs/editorial-guidelines.md) · [Media policy](docs/media-policy.md)
 
@@ -25,13 +25,13 @@ Visit <http://localhost:8000/> or open `site/index.html` directly. External link
 
 ## Local photo edition (private)
 
-If the owner-supplied `private/field-photos.json` and `private/photos/` assets are available, run `python scripts/build_site.py --with-field-photos` and open `private/preview/index.html` or serve `private/preview/` on loopback port 8001. This standalone edition embeds optimized copies, so the selected photographs work offline. The ordinary build is unchanged in scope and excludes private photos. Keep the entire `private/` directory out of Git and public hosting until the owner approves rights and captions.
+If the owner-supplied `private/field-photos.json` and `private/photos/` assets are available, run `python scripts/build_site.py --with-field-photos` and open `private/preview/index.html` or serve `private/preview/` on loopback port 8001. This standalone edition embeds the selected photographs for offline review. An optional `private/editorial-photos.json` can place supplied photos in the cover, features, and articles. The public build excludes private photos. Keep the entire `private/` directory out of Git and public hosting until the owner approves rights and captions.
 
 ## Content map
 
 - `data/entities.json`, `data/relationships.json`, `data/sources.json`, `data/media.json`: canonical evidence records.
 - `data/research-backlog.json`: every original intake lead, including unresolved names and extra instrument shops; not a factual directory.
-- `content/`: section introductions, listening route and editable Markdown notes.
+- `content/`: editorial stories and citations, section introductions, listening route and editable Markdown notes.
 - `frontend/`: responsive styles and progressive enhancement.
 - `scripts/`: validation, generation and optional external link diagnostics.
 - `site/`: generated deliverable; rebuild instead of manually editing.
