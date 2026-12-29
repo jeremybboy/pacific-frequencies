@@ -1,0 +1,71 @@
+{
+  "cover_photo": "records-on-the-road",
+  "shops": [
+    {
+      "title": "Agora Records",
+      "photo": "agora-record-bins",
+      "text": "Imports, used vinyl, and a Paris pressing in the downtown bins.",
+      "story": "at-the-agora-bins"
+    },
+    {
+      "title": "Future Music",
+      "photo": "future-music-effects",
+      "text": "Used instruments, outboard effects, and repairs in Highland Park.",
+      "entity": "future-music"
+    }
+  ],
+  "events": [
+    {
+      "title": "MELT",
+      "photo": "warehouse-load-in",
+      "text": "Inside the warehouse before the party. MELT billed Satoshi Tomiie and Ricardo Roessel in October 2025.",
+      "story": "how-melt-builds-a-room"
+    },
+    {
+      "title": "Under the Bridge",
+      "photo": "sunday-sessions-bridge-night",
+      "text": "Vinyl and red light at Sunday Sessions, with HANK, Luke, Krane, and Miro on the bill.",
+      "story": "sunday-under-the-bridge"
+    },
+    {
+      "title": "YOON Fest",
+      "photo": "yoon-lights-after-dark",
+      "text": "After dark at YOON. The announced 2027 edition heads to Sequoia National Forest.",
+      "story": "yoon-away-from-the-city"
+    }
+  ],
+  "atmosphere": ["gathering-by-the-beach", "coast-at-dusk", "luke-under-bridge-80"],
+  "artists": [
+    {"name": "Luke"},
+    {"name": "HANK", "entity": "hank"},
+    {"name": "Adam Rose", "entity": "adam-rose"},
+    {"name": "Juliet Mendoza"},
+    {"name": "Jeremy Groove", "entity": "jeremy-groove"},
+    {"name": "JustJoe"},
+    {"name": "Mungo Sound Machine", "entity": "mungo"},
+    {"name": "Lubelski", "entity": "lubelski"},
+    {"name": "Hazy Trips"},
+    {"name": "Max Colleto"},
+    {"name": "Hudl"},
+    {"name": "Harold Al Souk"},
+    {"name": "Nee Ko"},
+    {"name": "artur"},
+    {"name": "Big Sam"},
+    {"name": "Lanky"},
+    {"name": "Enzo Muro"},
+    {"name": "Ski Rivers"},
+    {"name": "Jeremy Grau"},
+    {"name": "Raamy"},
+    {"name": "$coe"},
+    {"name": "Steve Huerta"},
+    {"name": "Dylan Payne"},
+    {"name": "Ray Kash"},
+    {"name": "Deep House Dad"},
+    {"name": "Kaveh"},
+    {"name": "Gee.nu"},
+    {"name": "Krane", "entity": "krane"},
+    {"name": "Miro", "entity": "miro"},
+    {"name": "Puffie"},
+    {"name": "Jonny Sum"}
+  ]
+}

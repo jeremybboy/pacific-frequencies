@@ -34,50 +34,80 @@ def story_url(story):
     return "story-" + story["id"] + ".html"
 
 
-def editorial_photos(story, placement, local_photos, image):
-    photos = local_photos.get((placement, story["id"]))
+def article_photos(story, local_photos, image):
+    photos = local_photos.get(("articles", story["id"]))
     if photos:
         return "".join(render_photo(photo, editorial=True) for photo in photos)
     primary = [story["image"]] if story.get("image") else []
-    photo_ids = story.get("article_images", primary) if placement == "articles" else primary
-    return "".join(image(photo_id, documentary=True, eager=placement == "cover") for photo_id in photo_ids)
+    return "".join(image(photo_id, documentary=True) for photo_id in story.get("article_images", primary))
 
 
-def render_front(stories, sections, local_photos, image):
-    cover, *features = stories
-    cover_image = editorial_photos(cover, "cover", local_photos, image)
+def render_front(homepage, stories, local_photos, image):
+    cover = stories[0]
+    by_id = {story["id"]: story for story in stories}
+    cover_override = local_photos.get(("cover", cover["id"]))
+    cover_image = (
+        render_photo(cover_override[0], editorial=True) if cover_override
+        else image(homepage["cover_photo"], documentary=True, eager=True)
+    )
     listening_link = (
         f'<a class="story-action" href="{story_url(cover)}#start-listening">Hear the three records ↗</a>'
         if cover.get("listening") else ""
     )
-    featured = []
-    for story in features:
-        if not story.get("featured", True):
-            continue
-        feature_image = editorial_photos(story, "features", local_photos, image)
-        featured.append(f"""
-        <article class="feature-teaser">
-          {feature_image}
+
+    def render_card(card):
+        story_id = card.get("story")
+        local = local_photos.get(("features", story_id))
+        photograph = (
+            "".join(render_photo(photo, editorial=True) for photo in local) if local
+            else image(card["photo"], documentary=True)
+        )
+        target = story_url(by_id[story_id]) if story_id else "archive.html#" + card["entity"]
+        return f"""
+        <article class="home-card">
+          {photograph}
           <div class="teaser-copy">
-            <p class="story-label">{escape(sections[story["section"]])}</p>
-            <h3><a href="{story_url(story)}">{escape(story["title"])}</a></h3>
-            <p>{escape(story["intro"])}</p>
+            <h3><a href="{target}">{escape(card["title"])}</a></h3>
+            <p>{escape(card["text"])}</p>
           </div>
-        </article>""")
-    feature_section = f"""
-    <section class="featured-stories" id="featured">
-      <h2>Follow the scene</h2>
-      <div class="featured-grid">{"".join(featured)}</div>
-    </section>""" if featured else ""
+        </article>"""
+
+    shops = "".join(render_card(card) for card in homepage["shops"])
+    events = "".join(render_card(card) for card in homepage["events"])
+    atmosphere = "".join(image(photo_id, documentary=True) for photo_id in homepage["atmosphere"])
+    artists = []
+    for artist in homepage["artists"]:
+        name = escape(artist["name"])
+        if entity := artist.get("entity"):
+            name = f'<a href="archive.html#{entity}">{name}</a>'
+        artists.append(f"<li>{name}</li>")
+
     return f"""
     <section class="cover-story" id="cover">
       {cover_image}
       <div class="cover-copy">
-        <p class="story-label">Cover story · {escape(sections[cover["section"]])}</p>
         <h2><a href="{story_url(cover)}">{escape(cover["title"])}</a></h2>
         <p>{escape(cover["intro"])}</p>{listening_link}
       </div>
-    </section>{feature_section}"""
+    </section>
+    <div id="featured">
+      <section class="home-section" id="shops">
+        <h2>Record &amp; music shops</h2>
+        <div class="home-grid home-grid-shops">{shops}</div>
+      </section>
+      <section class="home-section" id="events">
+        <h2>Events</h2>
+        <div class="home-grid">{events}</div>
+        <div class="home-atmosphere">
+          <h3>Daylight to red light</h3>
+          <div class="home-grid">{atmosphere}</div>
+        </div>
+      </section>
+      <section class="home-section" id="artists">
+        <h2>Artists</h2>
+        <ul class="artist-index" role="list">{"".join(artists)}</ul>
+      </section>
+    </div>"""
 
 
 def render_contents(sections, entities, stories):

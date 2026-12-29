@@ -97,11 +97,28 @@ def validate(data):
    check(item.get('kind') in {'Read','Listen','Watch','Visit'} and item.get('source') in ss,f'{story_id}: invalid editorial link')
   for entity in story.get('related',[]):
    check(entity in es,f'{story_id}: unknown related entry {entity}')
+ homepage=data['homepage']
+ check(homepage.get('cover_photo') in photos,'Homepage cover must be an approved photo')
+ for section in ('shops','events'):
+  check(bool(homepage.get(section)),f'Homepage {section} is empty')
+  for card in homepage.get(section,[]):
+   check(bool(card.get('title') and card.get('text')) and card.get('photo') in photos,f'Incomplete homepage {section} card')
+   targets=('story' in card,'entity' in card)
+   check(sum(targets)==1 and (card.get('story') in stories or card.get('entity') in es),f'Invalid homepage {section} link')
+ check(bool(homepage.get('atmosphere')) and all(photo in photos for photo in homepage['atmosphere']),'Invalid homepage atmosphere photos')
+ names=set()
+ for artist in homepage.get('artists',[]):
+  name=artist.get('name','').strip().casefold()
+  check(bool(name) and name not in names,'Homepage artists require unique names')
+  names.add(name)
+  if 'entity' in artist:
+   check(es.get(artist['entity'],{}).get('type')=='artist',f'Invalid homepage artist link: {name}')
+ check(bool(names),'Homepage artist list is empty')
  leads=index(data['backlog'],'backlog')
  for row in leads.values():check(row['status'] in {'candidate','partially_researched'} and ('entity_id' not in row or row['entity_id'] in es),f'Invalid backlog row {row["id"]}')
  return errors
 
-def load():return {**{n:read(f'data/{n}.json') for n in ('entities','sources','relationships','media')},'sections':read('content/sections.json'),'journey':read('content/listening-journey.json'),'reading_room':read('content/reading-room.json'),'stories':read('content/stories.json'),'public_photos':read('content/public-photos.json'),'backlog':read('data/research-backlog.json')}
+def load():return {**{n:read(f'data/{n}.json') for n in ('entities','sources','relationships','media')},'sections':read('content/sections.json'),'journey':read('content/listening-journey.json'),'reading_room':read('content/reading-room.json'),'stories':read('content/stories.json'),'homepage':read('content/homepage.json'),'public_photos':read('content/public-photos.json'),'backlog':read('data/research-backlog.json')}
 if __name__=='__main__':
  d=load();errors=validate(d)
  if errors:raise SystemExit('\n'.join(errors))

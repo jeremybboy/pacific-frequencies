@@ -939,5 +939,66 @@
         "entity": "yoon"
       }
     ]
+  },
+  {
+    "id": "records-on-the-road",
+    "file": "records-on-the-road.webp",
+    "title": "Records on the road",
+    "caption": "A Chevrolet loaded with vinyl, from the supplied Agora collection.",
+    "alt": "White Chevrolet carrying crates of vinyl records in a sunlit alley beside a mural and red flowers.",
+    "dimensions": [
+      1180,
+      1600
+    ],
+    "section": "music",
+    "reference_id": "agora-vinyl-car",
+    "caption_basis": "supplied_context",
+    "tags": [
+      {
+        "label": "Agora Records",
+        "entity": "agora"
+      },
+      {
+        "label": "Vinyl"
+      }
+    ]
+  },
+  {
+    "id": "gathering-by-the-beach",
+    "file": "gathering-by-the-beach.webp",
+    "title": "Daylight on the beach",
+    "caption": "A crowd gathers on the sand in late sunlight.",
+    "alt": "People on a sandy beach with palm trees and a clear blue sky.",
+    "dimensions": [
+      1200,
+      1600
+    ],
+    "section": "culture",
+    "photo_number": 15,
+    "caption_basis": "visual_description",
+    "tags": [
+      {
+        "label": "Daylight"
+      }
+    ]
+  },
+  {
+    "id": "coast-at-dusk",
+    "file": "coast-at-dusk.webp",
+    "title": "Coast at dusk",
+    "caption": "A band of orange light hangs over the ocean at dusk.",
+    "alt": "Dark shoreline and ocean below a narrow orange horizon.",
+    "dimensions": [
+      1200,
+      1600
+    ],
+    "section": "culture",
+    "photo_number": 48,
+    "caption_basis": "visual_description",
+    "tags": [
+      {
+        "label": "Dusk"
+      }
+    ]
   }
 ]
