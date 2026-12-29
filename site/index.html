@@ -317,6 +317,25 @@ details ul { padding-left: 1.2em; }
   font-size: clamp(1.15rem, 2.2vw, 1.6rem);
   line-height: 1.4;
 }
+.story-listen {
+  max-width: 940px;
+  margin: 0 0 clamp(26px, 5vw, 55px);
+  scroll-margin-top: 1rem;
+}
+.story-listen h2 { margin-bottom: .55em; font-size: clamp(1.45rem, 2.75vw, 2.4rem); }
+.story-listen ol { margin: 0; padding: 0; list-style: none; border-bottom: 1px solid var(--line); }
+.story-listen li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: baseline;
+  gap: .4rem 2rem;
+  padding-block: .8rem;
+  border-top: 1px solid var(--line);
+}
+.story-listen li .story-label { margin-bottom: .16em; }
+.story-listen li a, .listen-opening { font-weight: 600; }
+.story-listen li > p { margin: 0; }
+.listen-opening { margin: 1rem 0 2rem; }
 .article-photographs { max-width: 940px; }
 .article-photographs > figure + figure { margin-top: 1rem; }
 .article-layout {
@@ -328,6 +347,7 @@ details ul { padding-left: 1.2em; }
   margin-top: clamp(24px, 4vw, 50px);
 }
 .article-prose { max-width: 64ch; font-size: clamp(1.04rem, 1.65vw, 1.2rem); line-height: 1.68; }
+.article-prose > figure { margin: 1.2rem 0 1.65rem; }
 .article-prose sup { font-size: .72em; line-height: 0; }
 .article-aside { padding-left: 1.3rem; border-left: 1px solid var(--line); overflow-wrap: anywhere; }
 .article-aside h3, .article-sources h3 { font-size: 1rem; letter-spacing: 0; }
@@ -348,14 +368,14 @@ details ul { padding-left: 1.2em; }
 }
 @media (max-width: 700px) {
   .masthead h1 { font-size: clamp(2.55rem, 10.4vw, 4.55rem); }
-  .cover-story, .featured-grid, .article-layout { grid-template-columns: 1fr; }
+  .cover-story, .featured-grid, .article-layout, .story-listen li { grid-template-columns: 1fr; }
   .cover-copy h2 { font-size: clamp(2.35rem, 8.5vw, 3.8rem); }
   .feature-teaser:nth-child(2) { margin-top: 0; }
   .article-aside { padding: 1rem 0 0; border-left: 0; border-top: 1px solid var(--line); }
   .article-layout { gap: .75rem; }
 }
 
-.next-story { margin-top: 1rem; }
+.article-prose .next-story { margin-top: 2rem; padding-top: 1rem; border-top: 1px solid var(--line); }
 .next-story .story-label { margin-right: .4em; }
 
 .issue-contents {
@@ -504,19 +524,19 @@ details ul { padding-left: 1.2em; }
  </div></header>
  <main id="main">
     <section class="cover-story" id="cover">
-      <figure class="documentary-photo" data-photo-number="28" data-caption-basis="supplied_context">
-      <div class="photo-frame"><img src="photos/record-fair.webp" alt="Visitors browsing vinyl records in a bright indoor space."
+      <figure class="documentary-photo" data-photo-number="64" data-caption-basis="supplied_context">
+      <div class="photo-frame"><img src="photos/coastal-road.webp" alt="Sunlight reflecting off the ocean next to the coastal highway."
         width="1300" height="975" loading="eager" referrerpolicy="no-referrer" onerror="this.hidden=true"></div>
-      <figcaption>Visitors browsing records at the Agora pop-up during Under the Bridge; part of the same series as photographs 26, 27 and 29.<small class="photo-tags"><a href="archive.html#agora">Agora Records</a> · Under the Bridge</small></figcaption>
+      <figcaption>The Pacific Ocean seen along Pacific Coast Highway, a personal field observation of California’s coastal landscape.</figcaption>
     </figure>
       <div class="cover-copy">
         <p class="story-label">Cover story · Scenes</p>
-        <h2><a href="story-los-angeles-on-record.html">Los Angeles, on record</a></h2>
-        <p>From the bins at Agora to the dance floor at Sunday Sessions, follow the records that give people a place to meet.</p>
+        <h2><a href="story-los-angeles-on-record.html">What I hear in LA house</a></h2>
+        <p>To my ears, LA house has a quiet force. I hear a loose groove, chords I want to drive to at sunset, and a psychedelic edge that takes its time to show up.</p><a class="story-action" href="story-los-angeles-on-record.html#start-listening">Hear the three records ↗</a>
       </div>
     </section>
     <section class="featured-stories" id="featured">
-      <h2>Featured stories</h2>
+      <h2>Follow the scene</h2>
       <div class="featured-grid">
         <article class="feature-teaser">
           <figure class="documentary-photo" data-photo-number="13" data-caption-basis="supplied_context">
@@ -526,18 +546,44 @@ details ul { padding-left: 1.2em; }
     </figure>
           <div class="teaser-copy">
             <p class="story-label">Scenes</p>
-            <h3><a href="story-at-the-agora-bins.html">At the Agora bins</a></h3>
+            <h3><a href="story-at-the-agora-bins.html">Follow the record to Agora</a></h3>
+            <p>A Paris pressing in the new arrivals opens a window onto the work record shops do for the LA scene.</p>
           </div>
         </article>
         <article class="feature-teaser">
-          <figure class="documentary-photo" data-photo-number="21" data-caption-basis="supplied_context">
-      <div class="photo-frame"><img src="photos/future-music-effects.webp" alt="Stacked rack-mounted audio processors with knobs and displays."
+          <figure class="documentary-photo" data-photo-number="12" data-caption-basis="supplied_context">
+      <div class="photo-frame"><img src="photos/warehouse-load-in.webp" alt="Equipment cases and trusses inside a brick warehouse."
         width="1300" height="975" loading="lazy" referrerpolicy="no-referrer" onerror="this.hidden=true"></div>
-      <figcaption>A rack of audio effects at Future Music in Highland Park.<small class="photo-tags"><a href="archive.html#future-music">Future Music</a></small></figcaption>
+      <figcaption>MELT organizers preparing the warehouse venue before the event, with sound and lighting equipment being assembled.<small class="photo-tags"><a href="archive.html#melt">MELT</a></small></figcaption>
     </figure>
           <div class="teaser-copy">
-            <p class="story-label">Sound Lab</p>
-            <h3><a href="story-the-drum-machine-in-the-room.html">The drum machine in the room</a></h3>
+            <p class="story-label">Scenes</p>
+            <h3><a href="story-how-melt-builds-a-room.html">MELT before the first record</a></h3>
+            <p>Start with the room before the crowd arrives. The work of building the party is part of what I like about MELT.</p>
+          </div>
+        </article>
+        <article class="feature-teaser">
+          <figure class="documentary-photo" data-photo-number="42" data-caption-basis="supplied_context" data-capture-date="2026-12-27">
+      <div class="photo-frame"><img src="photos/bridge-at-twilight.webp" alt="An outdoor crowd beneath illuminated bridge arches at twilight."
+        width="975" height="1300" loading="lazy" referrerpolicy="no-referrer" onerror="this.hidden=true"></div>
+      <figcaption>Under the Bridge, Sunday Sessions LA on December 27, 2026, with HANK, Luke, Krane and others on the lineup.<small class="photo-tags"><a href="archive.html#hank">HANK</a> · Luke · <a href="archive.html#krane">Krane</a> · <a href="archive.html#sunday-sessions">Sunday Sessions LA</a></small></figcaption>
+    </figure>
+          <div class="teaser-copy">
+            <p class="story-label">Scenes</p>
+            <h3><a href="story-sunday-under-the-bridge.html">Sunday, Under the Bridge</a></h3>
+            <p>A vinyl party, a record fair, and a look at HANK’s place in the scene.</p>
+          </div>
+        </article>
+        <article class="feature-teaser">
+          <figure class="documentary-photo" data-photo-reference="yoon-after-dark" data-caption-basis="supplied_context">
+      <div class="photo-frame"><img src="photos/yoon-lights-after-dark.webp" alt="Nighttime dancefloor with red hexagonal light panels and speakers."
+        width="1600" height="1067" loading="lazy" referrerpolicy="no-referrer" onerror="this.hidden=true"></div>
+      <figcaption>YOON after dark, in a reference image supplied by Harold Al Souk. The edition and photographer are unconfirmed.<small class="photo-tags"><a href="archive.html#yoon">YOON Fest</a></small></figcaption>
+    </figure>
+          <div class="teaser-copy">
+            <p class="story-label">Scenes</p>
+            <h3><a href="story-yoon-away-from-the-city.html">YOON, away from the city</a></h3>
+            <p>Take that psychedelic thread out of the warehouse and into California’s wider landscape.</p>
           </div>
         </article></div>
     </section><p class="photo-archive-entry"><a href="photos.html">Explore the photo archive ↗</a></p><section class="home-listening" aria-labelledby="home-listening"><h2 id="home-listening">Listening Room</h2><section class="record-feature" id="featured-record">
@@ -552,7 +598,7 @@ details ul { padding-left: 1.2em; }
       </div></section></section></main>
  <footer class="foot"><p>Pacific Frequencies · An independent publication by Harold Al Souk</p>
  <div class="small">Editorial references: <a href="https://www.durevie.paris/">Dure Vie</a> · <a href="https://trommelmusic.com/">Trommel</a> · <a href="https://ra.co/">Resident Advisor</a></div></footer>
- <script>const routes={"culture": "archive.html#culture", "music": "archive.html#music", "people": "archive.html#people", "scenes": "archive.html#scenes", "sound-lab": "archive.html#sound-lab", "field-notes": "archive.html#field-notes", "war": "archive.html#war", "low-rider": "archive.html#low-rider", "lowrider-culture": "archive.html#lowrider-culture", "patrick-cowley": "archive.html#patrick-cowley", "menergy": "archive.html#menergy", "egyptian-lover": "archive.html#egyptian-lover", "everything-she-wants": "archive.html#everything-she-wants", "tr808": "archive.html#tr808", "warren-g": "archive.html#warren-g", "regulate": "archive.html#regulate", "world-class-wreckin-cru": "archive.html#world-class-wreckin-cru", "dr-dre": "archive.html#dr-dre", "pch": "archive.html#pch", "sam-robson": "archive.html#sam-robson", "beatnonstop": "archive.html#beatnonstop", "lance-desardi": "archive.html#lance-desardi", "jazz-salad": "archive.html#jazz-salad", "hank": "archive.html#hank", "kopa": "archive.html#kopa", "hippe": "archive.html#hippe", "h-foundation": "archive.html#h-foundation", "hank-people": "archive.html#hank-people", "strange-daze": "archive.html#strange-daze", "adam-rose": "archive.html#adam-rose", "deep-steppe": "archive.html#deep-steppe", "yoon": "archive.html#yoon", "krane": "archive.html#krane", "miro": "archive.html#miro", "glendale-dub": "archive.html#glendale-dub", "jeremy-groove": "archive.html#jeremy-groove", "kerri-chandler": "archive.html#kerri-chandler", "warehouse-ep": "archive.html#warehouse-ep", "mungo": "archive.html#mungo", "lubelski": "archive.html#lubelski", "wyatt-marshall": "archive.html#wyatt-marshall", "marmalade": "archive.html#marmalade", "vamos": "archive.html#vamos", "agora": "archive.html#agora", "melt": "archive.html#melt", "satoshi-tomiie": "archive.html#satoshi-tomiie", "sunday-sessions": "archive.html#sunday-sessions", "relics": "archive.html#relics", "real-scenes": "archive.html#real-scenes", "perfect-circuit": "archive.html#perfect-circuit", "future-music": "archive.html#future-music", "vsm": "archive.html#vsm", "highland-park-sleep": "archive.html#highland-park-sleep", "big-city": "archive.html#big-city", "64-sound": "archive.html#64-sound", "buchla": "archive.html#buchla", "sequential": "archive.html#sequential", "doc-martin": "archive.html#doc-martin", "halo-varga": "archive.html#halo-varga", "wicked": "archive.html#wicked", "siesta-records": "archive.html#siesta-records", "coastal-commission": "archive.html#coastal-commission", "marques-wyatt": "archive.html#marques-wyatt", "deep-la": "archive.html#deep-la", "dam-funk": "archive.html#dam-funk", "dublab": "archive.html#dublab", "low-end-theory": "archive.html#low-end-theory", "maestropolis-records": "archive.html#maestropolis-records", "lucas-moinet": "archive.html#lucas-moinet", "thatchers-wine": "archive.html#thatchers-wine", "channel-one": "archive.html#channel-one", "archive": "archive.html#archive", "visual-library": "archive.html#visual-library", "reading-room": "reading-room.html", "journey": "listen.html#journey", "watch": "listen.html#watch", "story-los-angeles-on-record": "story-los-angeles-on-record.html", "story-at-the-agora-bins": "story-at-the-agora-bins.html", "story-the-drum-machine-in-the-room": "story-the-drum-machine-in-the-room.html", "story-cruising-to-low-rider": "story-cruising-to-low-rider.html", "media-skyline-image": "archive.html#media-skyline-image", "media-lowrider-image": "archive.html#media-lowrider-image", "media-tr08-reference": "archive.html#media-tr08-reference", "media-low-rider-video": "listen.html#media-low-rider-video", "media-regulate-video-media": "listen.html#media-regulate-video-media", "media-ra-documentary": "listen.html#media-ra-documentary", "media-ssla-documentary": "listen.html#media-ssla-documentary", "media-pc-tour": "listen.html#media-pc-tour", "media-cowley-record": "archive.html#media-cowley-record", "media-egyptian-record": "archive.html#media-egyptian-record", "media-jazz-record": "archive.html#media-jazz-record", "media-hank-record": "archive.html#media-hank-record", "media-hippe-record": "archive.html#media-hippe-record", "media-warehouse-record": "archive.html#media-warehouse-record", "media-mungo-record": "archive.html#media-mungo-record", "media-glendale-record": "archive.html#media-glendale-record", "media-vsm-album": "archive.html#media-vsm-album", "media-agora-article": "archive.html#media-agora-article", "media-future-article": "archive.html#media-future-article", "media-melt-listing": "archive.html#media-melt-listing"};const previous=location.hash.slice(1);if(Object.hasOwn(routes,previous))location.replace(routes[previous]);</script><!--
+ <script>const routes={"culture": "archive.html#culture", "music": "archive.html#music", "people": "archive.html#people", "scenes": "archive.html#scenes", "sound-lab": "archive.html#sound-lab", "field-notes": "archive.html#field-notes", "war": "archive.html#war", "low-rider": "archive.html#low-rider", "lowrider-culture": "archive.html#lowrider-culture", "patrick-cowley": "archive.html#patrick-cowley", "menergy": "archive.html#menergy", "egyptian-lover": "archive.html#egyptian-lover", "everything-she-wants": "archive.html#everything-she-wants", "tr808": "archive.html#tr808", "warren-g": "archive.html#warren-g", "regulate": "archive.html#regulate", "world-class-wreckin-cru": "archive.html#world-class-wreckin-cru", "dr-dre": "archive.html#dr-dre", "pch": "archive.html#pch", "sam-robson": "archive.html#sam-robson", "beatnonstop": "archive.html#beatnonstop", "lance-desardi": "archive.html#lance-desardi", "jazz-salad": "archive.html#jazz-salad", "hank": "archive.html#hank", "kopa": "archive.html#kopa", "hippe": "archive.html#hippe", "h-foundation": "archive.html#h-foundation", "hank-people": "archive.html#hank-people", "strange-daze": "archive.html#strange-daze", "adam-rose": "archive.html#adam-rose", "deep-steppe": "archive.html#deep-steppe", "yoon": "archive.html#yoon", "krane": "archive.html#krane", "miro": "archive.html#miro", "glendale-dub": "archive.html#glendale-dub", "jeremy-groove": "archive.html#jeremy-groove", "kerri-chandler": "archive.html#kerri-chandler", "warehouse-ep": "archive.html#warehouse-ep", "mungo": "archive.html#mungo", "lubelski": "archive.html#lubelski", "wyatt-marshall": "archive.html#wyatt-marshall", "marmalade": "archive.html#marmalade", "vamos": "archive.html#vamos", "agora": "archive.html#agora", "melt": "archive.html#melt", "satoshi-tomiie": "archive.html#satoshi-tomiie", "sunday-sessions": "archive.html#sunday-sessions", "relics": "archive.html#relics", "real-scenes": "archive.html#real-scenes", "perfect-circuit": "archive.html#perfect-circuit", "future-music": "archive.html#future-music", "vsm": "archive.html#vsm", "highland-park-sleep": "archive.html#highland-park-sleep", "big-city": "archive.html#big-city", "64-sound": "archive.html#64-sound", "buchla": "archive.html#buchla", "sequential": "archive.html#sequential", "doc-martin": "archive.html#doc-martin", "halo-varga": "archive.html#halo-varga", "wicked": "archive.html#wicked", "siesta-records": "archive.html#siesta-records", "coastal-commission": "archive.html#coastal-commission", "marques-wyatt": "archive.html#marques-wyatt", "deep-la": "archive.html#deep-la", "dam-funk": "archive.html#dam-funk", "dublab": "archive.html#dublab", "low-end-theory": "archive.html#low-end-theory", "maestropolis-records": "archive.html#maestropolis-records", "lucas-moinet": "archive.html#lucas-moinet", "thatchers-wine": "archive.html#thatchers-wine", "channel-one": "archive.html#channel-one", "archive": "archive.html#archive", "visual-library": "archive.html#visual-library", "reading-room": "reading-room.html", "journey": "listen.html#journey", "watch": "listen.html#watch", "story-los-angeles-on-record": "story-los-angeles-on-record.html", "story-at-the-agora-bins": "story-at-the-agora-bins.html", "story-how-melt-builds-a-room": "story-how-melt-builds-a-room.html", "story-sunday-under-the-bridge": "story-sunday-under-the-bridge.html", "story-yoon-away-from-the-city": "story-yoon-away-from-the-city.html", "story-older-grooves-different-routes": "story-older-grooves-different-routes.html", "story-the-drum-machine-in-the-room": "story-the-drum-machine-in-the-room.html", "story-cruising-to-low-rider": "story-cruising-to-low-rider.html", "media-skyline-image": "archive.html#media-skyline-image", "media-lowrider-image": "archive.html#media-lowrider-image", "media-tr08-reference": "archive.html#media-tr08-reference", "media-low-rider-video": "listen.html#media-low-rider-video", "media-regulate-video-media": "listen.html#media-regulate-video-media", "media-ra-documentary": "listen.html#media-ra-documentary", "media-ssla-documentary": "listen.html#media-ssla-documentary", "media-pc-tour": "listen.html#media-pc-tour", "media-cowley-record": "archive.html#media-cowley-record", "media-egyptian-record": "archive.html#media-egyptian-record", "media-jazz-record": "archive.html#media-jazz-record", "media-hank-record": "archive.html#media-hank-record", "media-hippe-record": "archive.html#media-hippe-record", "media-warehouse-record": "archive.html#media-warehouse-record", "media-mungo-record": "archive.html#media-mungo-record", "media-glendale-record": "archive.html#media-glendale-record", "media-vsm-album": "archive.html#media-vsm-album", "media-agora-article": "archive.html#media-agora-article", "media-future-article": "archive.html#media-future-article", "media-melt-listing": "archive.html#media-melt-listing"};const previous=location.hash.slice(1);if(Object.hasOwn(routes,previous))location.replace(routes[previous]);</script><!--
 Copyright 2022 The Instrument Sans Project Authors (https://github.com/Instrument/instrument-sans)
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.

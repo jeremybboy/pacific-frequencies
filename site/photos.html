@@ -317,6 +317,25 @@ details ul { padding-left: 1.2em; }
   font-size: clamp(1.15rem, 2.2vw, 1.6rem);
   line-height: 1.4;
 }
+.story-listen {
+  max-width: 940px;
+  margin: 0 0 clamp(26px, 5vw, 55px);
+  scroll-margin-top: 1rem;
+}
+.story-listen h2 { margin-bottom: .55em; font-size: clamp(1.45rem, 2.75vw, 2.4rem); }
+.story-listen ol { margin: 0; padding: 0; list-style: none; border-bottom: 1px solid var(--line); }
+.story-listen li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: baseline;
+  gap: .4rem 2rem;
+  padding-block: .8rem;
+  border-top: 1px solid var(--line);
+}
+.story-listen li .story-label { margin-bottom: .16em; }
+.story-listen li a, .listen-opening { font-weight: 600; }
+.story-listen li > p { margin: 0; }
+.listen-opening { margin: 1rem 0 2rem; }
 .article-photographs { max-width: 940px; }
 .article-photographs > figure + figure { margin-top: 1rem; }
 .article-layout {
@@ -328,6 +347,7 @@ details ul { padding-left: 1.2em; }
   margin-top: clamp(24px, 4vw, 50px);
 }
 .article-prose { max-width: 64ch; font-size: clamp(1.04rem, 1.65vw, 1.2rem); line-height: 1.68; }
+.article-prose > figure { margin: 1.2rem 0 1.65rem; }
 .article-prose sup { font-size: .72em; line-height: 0; }
 .article-aside { padding-left: 1.3rem; border-left: 1px solid var(--line); overflow-wrap: anywhere; }
 .article-aside h3, .article-sources h3 { font-size: 1rem; letter-spacing: 0; }
@@ -348,14 +368,14 @@ details ul { padding-left: 1.2em; }
 }
 @media (max-width: 700px) {
   .masthead h1 { font-size: clamp(2.55rem, 10.4vw, 4.55rem); }
-  .cover-story, .featured-grid, .article-layout { grid-template-columns: 1fr; }
+  .cover-story, .featured-grid, .article-layout, .story-listen li { grid-template-columns: 1fr; }
   .cover-copy h2 { font-size: clamp(2.35rem, 8.5vw, 3.8rem); }
   .feature-teaser:nth-child(2) { margin-top: 0; }
   .article-aside { padding: 1rem 0 0; border-left: 0; border-top: 1px solid var(--line); }
   .article-layout { gap: .75rem; }
 }
 
-.next-story { margin-top: 1rem; }
+.article-prose .next-story { margin-top: 2rem; padding-top: 1rem; border-top: 1px solid var(--line); }
 .next-story .story-label { margin-right: .4em; }
 
 .issue-contents {
@@ -611,6 +631,10 @@ details ul { padding-left: 1.2em; }
       <div class="photo-frame"><a class="full-photograph" href="photos/luke-under-bridge-80.webp"><img src="photos/luke-under-bridge-80.webp" alt="A crowd facing a red-lit stage beneath bridge arches."
         width="975" height="1300" loading="lazy" referrerpolicy="no-referrer" onerror="this.hidden=true"></a></div>
       <figcaption>The dancefloor during Luke’s set at Under the Bridge; the specific party and date are unconfirmed.<small class="photo-tags">Luke</small></figcaption>
+    </figure><figure class="documentary-photo" data-photo-reference="yoon-after-dark" data-caption-basis="supplied_context">
+      <div class="photo-frame"><a class="full-photograph" href="photos/yoon-lights-after-dark.webp"><img src="photos/yoon-lights-after-dark.webp" alt="Nighttime dancefloor with red hexagonal light panels and speakers."
+        width="1600" height="1067" loading="lazy" referrerpolicy="no-referrer" onerror="this.hidden=true"></a></div>
+      <figcaption>YOON after dark, in a reference image supplied by Harold Al Souk. The edition and photographer are unconfirmed.<small class="photo-tags"><a href="archive.html#yoon">YOON Fest</a></small></figcaption>
     </figure></div></section><section id="photos-people" class="photograph-group">
           <h2>Behind the decks</h2><div class="photograph-grid"><figure class="documentary-photo" data-photo-number="70" data-caption-basis="supplied_context">
       <div class="photo-frame"><a class="full-photograph" href="photos/warm-room.webp"><img src="photos/warm-room.webp" alt="A DJ booth beneath warm globe lights."

@@ -1,82 +1,113 @@
 [
   {
     "id": "los-angeles-on-record",
-    "title": "Los Angeles, on record",
+    "title": "What I hear in LA house",
     "section": "scenes",
-    "kind": "Reported feature",
-    "intro": "From the bins at Agora to the dance floor at Sunday Sessions, follow the records that give people a place to meet.",
-    "image": "record-fair",
+    "kind": "A first-person listening guide",
+    "intro": "To my ears, LA house has a quiet force. I hear a loose groove, chords I want to drive to at sunset, and a psychedelic edge that takes its time to show up.",
+    "image": "coastal-road",
     "body": [
       {
-        "text": "In Tanzform’s interview with Agora Records, the shop describes what goes into its bins: domestic arrivals, international imports and secondhand records chosen with care. The selection gives a visitor a way into a scene through the records its participants are bringing back into circulation.",
+        "text": "The scene I’m getting to know can feel shy at first. The artists I keep coming back to strike me as modest, and the work behind their records and parties is serious. HANK’s Kopa release, the collaboration on Deep Steppe, and the records Pacific Coast House has brought back into circulation give me three ways in. I hear the kinship most clearly in the groove.",
+        "sources": [
+          "hank-ep",
+          "glendale",
+          "pch-jazz"
+        ]
+      },
+      {
+        "text": "Chicago and New York house are two places I start when I hear a groove I recognize. Chicago’s dance-floor history and Masters At Work’s account of making records in New York give me some bearings. There’s also a connection I can name. Jeremy Groove cites New Jersey’s Kerri Chandler as an influence on The Warehouse EP.",
+        "sources": [
+          "chicago-house-wttw",
+          "masters-at-work-ny",
+          "jeremy-ep"
+        ]
+      },
+      {
+        "text": "Adam Rose talks about surf, punk and psychedelic music as well as house. That feels closer to the LA I’m hearing, where the groove can carry several influences at once. Follow the record into a shop next and you can see how some of those sounds arrive in the city.",
+        "sources": [
+          "adam-interview",
+          "agora-interview"
+        ]
+      }
+    ],
+    "related": [
+      "hank",
+      "adam-rose",
+      "glendale-dub",
+      "pch",
+      "agora"
+    ],
+    "links": [
+      {
+        "kind": "Read",
+        "source": "adam-interview"
+      },
+      {
+        "kind": "Read",
+        "source": "chicago-house-wttw"
+      },
+      {
+        "kind": "Read",
+        "source": "masters-at-work-ny"
+      },
+      {
+        "kind": "Listen",
+        "source": "jeremy-ep"
+      }
+    ],
+    "article_images": [
+      "san-vicente-sunset"
+    ],
+    "byline": "Harold Al Souk",
+    "listening": [
+      {
+        "source": "hank-ep",
+        "artist": "HANK · Kopa Records",
+        "cue": "Start with “Anakin’s Curse” and follow the push and pull between the percussion and bass."
+      },
+      {
+        "source": "glendale",
+        "artist": "Krane, Miro & Adam Rose · Deep Steppe",
+        "cue": "Listen for the space between sounds and the way the groove keeps moving through it."
+      },
+      {
+        "source": "pch-jazz",
+        "artist": "Pacific Coast House · label archive",
+        "cue": "Try the “Jazz Salad” clips and read the liner notes for the record-shop and studio connections."
+      }
+    ]
+  },
+  {
+    "id": "at-the-agora-bins",
+    "title": "Follow the record to Agora",
+    "section": "scenes",
+    "kind": "Field photography",
+    "intro": "A Paris pressing in the new arrivals opens a window onto the work record shops do for the LA scene.",
+    "image": "agora-record-bins",
+    "article_images": [
+      "agora-record-bins"
+    ],
+    "body": [
+      {
+        "text": "One of the things I look for in a record shop is the conversation between what arrived from somewhere else and what people are making locally. At Agora I photographed Maestropolis Various Artists Vol. 5 in the imports. Seeing a Paris label I recognized in an LA bin made that exchange tangible for me. The label dates the compilation to 2023 and credits Lucas Moinet for the sleeve.",
+        "sources": [
+          "maestropolis-vol-5"
+        ],
+        "photo": "maestropolis-volume-five"
+      },
+      {
+        "text": "Agora’s Tanzform interview describes distinct sections for imports, domestic arrivals and secondhand records. It also describes the care that goes into giving those records context. I think of the shop as a place where records and people get introduced to one another.",
         "sources": [
           "agora-interview"
         ]
       },
       {
-        "text": "Sunday Sessions brings the same physical format into a different setting. As the organizers tell Trommel, vinyl is central to a recurring Sunday gathering. The TROI documentary follows the collective and puts it in conversation with Agora and MELT.",
+        "text": "I photographed the record table at an Agora pop-up under the bridge. A shop can set up alongside a party, and the people you meet by the bins are part of the night. The table made me look harder at what has to be set up before anyone puts a record on.",
         "sources": [
-          "ssla-feature",
-          "ssla-film"
-        ]
-      },
-      {
-        "text": "Deep Steppe offers a point of entry through listening. Its Glendale Dub release credits Krane, Miro and Adam Rose. Start there, then read Rose’s account of the punk, surf and psychedelic influences he brings to the music and of the community he wants to build around it.",
-        "sources": [
-          "glendale",
-          "adam-interview"
-        ]
-      }
-    ],
-    "related": [
-      "agora",
-      "sunday-sessions",
-      "melt",
-      "adam-rose"
-    ],
-    "links": [
-      {
-        "kind": "Read",
-        "source": "agora-interview"
-      },
-      {
-        "kind": "Listen",
-        "source": "glendale"
-      },
-      {
-        "kind": "Watch",
-        "source": "ssla-film"
-      }
-    ],
-    "article_images": [
-      "bridge-at-twilight",
-      "warehouse-load-in"
-    ]
-  },
-  {
-    "id": "at-the-agora-bins",
-    "title": "At the Agora bins",
-    "section": "scenes",
-    "kind": "Field photography",
-    "intro": "A record from Paris turns up in the new arrivals at a Los Angeles shop.",
-    "image": "agora-record-bins",
-    "article_images": [
-      "agora-under-bridge-26",
-      "maestropolis-volume-five"
-    ],
-    "body": [
-      {
-        "text": "At Agora Records, Harold Al Souk photographed a copy of Maestropolis Various Artists Vol. 5 in the import bins. The label’s catalog identifies the release as a 2023 vinyl and digital compilation, with sleeve artwork by Lucas Moinet.",
-        "sources": [
-          "maestropolis-vol-5"
-        ]
-      },
-      {
-        "text": "Agora’s Tanzform interview describes an approach that makes room for local releases, imports and used records. This particular sleeve shows one small part of that exchange: a Paris compilation finding its way into the Los Angeles new arrivals.",
-        "sources": [
-          "agora-interview",
-          "maestropolis-vol-5"
-        ]
+          "agora-interview"
+        ],
+        "photo": "agora-under-bridge-26"
       }
     ],
     "links": [
@@ -92,6 +123,243 @@
     "related": [
       "agora",
       "maestropolis-records"
+    ],
+    "byline": "Harold Al Souk"
+  },
+  {
+    "id": "how-melt-builds-a-room",
+    "title": "MELT before the first record",
+    "section": "scenes",
+    "kind": "Field story",
+    "byline": "Harold Al Souk",
+    "intro": "Start with the room before the crowd arrives. The work of building the party is part of what I like about MELT.",
+    "image": "warehouse-load-in",
+    "body": [
+      {
+        "text": "My photograph catches the room before the party. There are cases, trusses and lighting equipment where people will later dance. Looking at the setup helped me see an organizer’s choices in the room itself, from where the sound goes to how close everyone gathers.",
+        "sources": [
+          "melt-ra"
+        ]
+      },
+      {
+        "text": "Warehouse parties have a longer history here. Resident Advisor traces early LA warehouse raves back to the end of the 1980s, and LA Weekly documents later crews looking for alternatives to conventional nightlife. California generally bars licensed alcohol sales from 2 to 6 a.m. That’s one piece of the context for a city where crews have long built rooms around their own ideas about music and sound.",
+        "sources": [
+          "ra-la-clubbing",
+          "warehouse-history",
+          "abc-sale-hours"
+        ]
+      },
+      {
+        "text": "MELT billed Satoshi Tomiie and Ricardo Roessel for its October 11, 2025 warehouse event. My Channel One Dub Siren photo comes from a different gathering associated with MELT and Agora. That setup is one place I’ve encountered Jamaican dub sound-system culture in the LA scene.",
+        "sources": [
+          "melt-tomiie-oct-2025"
+        ],
+        "photo": "sound-system-selector"
+      },
+      {
+        "text": "Certified Groovers has billed vinyl-only nights, and In Between has brought selectors such as Call Super and Yu Su onto an LA bill. At Sunday Sessions the record fair sits beside the party. That’s the next room I want to take you into.",
+        "sources": [
+          "certified-groovers-vinyl",
+          "in-between-call-super-yu-su"
+        ]
+      }
+    ],
+    "links": [
+      {
+        "kind": "Read",
+        "source": "ra-la-clubbing"
+      },
+      {
+        "kind": "Read",
+        "source": "melt-tomiie-oct-2025"
+      },
+      {
+        "kind": "Visit",
+        "source": "certified-groovers-vinyl"
+      },
+      {
+        "kind": "Visit",
+        "source": "in-between-call-super-yu-su"
+      }
+    ],
+    "related": [
+      "melt",
+      "agora",
+      "satoshi-tomiie",
+      "sunday-sessions"
+    ]
+  },
+  {
+    "id": "sunday-under-the-bridge",
+    "title": "Sunday, Under the Bridge",
+    "section": "scenes",
+    "kind": "Field story",
+    "byline": "Harold Al Souk",
+    "intro": "A vinyl party, a record fair, and a look at HANK’s place in the scene.",
+    "image": "bridge-at-twilight",
+    "body": [
+      {
+        "text": "At the December 27, 2026 Sunday Sessions gathering, I could move between the party and the record fair. The published lineup lists HANK, Luke, Krane and Miro. My photographs follow the crowd as daylight gives way to night.",
+        "sources": [
+          "ssla-dec27"
+        ],
+        "photo": "sunday-sessions-bridge-night"
+      },
+      {
+        "text": "HANK is one of my entry points into this sound. His People Passing By EP on Kopa gives me the swing and bass I listen for, and the Hipp-E remix offers another way to hear the same track. The organizers explain to Trommel why they make vinyl part of a recurring Sunday gathering. The TROI documentary puts the gathering in conversation with Agora and MELT.",
+        "sources": [
+          "hank-ep",
+          "ssla-feature",
+          "ssla-film"
+        ]
+      },
+      {
+        "text": "I also remember a sunset party with Shonky and a warm-up by Lubelski. Dialogue’s public day-party bill lists both names. I remember the light as much as I remember the mood of the room, which is part of what makes me want to follow this sound outside the city next.",
+        "sources": [
+          "dialogue-shonky"
+        ],
+        "photo": "shonky-under-bridge"
+      }
+    ],
+    "links": [
+      {
+        "kind": "Listen",
+        "source": "hank-ep"
+      },
+      {
+        "kind": "Read",
+        "source": "ssla-feature"
+      },
+      {
+        "kind": "Watch",
+        "source": "ssla-film"
+      }
+    ],
+    "related": [
+      "sunday-sessions",
+      "hank",
+      "hank-people",
+      "agora",
+      "krane",
+      "lubelski"
+    ]
+  },
+  {
+    "id": "yoon-away-from-the-city",
+    "title": "YOON, away from the city",
+    "section": "scenes",
+    "kind": "Scene story",
+    "byline": "Harold Al Souk",
+    "intro": "Take that psychedelic thread out of the warehouse and into California’s wider landscape.",
+    "image": "yoon-lights-after-dark",
+    "body": [
+      {
+        "text": "Part of what I hear in West Coast house makes me think of driving out of the city, into the mountains and trees. The landscape is part of my experience of the music. Adam Rose talks about punk and psychedelia in his own listening and about giving artists a stage at YOON.",
+        "sources": [
+          "adam-interview"
+        ]
+      },
+      {
+        "text": "The announced 2027 YOON edition names Sequoia National Forest. I think back to the first three records and the room they seem to leave around the groove. The idea of hearing this music surrounded by trees feels like another way into that space.",
+        "sources": [
+          "yoon-2027"
+        ]
+      }
+    ],
+    "links": [
+      {
+        "kind": "Read",
+        "source": "adam-interview"
+      },
+      {
+        "kind": "Visit",
+        "source": "yoon-2027"
+      },
+      {
+        "kind": "Listen",
+        "source": "glendale"
+      }
+    ],
+    "related": [
+      "yoon",
+      "adam-rose",
+      "glendale-dub",
+      "melt"
+    ]
+  },
+  {
+    "id": "older-grooves-different-routes",
+    "title": "Older grooves, different routes",
+    "section": "culture",
+    "kind": "Listening essay",
+    "byline": "Harold Al Souk",
+    "intro": "LA electro, G-funk and cruising culture give me other ways to hear the city.",
+    "image": "san-vicente-sunset",
+    "featured": false,
+    "body": [
+      {
+        "text": "The city has several musical histories in earshot. The Library of Congress essay on Straight Outta Compton places Dr. Dre and Eazy-E in the story of N.W.A. Warren G tells his own G-funk story through “Regulate” with Nate Dogg. I hear that record’s relaxed forward motion as a useful comparison for something I like in cruising house.",
+        "sources": [
+          "loc-nwa",
+          "warren-g-regulate-interview",
+          "regulate-video"
+        ]
+      },
+      {
+        "text": "The Egyptian Lover gives a more specific crossover. In his notes for “Everything She Wants,” he describes musicians playing along to his 808 during a Los Angeles warehouse soundcheck, before they took the idea into the studio. The example lets me hear a pop song and an LA machine-funk approach in the same record. That is a connection you can trace to the artist’s account.",
+        "sources": [
+          "egyptian-story"
+        ]
+      },
+      {
+        "text": "For a comparison outside California, I put on Stardust for the French Touch disco loop, A Guy Called Gerald’s “Voodoo Ray” for Manchester acid house, and Klein & MBO’s “Dirty Talk” for Italo disco. I listen for what each makes repeat. Then I come back to the percussion on HANK’s EP and the space in Glendale Dub.",
+        "sources": [
+          "stardust-making",
+          "gerald-manchester",
+          "klein-mbo-dejavu"
+        ]
+      },
+      {
+        "text": "WAR’s “Low Rider” brings me back to the drive where this story began. There are records from LA I want to follow into a warehouse and records I want to keep on when I leave. Some nights it’s the same record.",
+        "sources": [
+          "war-story",
+          "hank-ep"
+        ]
+      }
+    ],
+    "links": [
+      {
+        "kind": "Listen",
+        "source": "regulate-video"
+      },
+      {
+        "kind": "Listen",
+        "source": "egyptian-track"
+      },
+      {
+        "kind": "Read",
+        "source": "warren-g-regulate-interview"
+      },
+      {
+        "kind": "Read",
+        "source": "stardust-making"
+      },
+      {
+        "kind": "Read",
+        "source": "gerald-manchester"
+      },
+      {
+        "kind": "Read",
+        "source": "klein-mbo-dejavu"
+      }
+    ],
+    "related": [
+      "dr-dre",
+      "regulate",
+      "egyptian-lover",
+      "tr808",
+      "low-rider",
+      "war"
     ]
   },
   {
@@ -113,7 +381,8 @@
         "sources": [
           "pc-showroom",
           "future-music"
-        ]
+        ],
+        "photo": "future-music-effects"
       },
       {
         "text": "The photographed Roland TR-08 is a later remake of the TR-808. It is a reference for the instrument family, not a photograph of the machine at that soundcheck. The Egyptian Lover’s lecture gives the artist his own space to describe his approach to the instrument.",
@@ -145,7 +414,8 @@
     ],
     "article_images": [
       "namm-modular"
-    ]
+    ],
+    "featured": false
   },
   {
     "id": "cruising-to-low-rider",

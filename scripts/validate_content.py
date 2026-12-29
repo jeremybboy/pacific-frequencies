@@ -65,8 +65,11 @@ def validate(data):
   photo_files.add(filename)
   check(photo.get('section') in sec,f'{photo_id}: invalid photo archive section')
   number=photo.get('photo_number')
-  check(isinstance(number,int) and number>0 and number not in photo_numbers,f'{photo_id}: invalid or duplicate source photo number')
-  photo_numbers.add(number)
+  if number is None:
+   check(bool(photo.get('reference_id')),f'{photo_id}: missing source photo number or reference')
+  else:
+   check(isinstance(number,int) and number>0 and number not in photo_numbers,f'{photo_id}: invalid or duplicate source photo number')
+   photo_numbers.add(number)
   check(photo.get('caption_basis') in {'supplied_context','visual_description'},f'{photo_id}: invalid caption basis')
   check(len(size)==2 and all(isinstance(value,int) and value>0 for value in size) and all(photo.get(k) for k in ('title','caption','alt')),f'{photo_id}: incomplete public photo metadata')
   for tag in photo.get('tags',[]):
@@ -86,6 +89,10 @@ def validate(data):
   for paragraph in story.get('body',[]):
    paragraph_sources=paragraph.get('sources',[])
    check(bool(paragraph.get('text') and paragraph_sources) and all(source in ss for source in paragraph_sources),f'{story_id}: incomplete paragraph or unknown source')
+   if paragraph.get('photo'):
+    check(paragraph['photo'] in photos,f'{story_id}: unknown in-story photograph')
+  for recording in story.get('listening',[]):
+   check(recording.get('source') in ss and all(recording.get(key) for key in ('artist','cue')),f'{story_id}: invalid listening cue')
   for item in story.get('links',[]):
    check(item.get('kind') in {'Read','Listen','Watch','Visit'} and item.get('source') in ss,f'{story_id}: invalid editorial link')
   for entity in story.get('related',[]):

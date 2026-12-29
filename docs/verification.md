@@ -47,3 +47,9 @@ The prototype passes local structural and browser interaction gates; publication
 ## Photo archive
 
 - The archive displays 47 unique source stills, 50.5% of the 93 supplied still-image files. All rendered photos have captions and alternate text. The build includes only allowlisted WebP assets with embedded metadata removed.
+
+## LA house story draft
+
+- Public and private builds passed validation, with 11 passing unit tests. The photo index includes 47 original stills and one supplied YOON reference. The private preview still embeds all 52 private manifest entries exactly once.
+- Local Chromium at 1440 and 390 CSS pixels followed the listening link and the full article sequence, decoded the inline photographs and checked archive, listening and photo navigation. The cover and selected stories also fit at 320 CSS pixels. The article and archive navigation worked with JavaScript disabled.
+- Publisher links are available from the stories and Listening Room. Publisher playback was outside the browser check.

@@ -317,6 +317,25 @@ details ul { padding-left: 1.2em; }
   font-size: clamp(1.15rem, 2.2vw, 1.6rem);
   line-height: 1.4;
 }
+.story-listen {
+  max-width: 940px;
+  margin: 0 0 clamp(26px, 5vw, 55px);
+  scroll-margin-top: 1rem;
+}
+.story-listen h2 { margin-bottom: .55em; font-size: clamp(1.45rem, 2.75vw, 2.4rem); }
+.story-listen ol { margin: 0; padding: 0; list-style: none; border-bottom: 1px solid var(--line); }
+.story-listen li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: baseline;
+  gap: .4rem 2rem;
+  padding-block: .8rem;
+  border-top: 1px solid var(--line);
+}
+.story-listen li .story-label { margin-bottom: .16em; }
+.story-listen li a, .listen-opening { font-weight: 600; }
+.story-listen li > p { margin: 0; }
+.listen-opening { margin: 1rem 0 2rem; }
 .article-photographs { max-width: 940px; }
 .article-photographs > figure + figure { margin-top: 1rem; }
 .article-layout {
@@ -328,6 +347,7 @@ details ul { padding-left: 1.2em; }
   margin-top: clamp(24px, 4vw, 50px);
 }
 .article-prose { max-width: 64ch; font-size: clamp(1.04rem, 1.65vw, 1.2rem); line-height: 1.68; }
+.article-prose > figure { margin: 1.2rem 0 1.65rem; }
 .article-prose sup { font-size: .72em; line-height: 0; }
 .article-aside { padding-left: 1.3rem; border-left: 1px solid var(--line); overflow-wrap: anywhere; }
 .article-aside h3, .article-sources h3 { font-size: 1rem; letter-spacing: 0; }
@@ -348,14 +368,14 @@ details ul { padding-left: 1.2em; }
 }
 @media (max-width: 700px) {
   .masthead h1 { font-size: clamp(2.55rem, 10.4vw, 4.55rem); }
-  .cover-story, .featured-grid, .article-layout { grid-template-columns: 1fr; }
+  .cover-story, .featured-grid, .article-layout, .story-listen li { grid-template-columns: 1fr; }
   .cover-copy h2 { font-size: clamp(2.35rem, 8.5vw, 3.8rem); }
   .feature-teaser:nth-child(2) { margin-top: 0; }
   .article-aside { padding: 1rem 0 0; border-left: 0; border-top: 1px solid var(--line); }
   .article-layout { gap: .75rem; }
 }
 
-.next-story { margin-top: 1rem; }
+.article-prose .next-story { margin-top: 2rem; padding-top: 1rem; border-top: 1px solid var(--line); }
 .next-story .story-label { margin-right: .4em; }
 
 .issue-contents {
@@ -515,7 +535,11 @@ details ul { padding-left: 1.2em; }
       <figcaption>A modular synthesizer display at the NAMM Show in Anaheim.<small class="photo-tags">NAMM Show</small></figcaption>
     </figure></div>
       <div class="article-layout">
-        <div class="article-prose"><p>The Egyptian Lover’s notes for “Everything She Wants” trace the idea to an LA warehouse soundcheck with Brian Ellis and David Zylberman. An 808 beat was already playing as they worked through the idea. The account is a useful way into the track: listen for what the drum pattern leaves open for the musicians around it. <sup><a href="#story-the-drum-machine-in-the-room-source-1" aria-label="Source 1: Everything She Wants (Instrumental) studio notes">1</a></sup></p><p>For a present-day route into the hardware, Perfect Circuit’s Burbank showroom offers a look at instruments and effects in one room. Future Music in Highland Park is another point of entry for used instruments and repairs. <sup><a href="#story-the-drum-machine-in-the-room-source-2" aria-label="Source 2: Burbank showroom">2</a>, <a href="#story-the-drum-machine-in-the-room-source-3" aria-label="Source 3: Guide to Shopping in Highland Park">3</a></sup></p><p>The photographed Roland TR-08 is a later remake of the TR-808. It is a reference for the instrument family, not a photograph of the machine at that soundcheck. The Egyptian Lover’s lecture gives the artist his own space to describe his approach to the instrument. <sup><a href="#story-the-drum-machine-in-the-room-source-4" aria-label="Source 4: Roland TR-08.jpg">4</a>, <a href="#story-the-drum-machine-in-the-room-source-5" aria-label="Source 5: Egyptian Lover: 2013 lecture">5</a></sup></p></div>
+        <div class="article-prose"><p>The Egyptian Lover’s notes for “Everything She Wants” trace the idea to an LA warehouse soundcheck with Brian Ellis and David Zylberman. An 808 beat was already playing as they worked through the idea. The account is a useful way into the track: listen for what the drum pattern leaves open for the musicians around it. <sup><a href="#story-the-drum-machine-in-the-room-source-1" aria-label="Source 1: Everything She Wants (Instrumental) studio notes">1</a></sup></p><p>For a present-day route into the hardware, Perfect Circuit’s Burbank showroom offers a look at instruments and effects in one room. Future Music in Highland Park is another point of entry for used instruments and repairs. <sup><a href="#story-the-drum-machine-in-the-room-source-2" aria-label="Source 2: Burbank showroom">2</a>, <a href="#story-the-drum-machine-in-the-room-source-3" aria-label="Source 3: Guide to Shopping in Highland Park">3</a></sup></p><figure class="documentary-photo" data-photo-number="21" data-caption-basis="supplied_context">
+      <div class="photo-frame"><img src="photos/future-music-effects.webp" alt="Stacked rack-mounted audio processors with knobs and displays."
+        width="1300" height="975" loading="lazy" referrerpolicy="no-referrer" onerror="this.hidden=true"></div>
+      <figcaption>A rack of audio effects at Future Music in Highland Park.<small class="photo-tags"><a href="archive.html#future-music">Future Music</a></small></figcaption>
+    </figure><p>The photographed Roland TR-08 is a later remake of the TR-808. It is a reference for the instrument family, not a photograph of the machine at that soundcheck. The Egyptian Lover’s lecture gives the artist his own space to describe his approach to the instrument. <sup><a href="#story-the-drum-machine-in-the-room-source-4" aria-label="Source 4: Roland TR-08.jpg">4</a>, <a href="#story-the-drum-machine-in-the-room-source-5" aria-label="Source 5: Egyptian Lover: 2013 lecture">5</a></sup></p><p class="next-story"><span class="story-label">Next story</span> <a href="story-cruising-to-low-rider.html">A groove built for cruising</a></p></div>
         <aside class="article-aside" aria-label="Sources and related material">
           <h2>Read, listen and watch</h2>
           <ul><li><span class="story-label">Listen</span> <a href="https://thegyptianlover.bandcamp.com/track/everything-she-wants">Everything She Wants</a></li><li><span class="story-label">Watch</span> <a href="https://www.youtube.com/watch?v=TEQbZga6Wvk">Burbank showroom tour</a></li><li><span class="story-label">Visit</span> <a href="https://www.perfectcircuit.com/burbank-showroom">Burbank showroom</a></li></ul>
@@ -525,7 +549,7 @@ details ul { padding-left: 1.2em; }
       </div>
       <div class="article-sources">
         <h2>Sources</h2>
-        <ol><li id="story-the-drum-machine-in-the-room-source-1"><a href="https://thegyptianlover.bandcamp.com/track/everything-she-wants-instrumental">Everything She Wants (Instrumental) studio notes</a></li><li id="story-the-drum-machine-in-the-room-source-2"><a href="https://www.perfectcircuit.com/burbank-showroom">Burbank showroom</a></li><li id="story-the-drum-machine-in-the-room-source-3"><a href="https://www.discoverlosangeles.com/things-to-do/the-guide-to-shopping-in-highland-park">Guide to Shopping in Highland Park</a></li><li id="story-the-drum-machine-in-the-room-source-4"><a href="https://commons.wikimedia.org/wiki/File:Roland_TR-08.jpg">Roland TR-08.jpg</a></li><li id="story-the-drum-machine-in-the-room-source-5"><a href="https://www.redbullmusicacademy.com/lectures/egyptian-lover-lecture/">Egyptian Lover: 2013 lecture</a></li></ol><p class="next-story"><span class="story-label">Next story</span> <a href="story-cruising-to-low-rider.html">A groove built for cruising</a></p>
+        <ol><li id="story-the-drum-machine-in-the-room-source-1"><a href="https://thegyptianlover.bandcamp.com/track/everything-she-wants-instrumental">Everything She Wants (Instrumental) studio notes</a></li><li id="story-the-drum-machine-in-the-room-source-2"><a href="https://www.perfectcircuit.com/burbank-showroom">Burbank showroom</a></li><li id="story-the-drum-machine-in-the-room-source-3"><a href="https://www.discoverlosangeles.com/things-to-do/the-guide-to-shopping-in-highland-park">Guide to Shopping in Highland Park</a></li><li id="story-the-drum-machine-in-the-room-source-4"><a href="https://commons.wikimedia.org/wiki/File:Roland_TR-08.jpg">Roland TR-08.jpg</a></li><li id="story-the-drum-machine-in-the-room-source-5"><a href="https://www.redbullmusicacademy.com/lectures/egyptian-lover-lecture/">Egyptian Lover: 2013 lecture</a></li></ol>
       </div>
     </article></main>
  <footer class="foot"><p>Pacific Frequencies · An independent publication by Harold Al Souk</p>

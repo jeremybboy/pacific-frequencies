@@ -38,7 +38,10 @@ def render_image(photo, documentary=False, eager=False, full_link=False):
     attributes = ['class="documentary-photo"'] if documentary else []
     if "photo_number" in photo:
         attributes.append(f'data-photo-number="{photo["photo_number"]}"')
-        attributes.append(f'data-caption-basis="{escape(photo["caption_basis"], quote=True)}"')
+    if reference_id := photo.get("reference_id"):
+        attributes.append(f'data-photo-reference="{escape(reference_id, quote=True)}"')
+    if caption_basis := photo.get("caption_basis"):
+        attributes.append(f'data-caption-basis="{escape(caption_basis, quote=True)}"')
     if photo.get("date"):
         attributes.append(f'data-capture-date="{escape(photo["date"], quote=True)}"')
     classes = " " + " ".join(attributes) if attributes else ""
@@ -187,7 +190,7 @@ def featured_record(release, sources, image, home=False):
       </div></section>'''
 
 
-def render_listen(data, entities, sources, media, image):
+def render_listen(data, entities, sources, media, image, opening_story):
     journey = data["journey"]
     tracks = []
     for step in journey["steps"]:
@@ -210,8 +213,12 @@ def render_listen(data, entities, sources, media, image):
           <p>{link("archive.html#" + entry["id"], "Archive entry ↗")}</p></details></div></article>''')
     videos = "".join(f'<div id="media-{item["id"]}">{media_view(item, sources)}</div>'
                      for item in media.values() if item["display"] == "video")
+    start_link = ""
+    if opening_story.get("listening"):
+        start_url = story_url(opening_story) + "#start-listening"
+        start_link = f'<p class="listen-opening">{link(start_url, "Start with what I hear in LA house ↗")}</p>'
     return f'''<div class="destination">
-      <h1>Listening Room</h1>
+      <h1>Listening Room</h1>{start_link}
       {featured_record(journey.get("featured_release"), sources, image)}
       <section class="journey" id="journey"><h2>{escape(journey["title"])}</h2>
         <p class="journey-intro">{escape(journey["intro"])}</p><div class="track-list">{"".join(tracks)}</div></section>
@@ -310,7 +317,7 @@ def build(output, field_photos=False):
         copyfile(ROOT / "frontend/public-photos" / photo["file"], assets / photo["file"])
     write("index.html", "", home, redirects)
     write("photos.html", "Photo archive", render_photo_archive(data["public_photos"]))
-    write("listen.html", "Listening Room", render_listen(data, entities, sources, media, image))
+    write("listen.html", "Listening Room", render_listen(data, entities, sources, media, image, stories[0]))
     write("reading-room.html", "Reading Room", render_reading_room(data["reading_room"], sources))
     write("archive.html", "Archive", render_archive(data, entities, sources, media, remaining), (ROOT / "frontend/main.js").read_text())
     for position, story in enumerate(stories):
@@ -318,7 +325,8 @@ def build(output, field_photos=False):
         photographs = editorial_photos(story, "articles", local_photos, image)
         if position == 0:
             photographs += "".join(render_photo(photo, editorial=True) for photo in remaining if photo["section"] == "hero")
-        write(story_url(story), story["title"], render_article(story, next_story, sections, entities, sources, photographs, output.name))
+        body = render_article(story, next_story, sections, entities, sources, photographs, output.name, image)
+        write(story_url(story), story["title"], body)
     print(f"Built magazine at {output}")
 
 

@@ -919,5 +919,25 @@
         "label": "Harold Al Souk"
       }
     ]
+  },
+  {
+    "id": "yoon-lights-after-dark",
+    "file": "yoon-lights-after-dark.webp",
+    "title": "YOON after dark",
+    "caption": "YOON after dark, in a reference image supplied by Harold Al Souk. The edition and photographer are unconfirmed.",
+    "alt": "Nighttime dancefloor with red hexagonal light panels and speakers.",
+    "dimensions": [
+      1600,
+      1067
+    ],
+    "section": "scenes",
+    "reference_id": "yoon-after-dark",
+    "caption_basis": "supplied_context",
+    "tags": [
+      {
+        "label": "YOON Fest",
+        "entity": "yoon"
+      }
+    ]
   }
 ]
