@@ -5,7 +5,7 @@
     "section": "scenes",
     "kind": "Reported feature",
     "intro": "From the bins at Agora to the dance floor at Sunday Sessions, follow the records that give people a place to meet.",
-    "image": "san-vicente-sunset",
+    "image": "record-fair",
     "body": [
       {
         "text": "In Tanzform’s interview with Agora Records, the shop describes what goes into its bins: domestic arrivals, international imports and secondhand records chosen with care. The selection gives a visitor a way into a scene through the records its participants are bringing back into circulation.",
@@ -49,7 +49,8 @@
       }
     ],
     "article_images": [
-      "agora-record-bins"
+      "bridge-at-twilight",
+      "warehouse-load-in"
     ]
   },
   {
@@ -60,6 +61,7 @@
     "intro": "A record from Paris turns up in the new arrivals at a Los Angeles shop.",
     "image": "agora-record-bins",
     "article_images": [
+      "agora-under-bridge-26",
       "maestropolis-volume-five"
     ],
     "body": [
@@ -142,8 +144,7 @@
       }
     ],
     "article_images": [
-      "namm-modular",
-      "tr08-reference"
+      "namm-modular"
     ]
   },
   {

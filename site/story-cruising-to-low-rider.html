@@ -462,12 +462,45 @@ details ul { padding-left: 1.2em; }
   .record-feature, .track-row { grid-template-columns: 1fr; }
   .record-feature .documentary-photo { max-width: 100%; }
 }
+
+.photo-archive-entry {
+  margin: 1.15rem 0 0;
+  font-weight: 600;
+}
+.photograph-index {
+  border-bottom: 1px solid var(--line);
+  margin-top: 1.3rem;
+  padding-bottom: 1.15rem;
+}
+.photograph-group {
+  margin-block: clamp(1.8rem, 5vw, 4.5rem);
+  scroll-margin-top: 1rem;
+}
+.photograph-group h2 { margin-bottom: .7em; }
+.photograph-grid {
+  columns: 3;
+  column-gap: clamp(14px, 3vw, 34px);
+}
+.photograph-grid figure {
+  display: inline-block;
+  width: 100%;
+  margin-bottom: 1.25rem;
+  break-inside: avoid;
+}
+.full-photograph { display: block; min-width: 0; }
+.full-photograph:focus-visible { outline-offset: -3px; z-index: 2; }
+@media (max-width: 780px) {
+  .photograph-grid { columns: 2; }
+}
+@media (max-width: 420px) {
+  .photograph-grid { columns: 1; }
+}
 </style>
 </head>
 <body>
  <a class="skip" href="#main">Skip to content</a>
  <header class="magazine-header" id="top"><div class="mast">
-  <div class="masthead masthead-compact"><a href="index.html">Pacific Frequencies</a></div><nav aria-label="Editorial sections"><a href="index.html">Home</a><a href="listen.html">Listen</a><a href="listen.html#watch">Watch</a><a href="archive.html#field-notes">Field Notes</a><a href="reading-room.html">Reading Room</a><a href="archive.html">Archive</a></nav>
+  <div class="masthead masthead-compact"><a href="index.html">Pacific Frequencies</a></div><nav aria-label="Editorial sections"><a href="index.html">Home</a><a href="listen.html">Listen</a><a href="listen.html#watch">Watch</a><a href="photos.html">Photos</a><a href="reading-room.html">Reading Room</a><a href="archive.html">Archive</a></nav>
  </div></header>
  <main id="main">
     <article class="editorial-article" id="story-cruising-to-low-rider">

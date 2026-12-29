@@ -43,3 +43,7 @@ The prototype passes local structural and browser interaction gates; publication
 - A clean staging build matched the local site directory byte for byte. Five metadata-stripped WebPs are the only approved-candidate photos in the public artifact. No original media or private preview files are present in it.
 - Chrome verified the homepage, photographed Maestropolis release, archive tags, search, Reading Room, story pages and old article links at 320, 390, 768 and 1440 CSS pixels in both editions. Article navigation works without JavaScript.
 - The Maestropolis label page identifies the pictured vinyl release and provides its playback and official artwork. Playback was outside the automated checks.
+
+## Photo archive
+
+- The archive displays 47 unique source stills, 50.5% of the 93 supplied still-image files. All rendered photos have captions and alternate text. The build includes only allowlisted WebP assets with embedded metadata removed.

@@ -15,7 +15,7 @@
     "url": "https://upload.wikimedia.org/wikipedia/commons/b/ba/Downtown_Los_Angeles_skyline.jpg",
     "dimensions": [1274, 752],
     "date": "2006-12-19",
-    "display": "remote_image",
+    "display": "link",
     "license_url": "https://commons.wikimedia.org/wiki/File:Downtown_Los_Angeles_skyline.jpg",
     "asset_status": "Image visually reviewed via web; local download unavailable; no local copy."
   },
@@ -53,9 +53,8 @@
     ],
     "last_verified": "2026-12-28",
     "date": "2019-01-14",
-    "display": "remote_image",
+    "display": "link",
     "url": "https://upload.wikimedia.org/wikipedia/commons/e/e5/Roland_TR-08.jpg",
-    "preview_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e5/Roland_TR-08.jpg/1280px-Roland_TR-08.jpg",
     "dimensions": [3629, 2040],
     "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
     "asset_status": "Commons license reviewed; 1280px Wikimedia rendition verified on 2026-12-28."

@@ -462,12 +462,45 @@ details ul { padding-left: 1.2em; }
   .record-feature, .track-row { grid-template-columns: 1fr; }
   .record-feature .documentary-photo { max-width: 100%; }
 }
+
+.photo-archive-entry {
+  margin: 1.15rem 0 0;
+  font-weight: 600;
+}
+.photograph-index {
+  border-bottom: 1px solid var(--line);
+  margin-top: 1.3rem;
+  padding-bottom: 1.15rem;
+}
+.photograph-group {
+  margin-block: clamp(1.8rem, 5vw, 4.5rem);
+  scroll-margin-top: 1rem;
+}
+.photograph-group h2 { margin-bottom: .7em; }
+.photograph-grid {
+  columns: 3;
+  column-gap: clamp(14px, 3vw, 34px);
+}
+.photograph-grid figure {
+  display: inline-block;
+  width: 100%;
+  margin-bottom: 1.25rem;
+  break-inside: avoid;
+}
+.full-photograph { display: block; min-width: 0; }
+.full-photograph:focus-visible { outline-offset: -3px; z-index: 2; }
+@media (max-width: 780px) {
+  .photograph-grid { columns: 2; }
+}
+@media (max-width: 420px) {
+  .photograph-grid { columns: 1; }
+}
 </style>
 </head>
 <body>
  <a class="skip" href="#main">Skip to content</a>
  <header class="magazine-header" id="top"><div class="mast">
-  <div class="masthead masthead-compact"><a href="index.html">Pacific Frequencies</a></div><nav aria-label="Editorial sections"><a href="index.html">Home</a><a href="listen.html">Listen</a><a href="listen.html#watch">Watch</a><a href="archive.html#field-notes">Field Notes</a><a href="reading-room.html">Reading Room</a><a href="archive.html">Archive</a></nav>
+  <div class="masthead masthead-compact"><a href="index.html">Pacific Frequencies</a></div><nav aria-label="Editorial sections"><a href="index.html">Home</a><a href="listen.html">Listen</a><a href="listen.html#watch">Watch</a><a href="photos.html">Photos</a><a href="reading-room.html">Reading Room</a><a href="archive.html">Archive</a></nav>
  </div></header>
  <main id="main">
     <article class="editorial-article" id="story-at-the-agora-bins">
@@ -476,10 +509,14 @@ details ul { padding-left: 1.2em; }
         <p class="story-label">Scenes · Field photography</p>
         <h1>At the Agora bins</h1>
         <p class="article-deck">A record from Paris turns up in the new arrivals at a Los Angeles shop.</p>
-      </header><div class="article-photographs"><figure class="documentary-photo">
+      </header><div class="article-photographs"><figure class="documentary-photo" data-photo-number="26" data-caption-basis="supplied_context">
+      <div class="photo-frame"><img src="photos/agora-under-bridge-26.webp" alt="Two people beside record crates and a turntable at a pop-up stall."
+        width="1300" height="975" loading="lazy" referrerpolicy="no-referrer" onerror="this.hidden=true"></div>
+      <figcaption>Luke of Agora Records selling vinyl at an Under the Bridge event. The specific party and date are not yet confirmed.<small class="photo-tags"><a href="archive.html#agora">Agora Records</a> · Luke · Under the Bridge</small></figcaption>
+    </figure><figure class="documentary-photo" data-photo-number="14" data-caption-basis="supplied_context">
       <div class="photo-frame"><img src="photos/maestropolis-volume-five.webp" alt="A Maestropolis record sleeve in the New Arrivals / Imports bin."
         width="975" height="1300" loading="lazy" referrerpolicy="no-referrer" onerror="this.hidden=true"></div>
-      <figcaption>Maestropolis Various Artists Vol. 5 in the new arrivals at Agora Records.<small class="photo-tags"><a href="archive.html#agora">Agora Records</a> · <a href="archive.html#maestropolis-records">Maestropolis Records</a></small></figcaption>
+      <figcaption>Maestropolis Various Artists Vol. 5 in the new arrivals at Agora Records.<small class="photo-tags"><a href="archive.html#agora">Agora Records</a> · <a href="archive.html#maestropolis-records">Maestropolis Records</a> · <a href="archive.html#lucas-moinet">Lucas Moinet</a> · <a href="archive.html#jeremy-groove">Jeremy Groove</a></small></figcaption>
     </figure></div>
       <div class="article-layout">
         <div class="article-prose"><p>At Agora Records, Harold Al Souk photographed a copy of Maestropolis Various Artists Vol. 5 in the import bins. The label’s catalog identifies the release as a 2023 vinyl and digital compilation, with sleeve artwork by Lucas Moinet. <sup><a href="#story-at-the-agora-bins-source-1" aria-label="Source 1: Maestropolis Various Artists Vol. 5">1</a></sup></p><p>Agora’s Tanzform interview describes an approach that makes room for local releases, imports and used records. This particular sleeve shows one small part of that exchange: a Paris compilation finding its way into the Los Angeles new arrivals. <sup><a href="#story-at-the-agora-bins-source-2" aria-label="Source 2: Tanz Talks 009: Agora">2</a>, <a href="#story-at-the-agora-bins-source-1" aria-label="Source 1: Maestropolis Various Artists Vol. 5">1</a></sup></p></div>

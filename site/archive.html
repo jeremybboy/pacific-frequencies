@@ -462,12 +462,45 @@ details ul { padding-left: 1.2em; }
   .record-feature, .track-row { grid-template-columns: 1fr; }
   .record-feature .documentary-photo { max-width: 100%; }
 }
+
+.photo-archive-entry {
+  margin: 1.15rem 0 0;
+  font-weight: 600;
+}
+.photograph-index {
+  border-bottom: 1px solid var(--line);
+  margin-top: 1.3rem;
+  padding-bottom: 1.15rem;
+}
+.photograph-group {
+  margin-block: clamp(1.8rem, 5vw, 4.5rem);
+  scroll-margin-top: 1rem;
+}
+.photograph-group h2 { margin-bottom: .7em; }
+.photograph-grid {
+  columns: 3;
+  column-gap: clamp(14px, 3vw, 34px);
+}
+.photograph-grid figure {
+  display: inline-block;
+  width: 100%;
+  margin-bottom: 1.25rem;
+  break-inside: avoid;
+}
+.full-photograph { display: block; min-width: 0; }
+.full-photograph:focus-visible { outline-offset: -3px; z-index: 2; }
+@media (max-width: 780px) {
+  .photograph-grid { columns: 2; }
+}
+@media (max-width: 420px) {
+  .photograph-grid { columns: 1; }
+}
 </style>
 </head>
 <body>
  <a class="skip" href="#main">Skip to content</a>
  <header class="magazine-header" id="top"><div class="mast">
-  <div class="masthead masthead-compact"><a href="index.html">Pacific Frequencies</a></div><nav aria-label="Editorial sections"><a href="index.html">Home</a><a href="listen.html">Listen</a><a href="listen.html#watch">Watch</a><a href="archive.html#field-notes">Field Notes</a><a href="reading-room.html">Reading Room</a><a href="archive.html" aria-current=page>Archive</a></nav>
+  <div class="masthead masthead-compact"><a href="index.html">Pacific Frequencies</a></div><nav aria-label="Editorial sections"><a href="index.html">Home</a><a href="listen.html">Listen</a><a href="listen.html#watch">Watch</a><a href="photos.html">Photos</a><a href="reading-room.html">Reading Room</a><a href="archive.html" aria-current=page>Archive</a></nav>
  </div></header>
  <main id="main">
     <section class="issue-contents" aria-labelledby="issue-contents">
@@ -866,18 +899,16 @@ details ul { padding-left: 1.2em; }
       <p>Sequential’s history links Dave Smith’s first analog sequencer, the programmable Prophet-5 and subsequent MIDI work.</p><div class="linkrow"><a href="https://sequential.com/50-years-of-sequential/">50 Years of Sequential</a> </div>
       <details><summary>Sources (1) · Connections (0)</summary>
       <ul><li><a href="https://sequential.com/50-years-of-sequential/">50 Years of Sequential</a> <span class="meta">Sequential</span></li></ul><p class="meta">Source reviewed 2026-12-28.</p></details>
-    </article></div></section><section id="field-notes" class="section editorial"><div class="sectionhead"><h2>Field Notes</h2><p>A personal notebook for original photographs, records, visits and studio experiments. Private photographs and unpublished experiences stay out of the public build until approved.</p></div><div class="feature"><h3>Field notebook</h3><p>The public edition does not contain a private diary or photographs. The separate local photo edition contains selected supplied photographs for editorial review. The following are prompts for the author, not accounts of visits or interviews.</p><p>• Record a visit to Agora: what is curated, what did you find, and what did you hear?</p><p>• Compare Perfect Circuit and Future Music: new instruments, vintage repairs, community and creative discovery.</p><p>• Document a visit to a vinyl-only gathering: sound, setting, pacing and personal impressions, with consent for any identifiable photography.</p><p>• Bring one discovery into the studio: save the pattern, note what inspired it, and distinguish an interpretation from an imitation.</p></div><div class="entries"></div></section><section id="visual-library" class="section"><h2>Media library</h2><div class="watch-grid"><div id="media-skyline-image"><figure>
-      <div class="photo-frame"><div class="photo-fallback"><a href="https://commons.wikimedia.org/wiki/File:Downtown_Los_Angeles_skyline.jpg">View original photograph ↗</a></div><img src="https://upload.wikimedia.org/wikipedia/commons/b/ba/Downtown_Los_Angeles_skyline.jpg" alt="Historic photograph of downtown Los Angeles skyline."
-        width="1274" height="752" loading="lazy" referrerpolicy="no-referrer" onerror="this.hidden=true"></div>
-      <figcaption>Downtown Los Angeles viewed from Griffith Observatory, 2006. <span class="photo-credit">Serouj · <a href="https://commons.wikimedia.org/wiki/File:Downtown_Los_Angeles_skyline.jpg">Public domain</a> · <a href="https://commons.wikimedia.org/wiki/File:Downtown_Los_Angeles_skyline.jpg">Source</a></span></figcaption>
-    </figure></div><div id="media-lowrider-image"><article class="media-item">
+    </article></div></section><section id="field-notes" class="section editorial"><div class="sectionhead"><h2>Field Notes</h2><p>A personal notebook for original photographs, records, visits and studio experiments. Private photographs and unpublished experiences stay out of the public build until approved.</p></div><div class="feature"><h3>Field notebook</h3><p>The public edition does not contain a private diary or photographs. The separate local photo edition contains selected supplied photographs for editorial review. The following are prompts for the author, not accounts of visits or interviews.</p><p>• Record a visit to Agora: what is curated, what did you find, and what did you hear?</p><p>• Compare Perfect Circuit and Future Music: new instruments, vintage repairs, community and creative discovery.</p><p>• Document a visit to a vinyl-only gathering: sound, setting, pacing and personal impressions, with consent for any identifiable photography.</p><p>• Bring one discovery into the studio: save the pattern, note what inspired it, and distinguish an interpretation from an imitation.</p></div><div class="entries"></div></section><section id="visual-library" class="section"><h2>Media library</h2><div class="watch-grid"><div id="media-skyline-image"><article class="media-item">
+      <h3>Downtown LA skyline</h3><p>Downtown Los Angeles viewed from Griffith Observatory, 2006.</p>
+      <div class="meta">Serouj · <a href="https://commons.wikimedia.org/wiki/File:Downtown_Los_Angeles_skyline.jpg">View at source ↗</a></div>
+    </article></div><div id="media-lowrider-image"><article class="media-item">
       <h3>Syd’s Pink Lowrider Bike</h3><p>A lowrider bicycle at Festival de los Gente near the historic Sixth Street Bridge, 2007.</p>
       <div class="meta">Marc Levin · <a href="https://commons.wikimedia.org/wiki/File:Syd%27s_Pink_Lowrider_Bike.jpg">View at source ↗</a></div>
-    </article></div><div id="media-tr08-reference"><figure>
-      <div class="photo-frame"><div class="photo-fallback"><a href="https://commons.wikimedia.org/wiki/File:Roland_TR-08.jpg">View original photograph ↗</a></div><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e5/Roland_TR-08.jpg/1280px-Roland_TR-08.jpg" alt="Photograph of a Roland TR-08 drum machine."
-        width="3629" height="2040" loading="lazy" referrerpolicy="no-referrer" onerror="this.hidden=true"></div>
-      <figcaption>A Roland TR-08, a modern remake of the TR-808, photographed in 2019. <span class="photo-credit">Davidblurton · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> · <a href="https://commons.wikimedia.org/wiki/File:Roland_TR-08.jpg">Source</a></span></figcaption>
-    </figure></div><div id="media-cowley-record"><article class="media-item">
+    </article></div><div id="media-tr08-reference"><article class="media-item">
+      <h3>Roland TR-08 photograph</h3><p>A Roland TR-08, a modern remake of the TR-808, photographed in 2019.</p>
+      <div class="meta">Davidblurton · <a href="https://commons.wikimedia.org/wiki/File:Roland_TR-08.jpg">View at source ↗</a></div>
+    </article></div><div id="media-cowley-record"><article class="media-item">
       <h3>Megatron Man / Menergy</h3><p>Catalog listening and artwork on the publisher page.</p>
       <div class="meta">Patrick Cowley / Unidisc · <a href="https://music.apple.com/us/album/megatron-man-menergy-single/319823443">View at source ↗</a></div>
     </article></div><div id="media-egyptian-record"><article class="media-item">

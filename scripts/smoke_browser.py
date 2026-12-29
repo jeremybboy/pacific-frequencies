@@ -15,6 +15,7 @@ def check_layout(page, name):
 
 def main():
     expected_entries = len(json.loads((ROOT / "data/entities.json").read_text()))
+    expected_photos = len(json.loads((ROOT / "content/public-photos.json").read_text()))
     expected_videos = sum(
         item["display"] == "video" for item in json.loads((ROOT / "data/media.json").read_text())
     )
@@ -33,7 +34,7 @@ def main():
             page.get_by_role("link", name="At the Agora bins").click()
             assert page.url.endswith("story-at-the-agora-bins.html")
             photo_tag = page.locator(".article-photographs .photo-tags").get_by_role("link", name="Agora Records")
-            photo_tag.click()
+            photo_tag.first.click()
             assert page.url.endswith("archive.html#agora")
             assert page.locator(".entry:visible").count() == expected_entries
             check_layout(page, name + " archive")
@@ -54,6 +55,14 @@ def main():
             assert page.locator("iframe, audio, video").count() == 0
             navigation.get_by_text("Reading Room", exact=True).click()
             assert page.locator(".reading-item").count() == 69
+            navigation.get_by_text("Photos", exact=True).click()
+            check_layout(page, name + " photo archive")
+            gallery = page.locator(".photograph-grid img")
+            assert gallery.count() == expected_photos
+            assert gallery.first.evaluate("async image => { await image.decode(); return image.naturalWidth > 0; }")
+            subject = page.get_by_role("navigation", name="Photo subjects")
+            subject.get_by_text("Parties and spaces").click()
+            assert page.url.endswith("photos.html#photos-scenes")
             page.close()
 
         page = browser.new_page(java_script_enabled=False, viewport={"width": 800, "height": 900})

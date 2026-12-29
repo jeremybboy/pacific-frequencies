@@ -20,7 +20,10 @@ class TestArchive(unittest.TestCase):
  def test_negative_unknown_target(self):
   d=load();d['relationships'][0]['to_id']='missing';self.assertTrue(validate(d))
  def test_negative_unknown_image_rights(self):
-  d=load();next(m for m in d['media'] if m['display']=='remote_image')['rights']='unknown';self.assertTrue(validate(d))
+  data=load()
+  photo=next(row for row in data['media'] if row['id']=='skyline-image')
+  photo.update(display='remote_image',rights='unknown')
+  self.assertTrue(any('image rights or URL missing' in error for error in validate(data)))
  def test_duplicate_id(self):
   d=load();d['entities'].append(copy.deepcopy(d['entities'][0]));self.assertTrue(validate(d))
  def test_reading_room(self):
@@ -53,7 +56,7 @@ class TestArchive(unittest.TestCase):
      route=urlsplit(url)
      if not route.scheme:
       target=route.path or name
-      self.assertIn(target,pages,(name,url))
+      self.assertTrue(target in pages or (root/target).is_file(),(name,url))
       if route.fragment:
        self.assertIn(route.fragment,pages[target].ids,(name,url))
     for image in page.img:
@@ -62,6 +65,11 @@ class TestArchive(unittest.TestCase):
       self.assertTrue((root/path.path).is_file(),image['src'])
    self.assertIn('archive.html',pages['index.html'].hrefs)
    self.assertIn('listen.html',pages['index.html'].hrefs)
+   self.assertIn('photos.html',pages['index.html'].hrefs)
+   gallery_photos=[image.get('src') for image in pages['photos.html'].img]
+   self.assertEqual(set(gallery_photos),{'photos/'+photo['file'] for photo in load()['public_photos']})
+   self.assertEqual(len(gallery_photos),len(set(gallery_photos)))
+   self.assertTrue(all(not urlsplit(image['src']).netloc for page in pages.values() for image in page.img))
    self.assertNotIn('reading-room',pages['index.html'].ids)
    self.assertNotIn('filters',pages['index.html'].ids)
    self.assertIn('Future Music',html['archive.html'])
