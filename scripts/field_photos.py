@@ -60,8 +60,7 @@ def render_photo(row, hero=False):
 def render_gallery(rows, section):
     chosen = [r for r in rows if r['section']==section and not r.get('story')]
     if not chosen: return ''
-    return ('<div class="field-gallery"><div class="photo-section-label">FIELD PHOTOGRAPHY / '
-            f'{len(chosen):02d} frames</div><div class="photo-grid">'+
+    return ('<div class="field-gallery"><div class="photo-section-label">Field photography</div><div class="photo-grid">'+
             ''.join(render_photo(r) for r in chosen)+'</div></div>')
 
 
@@ -72,5 +71,5 @@ def render_reference_stories(rows, section):
     for key,title in stories:
         images = [r for r in rows if r.get('story') == key]
         if not images: continue
-        out.append(f'<section class="reference-story" aria-label="{title} reference images"><div class="photo-section-label">VISUAL REFERENCE / PRIVATE REVIEW</div><h3><a href="#{key}">{title}</a></h3><div class="photo-grid">'+''.join(render_photo(r) for r in images)+'</div></section>')
+        out.append(f'<section class="reference-story" aria-label="{title} reference images"><div class="photo-section-label">Private reference</div><h3><a href="#{key}">{title}</a></h3><div class="photo-grid">'+''.join(render_photo(r) for r in images)+'</div></section>')
     return ''.join(out)

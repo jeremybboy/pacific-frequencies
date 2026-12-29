@@ -1,6 +1,7 @@
 """Generate one portable, accessible static page, with no build dependencies."""
 from pathlib import Path
 from html import escape as esc
+from base64 import b64encode
 import re
 import argparse
 from field_photos import load_field_photos,render_photo,render_gallery,render_reference_stories
@@ -41,43 +42,86 @@ def build(output, field_photos=False):
   key=' '.join([e['name'],e['type'],e['section'],e['region'],e['era'],e['summary'],*e['aliases']])
   return f'''<article class="entry" id="{e['id']}" data-search="{esc(key,quote=True)}" data-section="{e['section']}"><div class="kicker">{text(e['type'])}</div><h3>{text(e['name'])}</h3><div class="meta">{text(e['region'])}<br>{text(e['era'])}</div><p>{text(e['summary'])}</p><div class="linkrow">{links}{med}</div><details><summary>Sources ({len(e['sources'])}) · Connections ({len(relations)})</summary><ul>{evid}</ul>{'<h4>Connections</h4><ul>'+rels+'</ul>' if rels else ''}<p class="meta">Source reviewed {e['last_verified']}; not a comprehensive biography.</p></details></article>'''
  nav=''.join(a('#'+s['id'],s['title']) for s in d['sections'])+a('#watch','Watch')+a('#reading-room','Reading Room')+a('#archive','Archive')
- css=(ROOT/'frontend/styles.css').read_text()
+ font_dir = ROOT/'frontend/fonts'
+ font = b64encode((font_dir/'instrument-sans-latin.woff2').read_bytes()).decode('ascii')
+ font_license = (font_dir/'instrument-sans-OFL.txt').read_text()
+ font_css = f"""
+@font-face {{
+  font-family: "Instrument Sans";
+  src: url(data:font/woff2;base64,{font}) format("woff2");
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+}}
+"""
+ css=font_css+(ROOT/'frontend/styles.css').read_text()
  if photos:css+=(ROOT/'frontend/field-photos.css').read_text()
  hero_images=''.join(render_photo(r,hero=True) for r in photos if r['section']=='hero') if photos else image(M['skyline-image'])+image(M['lowrider-image'])
  private_archive_note='The local photo edition contains supplied photographs for private review. No unpublished locations, downloaded unlicensed covers or public photo permissions are asserted.' if photos else 'No unpublished author photographs, downloaded unlicensed covers or private event locations.'
  private_notice='<aside class="private-notice">PHOTO EDITION / PRIVATE PREVIEW <span>Supplied photographs and reference images; dates, credits and public reuse rights await confirmation.</span></aside>' if photos else ''
- out=[f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="An independent cultural exploration of California electronic music, records, people and scenes."><title>Pacific Frequencies | California’s electronic soul</title><style>{css}</style></head><body><a class="skip" href="#main">Skip to content</a><header><div class="mast"><a class="brand" href="#top">SOUKSOUNDS / FIELD STUDIES</a><nav aria-label="Editorial sections">{nav}</nav></div></header><main id="main"><section class="hero" id="top">{private_notice}<div class="kicker">Los Angeles · California · Issue 01 / Research edition</div><h1>Pacific<br>Frequencies</h1><p class="subtitle">A French musician’s exploration of California’s electronic soul.</p><div class="hero-grid">{hero_images}</div><div class="hero-bottom"><div><p class="intro">From machine funk and record-shop communities to the contemporary vinyl underground. An independent archive by Harold Al Souk, built around listening, places and documented relationships.</p>{a('#journey','Start listening ↘','button')} {a('#reading-room','Explore the reading room','button secondary')}</div><div class="stats">{''.join(f'<div><b>{len(d[k])}</b><span>{label}</span></div>' for k,label in [('entities','entries'),('sources','sources'),('media','media leads'),('relationships','connections')])}</div></div></section>''']
- j=d['journey'];out.append(f'<section id="journey" class="journey"><div class="kicker">Listening journey / 01</div><h2>{text(j["title"])}</h2><p class="journey-intro">{text(j["intro"])}</p><div class="steps">')
+ out=[f'''<!doctype html>
+<html lang="en">
+<head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1">
+ <meta name="description" content="An independent cultural exploration of California electronic music, records, people and scenes.">
+ <title>Pacific Frequencies | California’s electronic soul</title>
+ <style>{css}</style>
+</head>
+<body>
+ <a class="skip" href="#main">Skip to content</a>
+ <header>
+  <div class="mast">
+   <a class="brand" href="#top">SoukSounds</a>
+   <nav aria-label="Editorial sections">{nav}</nav>
+  </div>
+ </header>
+ <main id="main">
+  <section class="hero" id="top">{private_notice}
+   <p class="edition">Los Angeles, California</p>
+   <h1>Pacific<br>Frequencies</h1>
+   <p class="subtitle">A French musician’s exploration of California’s electronic soul.</p>
+   <div class="hero-grid">{hero_images}</div>
+   <div class="hero-bottom">
+    <p class="intro">From machine funk and record-shop communities to the contemporary vinyl underground. An independent archive by Harold Al Souk, built around listening, places and documented relationships.</p>
+    <div class="hero-links">
+     {a('#journey','Start listening ↘')}
+     {a('#reading-room','Explore the Reading Room ↘')}
+    </div>
+   </div>
+  </section>''']
+ j=d['journey'];out.append(f'<section id="journey" class="journey"><p class="kicker">Listening journey</p><h2>{text(j["title"])}</h2><p class="journey-intro">{text(j["intro"])}</p><div class="steps">')
  for i,step in enumerate(j['steps'],1):
   e=E[step['id']];links=' · '.join(src(s,'Listen / source ↗' if len(e['links'])==1 else S[s]['title']) for s in e['links'])
-  out.append(f'<article class="step"><div class="index">{i:02} / {text(step["lens"])}</div><h3>{a("#"+e["id"],e["name"])}</h3><div class="small">{text(e["era"])} · {text(e["region"])}</div><p>{text(step["note"])}</p><div class="linkrow">{links}</div></article>')
+  out.append(f'<article class="step"><div class="index">{i:02} · {text(step["lens"])}</div><h3>{a("#"+e["id"],e["name"])}</h3><div class="small">{text(e["era"])} · {text(e["region"])}</div><p>{text(step["note"])}</p><div class="linkrow">{links}</div></article>')
  out.append('</div></section>')
- out.append('<section id="watch" class="section"><div class="sectionhead"><div><div class="sectionno">FILMS / ORIGINAL PUBLISHERS</div><h2>Watch</h2></div><p>Documentaries, music videos and a synthesizer shop tour. Watch at the original publisher.</p></div><div class="watch-grid">')
+ out.append('<section id="watch" class="section"><div class="sectionhead"><h2>Watch</h2><p>Documentaries, music videos and a synthesizer shop tour. Watch at the original publisher.</p></div><div class="watch-grid">')
  for m in d['media']:
   if m['display']=='video':out.append(f'<div id="media-{m["id"]}">'+media_view(m)+'</div>')
  out.append('</div></section>')
  out.append('<div class="filter" hidden id="filters"><label for="q">Find an entry</label><input type="search" id="q" placeholder="Artist, shop, location, record…"><label for="filter-section">Section</label><select id="filter-section"><option value="">All</option>'+''.join(f'<option value="{s["id"]}">{s["title"]}</option>' for s in d['sections'])+'</select><button id="reset" type="button">Clear</button><span class="search-state" id="search-state" aria-live="polite"></span></div>')
- for i,s in enumerate(d['sections'],1):
-  out.append(f'<section id="{s["id"]}" class="section editorial"><div class="sectionhead"><div><div class="sectionno">EDITORIAL / {i:02}</div><h2>{s["title"]}</h2></div><p>{text(s["intro"])}</p></div>')
+ for s in d['sections']:
+  out.append(f'<section id="{s["id"]}" class="section editorial"><div class="sectionhead"><h2>{s["title"]}</h2><p>{text(s["intro"])}</p></div>')
   if photos:out.append(render_reference_stories(photos,s['id'])+render_gallery(photos,s['id']))
   if s['id']=='sound-lab':out.append('<div class="feature">'+notes_md('content/sound-lab.md')+'</div>')
   if s['id']=='field-notes':out.append('<div class="feature">'+notes_md('content/field-notes.md')+'</div>')
   out.append('<div class="entries">'+''.join(card(e) for e in d['entities'] if e['section']==s['id'])+'</div></section>')
- out.append('<section id="reading-room" class="section"><div class="sectionhead"><div><div class="sectionno">READ / WATCH / LISTEN</div><h2>Reading Room</h2></div><p>A curated route into the culture. Start with firsthand interviews, then follow records, films and archives. Every link opens the original source; the notes explain why it matters.</p></div>')
+ out.append('<section id="reading-room" class="section"><div class="sectionhead"><h2>Reading Room</h2><p>A curated route into the culture. Start with firsthand interviews, then follow records, films and archives. Every link opens the original source; the notes explain why it matters.</p></div>')
  for group in d['reading_room']:
   out.append(f'<div class="reading-group"><h3>{text(group["title"])}</h3><div class="reading-grid">')
   for item in group['items']:
    source=S[item['source_id']]
-   out.append(f'<article class="reading-item"><div class="kicker">{text(item["format"])} / {text(item["label"])}</div><h4>{src(item["source_id"],source["title"]+" ↗")}</h4><div class="meta">{text(source["publisher"])}</div><p>{text(item["why"])}</p></article>')
+   out.append(f'<article class="reading-item"><div class="kicker">{text(item["format"])} · {text(item["label"])}</div><h4>{src(item["source_id"],source["title"]+" ↗")}</h4><div class="meta">{text(source["publisher"])}</div><p>{text(item["why"])}</p></article>')
   out.append('</div></div>')
  out.append('</section>')
- out.append('<section class="section" id="visual-library"><div class="sectionhead"><div><div class="sectionno">SOURCE MEDIA / RIGHTS TRACKED</div><h2>Media library</h2></div><p>Original release artwork, event flyers, interviews and storefront photography are linked to their publishers when redistribution rights are unknown. Only licensed images are displayed directly.</p></div><div class="watch-grid">')
+ out.append('<section class="section" id="visual-library"><div class="sectionhead"><h2>Media library</h2><p>Original release artwork, event flyers, interviews and storefront photography are linked to their publishers when redistribution rights are unknown. Only licensed images are displayed directly.</p></div><div class="watch-grid">')
  for m in d['media']:
   if m['display']!='video':out.append(f'<div id="media-{m["id"]}">'+media_view(m)+'</div>')
  out.append('</div></section>')
- out.append(f'<section class="archive" id="archive"><div class="kicker">Research desk / not all claims verified</div><h2>Open archive</h2><p>Initial research checked against source pages on 28 December 2026. The following source directory and intake backlog preserve research leads without silently promoting them to facts.</p><details open><summary>Source directory ({len(S)})</summary><ol class="source-list">'+''.join(f'<li>{src(s["id"])}<br><span class="meta">{text(s["publisher"])} · {text(s["kind"])}</span></li>' for s in S.values())+'</ol></details>')
+ out.append(f'<section class="archive" id="archive"><h2>Open archive</h2><p>Initial research checked against source pages on 28 December 2026. The following source directory and intake backlog preserve research leads without silently promoting them to facts.</p><details open><summary>Source directory ({len(S)})</summary><ol class="source-list">'+''.join(f'<li>{src(s["id"])}<br><span class="meta">{text(s["publisher"])} · {text(s["kind"])}</span></li>' for s in S.values())+'</ol></details>')
  out.append(f'<details><summary>Original research intake ({len(d["backlog"])} leads, including partial research)</summary><ul>'+''.join(f'<li>{a("#"+r["entity_id"],r["name"]) if "entity_id" in r else text(r["name"])} <span class="meta">· {text(r["category"])} · {text(r["status"].replace("_"," "))}</span></li>' for r in d['backlog'])+'</ul></details><p class="small">{private_archive_note} External media depends on publisher availability. Source-page review does not certify playback, rights beyond the stated license, or attendance at listed events.</p></section></main><footer class="foot"><div class="kicker">Pacific Frequencies / Independent research edition</div><p>Exploration, not an official representation of California’s electronic music scene. No endorsement by any featured artist or organization is implied.</p><div class="small">Editorial references: '+a('https://www.durevie.paris/','Dure Vie')+' · '+a('https://trommelmusic.com/','Trommel')+' · '+a('https://ra.co/','Resident Advisor')+'</div></footer>')
- js=(ROOT/'frontend/main.js').read_text();out.append(f'<script>{js}</script></body></html>')
+ js=(ROOT/'frontend/main.js').read_text()
+ out.append(f'<script>{js}</script><!--\n{font_license}--></body></html>')
  output.parent.mkdir(parents=True,exist_ok=True);output.write_text(''.join(out),encoding='utf-8');print(f'Built {output}')
 if __name__=='__main__':
  parser=argparse.ArgumentParser(description=__doc__)
