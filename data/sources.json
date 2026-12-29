@@ -889,5 +889,32 @@
     "kind": "label catalog",
     "last_verified": "2026-12-28",
     "verification": "The release identifies Dirty Talk among Klein & MBO’s early Italo and proto-house recordings."
+  },
+  {
+    "id": "yoyaku-record-store",
+    "title": "Yoyaku Record Store",
+    "publisher": "Yoyaku",
+    "url": "https://yoyaku.io/store/",
+    "kind": "record shop website",
+    "last_verified": "2026-12-29",
+    "verification": "The shop uses the name Yoyaku Record Store and lists its location in Paris."
+  },
+  {
+    "id": "mixmag-paris-record-shops",
+    "title": "Tour de France des meilleurs disquaires",
+    "publisher": "Mixmag France",
+    "url": "https://mixmag.fr/feature/tour-de-france-meilleurs-disquaires",
+    "kind": "record shop guide",
+    "last_verified": "2026-12-29",
+    "verification": "The Paris section lists Syncrophone, Techno Import, Heartbeat Vinyl and House Monkey Records. The guide is from 2016 and does not establish current operating status."
+  },
+  {
+    "id": "maestropolis-be-there-for-you",
+    "title": "Lucas Moinet: Be There for You",
+    "publisher": "Maestropolis Records",
+    "url": "https://maestropolisrecords.bandcamp.com/album/maestropolis-vol-7-be-there-for-you",
+    "kind": "release credits",
+    "last_verified": "2026-12-29",
+    "verification": "The release credits Lucas Moinet for making the record at Studio 937 and lists the Bruce Vanderro Underground Mix."
   }
 ]

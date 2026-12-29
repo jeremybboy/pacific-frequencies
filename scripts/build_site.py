@@ -8,7 +8,16 @@ import re
 from shutil import copyfile
 from urllib.parse import urlsplit
 
-from editorial import article_photos, place_local_photos, render_article, render_contents, render_front, story_url
+from editorial import (
+    EDITORS_LETTER_PAGE,
+    article_photos,
+    place_local_photos,
+    render_article,
+    render_contents,
+    render_editors_letter,
+    render_front,
+    story_url,
+)
 from field_photos import load_field_photos, render_gallery, render_photo, render_reference_stories, render_tags
 from validate_content import ROOT, load, validate
 
@@ -236,7 +245,7 @@ def render_page(title, body, css, font_license, page_name, private, script="", h
         for url, label in choices if not (page_name == "index.html" and url == home_url)
     )
     if page_name == "index.html":
-        name = '<h1>Pacific Frequencies</h1><p>A French musician’s exploration of California’s electronic soul.</p>'
+        name = '<h1>Pacific Frequencies</h1><p>A French musician’s exploration of West Coast house.</p>'
         mast_class = "masthead"
     else:
         name = link(home_url, "Pacific Frequencies")
@@ -295,9 +304,10 @@ def build(output, field_photos=False):
     if photos:
         css += (ROOT / "frontend/field-photos.css").read_text()
 
-    def write(name, title, body, script=""):
+    def write(name, title, body, script="", extra_css=""):
         path = output if name == "index.html" else output.with_name(name)
-        path.write_text(render_page(title, body, css, font_license, name, field_photos, script, output.name), encoding="utf-8")
+        page = render_page(title, body, css + extra_css, font_license, name, field_photos, script, output.name)
+        path.write_text(page, encoding="utf-8")
 
     home = render_front(data["homepage"], stories, local_photos, image)
     legacy = {section_id: f"archive.html#{section_id}" for section_id in sections}
@@ -314,6 +324,9 @@ def build(output, field_photos=False):
     for photo in public_photos.values():
         copyfile(ROOT / "frontend/public-photos" / photo["file"], assets / photo["file"])
     write("index.html", "", home, redirects)
+    letter = data["editors_letter"]
+    letter_css = (ROOT / "frontend/editors-letter.css").read_text()
+    write(EDITORS_LETTER_PAGE, letter["title"], render_editors_letter(letter, sources, image, stories[0]), extra_css=letter_css)
     write("photos.html", "Photo archive", render_photo_archive(data["public_photos"]))
     write("listen.html", "Listening Room", render_listen(data, entities, sources, media, image, stories[0]))
     write("reading-room.html", "Reading Room", render_reading_room(data["reading_room"], sources))

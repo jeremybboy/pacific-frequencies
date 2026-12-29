@@ -5,6 +5,7 @@ from urllib.parse import urlsplit
 ROOT=Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT/'scripts'))
 from validate_content import load,validate
 from build_site import build
+from editorial import EDITORS_LETTER_PAGE
 class Page(HTMLParser):
  def __init__(self):super().__init__();self.ids=[];self.hrefs=[];self.img=[];self.h1=0
  def handle_starttag(self,tag,attrs):
@@ -63,6 +64,13 @@ class TestArchive(unittest.TestCase):
      path=urlsplit(image['src'])
      if not path.scheme:
       self.assertTrue((root/path.path).is_file(),image['src'])
+   self.assertIn(EDITORS_LETTER_PAGE,pages['index.html'].hrefs)
+   data=load()
+   photos={photo['id']:photo['file'] for photo in data['public_photos']}
+   expected=['photos/'+photos[paragraph['photo']] for section in data['editors_letter']['sections']
+             for paragraph in section['paragraphs'] if 'photo' in paragraph]
+   self.assertEqual([image['src'] for image in pages[EDITORS_LETTER_PAGE].img],expected)
+   self.assertIn('story-los-angeles-on-record.html',pages[EDITORS_LETTER_PAGE].hrefs)
    self.assertIn('archive.html',pages['index.html'].hrefs)
    self.assertIn('listen.html',pages['index.html'].hrefs)
    self.assertIn('photos.html',pages['index.html'].hrefs)

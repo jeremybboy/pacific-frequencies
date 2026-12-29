@@ -1,0 +1,22 @@
+.editors-letter {
+  max-width: 42rem;
+  margin-inline: auto;
+}
+.editors-letter .article-head h1 { font-size: clamp(2.55rem, 6vw, 4.65rem); }
+.letter-byline { margin-top: .85rem; color: var(--muted); }
+.editors-letter .article-prose { max-width: none; }
+.editors-letter .article-prose h2 {
+  margin: 1.5em 0 .55em;
+  font-size: clamp(1.45rem, 3vw, 2rem);
+}
+.editors-letter .article-prose > figure {
+  max-width: 31rem;
+  margin: 1.6rem auto 2rem;
+}
+.letter-footer {
+  margin-top: 2rem;
+  padding-top: 1.15rem;
+  border-top: 1px solid var(--line);
+}
+.letter-footer details { margin-top: 1rem; }
+.letter-footer li { margin-bottom: .3rem; }

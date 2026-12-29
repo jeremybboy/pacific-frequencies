@@ -97,6 +97,15 @@ def validate(data):
    check(item.get('kind') in {'Read','Listen','Watch','Visit'} and item.get('source') in ss,f'{story_id}: invalid editorial link')
   for entity in story.get('related',[]):
    check(entity in es,f'{story_id}: unknown related entry {entity}')
+ letter=data['editors_letter']
+ check(all(letter.get(key) for key in ('title','byline','sections','sources')),'Incomplete editor’s letter')
+ for section in letter.get('sections',[]):
+  check(bool(section.get('paragraphs')),'Empty editor’s letter section')
+  for paragraph in section.get('paragraphs',[]):
+   check(bool(paragraph.get('text')),'Empty editor’s letter paragraph')
+   if 'photo' in paragraph:
+    check(paragraph['photo'] in photos,'Editor’s letter photograph must be a public photo')
+ check(all(source in ss for source in letter.get('sources',[])),'Editor’s letter has an unknown source')
  homepage=data['homepage']
  check(homepage.get('cover_photo') in photos,'Homepage cover must be an approved photo')
  for section in ('shops','events'):
@@ -118,7 +127,7 @@ def validate(data):
  for row in leads.values():check(row['status'] in {'candidate','partially_researched'} and ('entity_id' not in row or row['entity_id'] in es),f'Invalid backlog row {row["id"]}')
  return errors
 
-def load():return {**{n:read(f'data/{n}.json') for n in ('entities','sources','relationships','media')},'sections':read('content/sections.json'),'journey':read('content/listening-journey.json'),'reading_room':read('content/reading-room.json'),'stories':read('content/stories.json'),'homepage':read('content/homepage.json'),'public_photos':read('content/public-photos.json'),'backlog':read('data/research-backlog.json')}
+def load():return {**{n:read(f'data/{n}.json') for n in ('entities','sources','relationships','media')},'sections':read('content/sections.json'),'journey':read('content/listening-journey.json'),'reading_room':read('content/reading-room.json'),'stories':read('content/stories.json'),'homepage':read('content/homepage.json'),'editors_letter':read('content/editors-letter.json'),'public_photos':read('content/public-photos.json'),'backlog':read('data/research-backlog.json')}
 if __name__=='__main__':
  d=load();errors=validate(d)
  if errors:raise SystemExit('\n'.join(errors))
