@@ -14,6 +14,7 @@ from editorial import (
     article_photos,
     place_local_photos,
     render_article,
+    render_artist_profile,
     render_contents,
     render_editors_letter,
     render_front,
@@ -115,6 +116,8 @@ def archive_entry(entry, data, entities, sources, media, items, photo):
         )
     related = f'<h4>Connections</h4><ul>{"".join(related_items)}</ul>' if related_items else ""
     contextual_sources = {item["source_id"] for item in items}
+    if profile := entry.get("profile"):
+        contextual_sources.add(profile["source"])
     actions = [source_link(sources[key]) for key in entry["links"] if key not in contextual_sources]
     actions.extend(
         link(("listen.html" if media[key]["display"] == "video" else "") + "#media-" + key, media[key]["title"])
@@ -128,12 +131,16 @@ def archive_entry(entry, data, entities, sources, media, items, photo):
         related_links = " · ".join(link("#" + key, name) for key, name in related_names.items())
         related_row = f'<p class="entry-related"><span class="meta">Related</span> {related_links}</p>'
     material = contextual_links(items, sources)
+    profile_link = render_artist_profile(entry, sources)
+    field_note = ""
+    if note := entry.get("field_note"):
+        field_note = f'<aside class="artist-note"><h4>Harold’s notes</h4><p>{escape(note)}</p></aside>'
     search = " ".join(entry[key] for key in ("name", "type", "section", "region", "era", "summary"))
     search += " " + " ".join(entry["aliases"])
     return f'''<article class="entry" id="{entry["id"]}" data-search="{escape(search, quote=True)}" data-section="{entry["section"]}">
       <p class="kicker">{escape(entry["type"])}</p><h3>{escape(entry["name"])}</h3>
       <div class="meta">{escape(entry["region"])}<br>{escape(entry["era"])}</div>
-      <p>{escape(entry["summary"])}</p>{material}{action_row}{related_row}
+      <p>{escape(entry["summary"])}</p>{profile_link}{field_note}{material}{action_row}{related_row}
       <details><summary>Sources ({len(entry["sources"])}) · Connections ({len(relations)})</summary>
       <ul>{evidence}</ul>{related}<p class="meta">Source reviewed {escape(entry["last_verified"])}.</p></details>
     </article>'''
@@ -389,7 +396,7 @@ def build(output, field_photos=False):
         page = render_page(title, body, css + extra_css, font_license, name, field_photos, script, output.name)
         path.write_text(page, encoding="utf-8")
 
-    home = render_front(data["homepage"], stories, entities, local_photos, image)
+    home = render_front(data["homepage"], stories, entities, sources, local_photos, image)
     legacy = {section_id: f"archive.html#{section_id}" for section_id in sections}
     legacy.update({entry_id: f"archive.html#{entry_id}" for entry_id in entities})
     legacy.update({"home-listening":"listen.html","archive":"archive.html#archive","visual-library":"archive.html#visual-library",

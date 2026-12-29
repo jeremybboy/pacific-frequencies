@@ -21,7 +21,9 @@ def main():
     letter = json.loads((ROOT / "content/editors-letter.json").read_text())
     comparison = json.loads((ROOT / "content/listening-journey.json").read_text())["comparison"]
     photos = {photo["id"]: photo for photo in json.loads((ROOT / "content/public-photos.json").read_text())}
-    expected_entries = len(json.loads((ROOT / "data/entities.json").read_text()))
+    entities = {entity["id"]: entity for entity in json.loads((ROOT / "data/entities.json").read_text())}
+    sources = {source["id"]: source for source in json.loads((ROOT / "data/sources.json").read_text())}
+    expected_entries = len(entities)
     expected_videos = sum(
         item["display"] == "video" for item in json.loads((ROOT / "data/media.json").read_text())
     )
@@ -53,7 +55,10 @@ def main():
                 assert page.locator(f"#{section} .home-card h3").all_text_contents() == [
                     card["title"] for card in homepage[section]
                 ]
-            assert page.locator("#artists li").all_text_contents() == [artist["name"] for artist in homepage["artists"]]
+            assert page.locator("#artists .artist-name").all_text_contents() == [artist["name"] for artist in homepage["artists"]]
+            artist_links = page.locator("#artists .artist-profile-link")
+            expected = [sources[entities[artist["entity"]]["profile"]["source"]]["url"] for artist in homepage["artists"]]
+            assert artist_links.evaluate_all("(links) => links.map(link => link.getAttribute('href'))") == expected
             assert page.locator(".entry").count() == 0
             letter_link.click()
             assert page.url.endswith(EDITORS_LETTER_PAGE)
@@ -142,6 +147,8 @@ def main():
             page.goto(HOME_PAGE)
             page.locator("#shops").get_by_role("link", name="Luke", exact=True).click()
             luke = page.locator("#luke")
+            assert luke.get_by_role("link", name="Luke on Resident Advisor").count() == 1
+            assert luke.get_by_role("heading", name="Harold’s notes").count() == 1
             assert luke.locator(".context-links").get_by_role("link", name="Tanz Talks 009: Agora").count() == 1
             luke.locator(".entry-related").get_by_role("link", name="Agora Records").click()
             assert page.url.endswith("archive.html#agora")

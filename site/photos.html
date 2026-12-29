@@ -553,6 +553,32 @@ details ul { padding-left: 1.2em; }
 }
 .entry .entry-related { margin-top: .8rem; font-size: .875rem; }
 .teaser-copy .home-related { font-size: .875rem; }
+
+.artist-name {
+  display: block;
+  min-block-size: 24px;
+  color: var(--ink);
+  font-weight: 600;
+  text-decoration: none;
+}
+.artist-name:is(:hover, :focus-visible) {
+  color: var(--accent);
+  text-decoration: underline;
+}
+.artist-profile-link {
+  display: inline-block;
+  min-block-size: 24px;
+  margin-top: .2rem;
+  font-size: .8125rem;
+  line-height: 1.4;
+}
+.artist-note {
+  border-left: 1px solid var(--line);
+  margin-block: 1rem;
+  padding-inline-start: .75rem;
+}
+.artist-note h4 { font-size: .875rem; }
+.entry .artist-note p { margin-block: .3rem 0; }
 </style>
 </head>
 <body>
@@ -772,7 +798,7 @@ details ul { padding-left: 1.2em; }
     </figure><figure class="documentary-photo" id="photo-wearabouts-justjoe" data-photo-number="85" data-caption-basis="supplied_context">
       <div class="photo-frame"><a class="full-photograph" href="photos/wearabouts-justjoe.webp"><img src="photos/wearabouts-justjoe.webp" alt="Black-and-white photograph of a DJ booth beneath disco balls."
         width="1040" height="1300" loading="lazy" referrerpolicy="no-referrer" onerror="this.hidden=true"></a></div>
-      <figcaption>JustJoe at Wearabouts LA, Bar Franca. Harold Al Souk also played at the party and identifies himself behind JustJoe in this photograph.<small class="photo-tags">JustJoe · Harold Al Souk</small></figcaption>
+      <figcaption>JustJoe at Wearabouts LA, Bar Franca. Harold Al Souk also played at the party and identifies himself behind JustJoe in this photograph.<small class="photo-tags"><a href="archive.html#justjoe">JustJoe</a> · <a href="archive.html#harold-al-souk">Harold Al Souk</a></small></figcaption>
     </figure></div></section>
     </div></main>
  <footer class="foot"><p>Pacific Frequencies · An independent publication by Harold Al Souk</p>

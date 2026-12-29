@@ -489,7 +489,8 @@
     "type": "released_on",
     "explanation": "The label catalog credits Jeremy Groove on volume 6, Better Feelings EP.",
     "sources": [
-      "maestropolis"
+      "maestropolis",
+      "jeremy-better-feelings"
     ],
     "status": "documented",
     "last_verified": "2026-12-28"
@@ -534,6 +535,169 @@
       "ssla-dec27"
     ],
     "explanation": "Sunday Sessions listed the venue for its December 2026 vinyl sets and record fair.",
+    "status": "documented"
+  },
+  {
+    "from_id": "luke",
+    "to_id": "pch",
+    "type": "billed_at",
+    "sources": [
+      "pch-endless-summer"
+    ],
+    "explanation": "The Pacific Coast House Endless Summer lineup included Luke and Big Sam.",
+    "status": "documented"
+  },
+  {
+    "from_id": "hazy",
+    "to_id": "chapter-one-records",
+    "type": "billed_at",
+    "sources": [
+      "chapter-one-ra"
+    ],
+    "explanation": "Resident Advisor lists Hazy on the shop’s reopening bill.",
+    "status": "documented"
+  },
+  {
+    "from_id": "hudl",
+    "to_id": "chapter-one-records",
+    "type": "billed_at",
+    "sources": [
+      "chapter-one-ra"
+    ],
+    "explanation": "Resident Advisor lists H.U.D.L back-to-back with Hazy at the reopening.",
+    "status": "documented"
+  },
+  {
+    "from_id": "max-coletto",
+    "to_id": "chapter-one-records",
+    "type": "billed_at",
+    "sources": [
+      "chapter-one-ra"
+    ],
+    "explanation": "Max Coletto was listed on the shop’s reopening lineup.",
+    "status": "documented"
+  },
+  {
+    "from_id": "hazy",
+    "to_id": "park-day",
+    "type": "associated_with",
+    "sources": [
+      "park-day-ra"
+    ],
+    "explanation": "The organizer listing names Hazy as one of the Park Day contacts.",
+    "status": "documented"
+  },
+  {
+    "from_id": "hudl",
+    "to_id": "park-day",
+    "type": "associated_with",
+    "sources": [
+      "park-day-ra"
+    ],
+    "explanation": "The organizer listing names H.U.D.L as one of the Park Day contacts.",
+    "status": "documented"
+  },
+  {
+    "from_id": "neeko",
+    "to_id": "melt",
+    "type": "associated_with",
+    "sources": [
+      "neeko-melt-set"
+    ],
+    "explanation": "nee.ko plays a recorded Los Angeles session published in collaboration with MELT.",
+    "status": "documented"
+  },
+  {
+    "from_id": "neeko",
+    "to_id": "agora",
+    "type": "associated_with",
+    "sources": [
+      "agora-opening-ra",
+      "neeko-nicolas-pera"
+    ],
+    "explanation": "Resident Advisor names Nicolas Pera among the artists and DJs running Agora at its opening.",
+    "status": "documented"
+  },
+  {
+    "from_id": "coe",
+    "to_id": "agora",
+    "type": "billed_at",
+    "sources": [
+      "coe-agora-set"
+    ],
+    "explanation": "Agora published an in-store DJ set by $coe.",
+    "status": "documented"
+  },
+  {
+    "from_id": "dylan-payne",
+    "to_id": "sunday-sessions",
+    "type": "billed_at",
+    "sources": [
+      "dylan-ssla-set",
+      "dylan-ssla-all-night"
+    ],
+    "explanation": "Sunday Sessions published his vinyl set and later billed him for a separate all-night session.",
+    "status": "documented"
+  },
+  {
+    "from_id": "sky-rivers",
+    "to_id": "sunday-sessions",
+    "type": "billed_at",
+    "sources": [
+      "sky-rivers-ssla"
+    ],
+    "explanation": "The organizer published his vinyl set.",
+    "status": "documented"
+  },
+  {
+    "from_id": "sky-rivers",
+    "to_id": "melt",
+    "type": "billed_at",
+    "sources": [
+      "sky-rivers-ra"
+    ],
+    "explanation": "The artist profile lists appearances on MELT bills.",
+    "status": "documented"
+  },
+  {
+    "from_id": "kaveh",
+    "to_id": "justjoe",
+    "type": "collaborated_with",
+    "sources": [
+      "kaveh-justjoe-freak"
+    ],
+    "explanation": "Slacker 85 credits Kaveh and JustJoe together on Freak.",
+    "status": "documented"
+  },
+  {
+    "from_id": "sunday-brunch",
+    "to_id": "lanky",
+    "type": "founded_by_artist",
+    "sources": [
+      "lanky-links",
+      "sunday-brunch-pace"
+    ],
+    "explanation": "PACE’s Sunday Brunch event names Lanky and Mr. Blimp as co-founders.",
+    "status": "documented"
+  },
+  {
+    "from_id": "jonny-sum",
+    "to_id": "neeko",
+    "type": "associated_with",
+    "sources": [
+      "neeko-jonny-airliner"
+    ],
+    "explanation": "The two DJs were billed together for an all-vinyl event at The Airliner.",
+    "status": "documented"
+  },
+  {
+    "from_id": "raamy",
+    "to_id": "ray-kash",
+    "type": "associated_with",
+    "sources": [
+      "ray-kash-local-love"
+    ],
+    "explanation": "Both were billed for the same Temple event.",
     "status": "documented"
   }
 ]

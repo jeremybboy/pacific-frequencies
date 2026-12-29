@@ -973,10 +973,12 @@
     "caption_basis": "supplied_context",
     "tags": [
       {
-        "label": "JustJoe"
+        "label": "JustJoe",
+        "entity": "justjoe"
       },
       {
-        "label": "Harold Al Souk"
+        "label": "Harold Al Souk",
+        "entity": "harold-al-souk"
       }
     ]
   },

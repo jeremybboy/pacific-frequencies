@@ -46,7 +46,17 @@ def article_photos(story, local_photos, image):
     return "".join(image(photo_id, documentary=True) for photo_id in story.get("article_images", primary))
 
 
-def render_front(homepage, stories, entities, local_photos, image):
+def render_artist_profile(entry, sources):
+    profile = entry.get("profile")
+    if not profile:
+        return ""
+    url = escape(sources[profile["source"]]["url"], quote=True)
+    label = escape(profile["platform"])
+    description = escape(f'{entry["name"]} on {profile["platform"]}', quote=True)
+    return f'<a class="artist-profile-link" href="{url}" aria-label="{description}">{label} ↗</a>'
+
+
+def render_front(homepage, stories, entities, sources, local_photos, image):
     cover = stories[0]
     by_id = {story["id"]: story for story in stories}
     cover_override = local_photos.get(("cover", cover["id"]))
@@ -88,10 +98,10 @@ def render_front(homepage, stories, entities, local_photos, image):
     atmosphere = "".join(image(photo_id, documentary=True) for photo_id in homepage["atmosphere"])
     artists = []
     for artist in homepage["artists"]:
+        entity = artist["entity"]
         name = escape(artist["name"])
-        if entity := artist.get("entity"):
-            name = f'<a href="archive.html#{entity}">{name}</a>'
-        artists.append(f"<li>{name}</li>")
+        profile = render_artist_profile(entities[entity], sources)
+        artists.append(f'<li><a class="artist-name" href="archive.html#{entity}">{name}</a>{profile}</li>')
 
     return f"""
     <section class="cover-story" id="cover">

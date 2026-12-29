@@ -85,6 +85,13 @@ class TestArchive(unittest.TestCase):
    self.assertIn('Future Music',html['archive.html'])
    self.assertIn('Perfect Circuit',html['archive.html'])
    sources={source['id']:source['url'] for source in data['sources']}
+   entities={entity['id']:entity for entity in data['entities']}
+   for artist in data['homepage']['artists']:
+    entity=entities[artist['entity']]
+    self.assertIn(sources[entity['profile']['source']],pages['index.html'].hrefs)
+   for entity in entities.values():
+    if entity['type']=='artist':
+     self.assertIn(sources[entity['profile']['source']],pages['archive.html'].hrefs)
    self.assertTrue({'photos.html','listen.html'}.issubset(pages['archive.html'].hrefs))
    for group in data['reading_room']:
     for item in group['items']:

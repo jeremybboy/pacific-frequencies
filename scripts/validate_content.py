@@ -28,6 +28,15 @@ def validate(data):
  for e in es.values():
   check(e.get('type') in TYPES,f'{e["id"]}: invalid type');check(e.get('section') in sec,f'{e["id"]}: invalid section')
   check(all(e.get(k) for k in ('name','region','era','summary','sources','last_verified')),f'{e["id"]}: missing content')
+  if e.get('type')=='artist':
+   check('profile' in e,f'{e["id"]}: artist needs a public profile or listening link')
+  if 'profile' in e:
+   profile=e['profile']
+   check(e['type']=='artist' and bool(profile.get('platform')) and profile.get('source') in ss
+         and profile['source'] in e['sources'],
+         f'{e["id"]}: invalid artist profile link')
+  if 'field_note' in e:
+   check(e['type']=='artist' and bool(e['field_note'].strip()),f'{e["id"]}: invalid artist field note')
   check(e['status']=='source_checked',f'{e["id"]}: not source checked')
   for s in e['sources']+e['links']:check(s in ss,f'{e["id"]}: unknown source {s}')
   for m in e['media']:check(m in ms,f'{e["id"]}: unknown media {m}')
@@ -132,8 +141,7 @@ def validate(data):
   name=artist.get('name','').strip().casefold()
   check(bool(name) and name not in names,'Homepage artists require unique names')
   names.add(name)
-  if 'entity' in artist:
-   check(es.get(artist['entity'],{}).get('type')=='artist',f'Invalid homepage artist link: {name}')
+  check(es.get(artist.get('entity'),{}).get('type')=='artist',f'Invalid homepage artist link: {name}')
  check(bool(names),'Homepage artist list is empty')
  leads=index(data['backlog'],'backlog')
  for row in leads.values():check(row['status'] in {'candidate','partially_researched'} and ('entity_id' not in row or row['entity_id'] in es),f'Invalid backlog row {row["id"]}')

@@ -553,6 +553,32 @@ details ul { padding-left: 1.2em; }
 }
 .entry .entry-related { margin-top: .8rem; font-size: .875rem; }
 .teaser-copy .home-related { font-size: .875rem; }
+
+.artist-name {
+  display: block;
+  min-block-size: 24px;
+  color: var(--ink);
+  font-weight: 600;
+  text-decoration: none;
+}
+.artist-name:is(:hover, :focus-visible) {
+  color: var(--accent);
+  text-decoration: underline;
+}
+.artist-profile-link {
+  display: inline-block;
+  min-block-size: 24px;
+  margin-top: .2rem;
+  font-size: .8125rem;
+  line-height: 1.4;
+}
+.artist-note {
+  border-left: 1px solid var(--line);
+  margin-block: 1rem;
+  padding-inline-start: .75rem;
+}
+.artist-note h4 { font-size: .875rem; }
+.entry .artist-note p { margin-block: .3rem 0; }
 .comparison-section {
   scroll-margin-top: 1rem;
 }
