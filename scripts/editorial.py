@@ -46,6 +46,10 @@ def editorial_photos(story, placement, local_photos, image):
 def render_front(stories, sections, local_photos, image):
     cover, *features = stories
     cover_image = editorial_photos(cover, "cover", local_photos, image)
+    listening_link = (
+        f'<a class="story-action" href="{story_url(cover)}#start-listening">Hear the three records ↗</a>'
+        if cover.get("listening") else ""
+    )
     featured = []
     for story in features:
         if not story.get("featured", True):
@@ -57,11 +61,12 @@ def render_front(stories, sections, local_photos, image):
           <div class="teaser-copy">
             <p class="story-label">{escape(sections[story["section"]])}</p>
             <h3><a href="{story_url(story)}">{escape(story["title"])}</a></h3>
+            <p>{escape(story["intro"])}</p>
           </div>
         </article>""")
     feature_section = f"""
     <section class="featured-stories" id="featured">
-      <h2>Featured stories</h2>
+      <h2>Follow the scene</h2>
       <div class="featured-grid">{"".join(featured)}</div>
     </section>""" if featured else ""
     return f"""
@@ -70,21 +75,22 @@ def render_front(stories, sections, local_photos, image):
       <div class="cover-copy">
         <p class="story-label">Cover story · {escape(sections[cover["section"]])}</p>
         <h2><a href="{story_url(cover)}">{escape(cover["title"])}</a></h2>
-        <p>{escape(cover["intro"])}</p>
+        <p>{escape(cover["intro"])}</p>{listening_link}
       </div>
     </section>{feature_section}"""
 
 
 def render_contents(sections, entities, stories):
     items = []
-    additional = {story["section"]: story for story in stories if not story.get("featured", True)}
+    additional = [story for story in stories if not story.get("featured", True)]
     for section in sections:
         section_id = section["id"]
         title = escape(section["title"])
         entry = entities.get(section.get("featured_entity"))
         pick = f'<a href="#{entry["id"]}">{escape(entry["name"])}</a>' if entry else escape(section.get("index_text", ""))
-        if story := additional.get(section_id):
-            pick += f' · <a href="{story_url(story)}">{escape(story["title"])}</a>'
+        story_links = [f'<a href="{story_url(story)}">{escape(story["title"])}</a>'
+                       for story in additional if story["section"] == section_id]
+        pick = " · ".join(item for item in [pick, *story_links] if item)
         detail = f"<p>{pick}</p>" if pick else ""
         items.append(f'<li><h3><a href="#{section_id}">{title}</a></h3>{detail}</li>')
     return f"""
@@ -94,7 +100,7 @@ def render_contents(sections, entities, stories):
     </section>"""
 
 
-def render_article(story, next_story, sections, entities, sources, photographs, home_url):
+def render_article(story, next_story, sections, entities, sources, photographs, home_url, image):
     story_id = "story-" + story["id"]
     reference_ids = list(dict.fromkeys(source_id for paragraph in story["body"]
                                        for source_id in paragraph["sources"]))
@@ -109,6 +115,8 @@ def render_article(story, next_story, sections, entities, sources, photographs, 
                 f'<a href="#{story_id}-source-{number}" aria-label="Source {number}: {source_title}">{number}</a>'
             )
         evidence.append(f'<p>{escape(paragraph["text"])} <sup>{", ".join(citations)}</sup></p>')
+        if photo := paragraph.get("photo"):
+            evidence.append(image(photo, documentary=True))
     source_links = "".join(
         f'<li id="{story_id}-source-{number}">{publisher_link(sources[source_id])}</li>'
         for number, source_id in enumerate(reference_ids, 1)
@@ -126,16 +134,29 @@ def render_article(story, next_story, sections, entities, sources, photographs, 
         f'<a href="{story_url(next_story)}">{escape(next_story["title"])}</a></p>' if next_story else ""
     )
     photo_section = f'<div class="article-photographs">{photographs}</div>' if photographs else ""
+    listen_section = ""
+    if picks := story.get("listening"):
+        tracks = "".join(
+            f'<li><div><p class="story-label">{escape(pick["artist"])}</p>'
+            f'{publisher_link(sources[pick["source"]])}</div><p>{escape(pick["cue"])}</p></li>'
+            for pick in picks
+        )
+        listen_section = f"""
+      <section class="story-listen" id="start-listening">
+        <h2>Start with three records</h2>
+        <ol>{tracks}</ol>
+      </section>"""
+    byline = f' · {escape(story["byline"])}' if story.get("byline") else ""
     return f"""
     <article class="editorial-article" id="{story_id}">
       <header class="article-head">
         <a href="{escape(home_url, quote=True)}#featured" class="article-return">← In this edition</a>
-        <p class="story-label">{escape(sections[story["section"]])} · {escape(story["kind"])}</p>
+        <p class="story-label">{escape(sections[story["section"]])} · {escape(story["kind"])}{byline}</p>
         <h1>{escape(story["title"])}</h1>
         <p class="article-deck">{escape(story["intro"])}</p>
-      </header>{photo_section}
+      </header>{listen_section}{photo_section}
       <div class="article-layout">
-        <div class="article-prose">{"".join(evidence)}</div>
+        <div class="article-prose">{"".join(evidence)}{next_link}</div>
         <aside class="article-aside" aria-label="Sources and related material">
           <h2>Read, listen and watch</h2>
           <ul>{media_links}</ul>
@@ -145,7 +166,7 @@ def render_article(story, next_story, sections, entities, sources, photographs, 
       </div>
       <div class="article-sources">
         <h2>Sources</h2>
-        <ol>{source_links}</ol>{next_link}
+        <ol>{source_links}</ol>
       </div>
     </article>"""
 

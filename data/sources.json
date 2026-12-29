@@ -772,5 +772,122 @@
     "kind": "label catalog",
     "last_verified": "2026-12-28",
     "verification": "Publisher page confirms the 2023 vinyl and digital release and identifies Lucas Moinet as the sleeve artist."
+  },
+  {
+    "id": "abc-sale-hours",
+    "title": "California ABC: hours of alcohol sales",
+    "publisher": "California Department of Alcoholic Beverage Control",
+    "url": "https://www.abc.ca.gov/education/merchant-education/off-sale-licensee-informational-guide/hours-of-sale/",
+    "kind": "regulatory guidance",
+    "last_verified": "2026-12-28",
+    "verification": "ABC summarizes Business and Professions Code section 25631, which generally restricts licensed alcohol sales from 2 to 6 a.m."
+  },
+  {
+    "id": "ra-la-clubbing",
+    "title": "Clubbing in Los Angeles",
+    "publisher": "Resident Advisor",
+    "url": "https://ra.co/features/1647",
+    "kind": "historical feature",
+    "last_verified": "2026-12-28",
+    "verification": "The reported history dates the Moonshine warehouse parties in West Los Angeles to 1989."
+  },
+  {
+    "id": "melt-tomiie-oct-2025",
+    "title": "MELT: Satoshi Tomiie and Ricardo Roessel",
+    "publisher": "Resident Advisor / promoter listing",
+    "url": "https://ra.co/events/2253556",
+    "kind": "event listing",
+    "last_verified": "2026-12-28",
+    "verification": "The organizer lists Satoshi Tomiie and Ricardo Roessel on October 11, 2025."
+  },
+  {
+    "id": "dialogue-shonky",
+    "title": "Dialogue: Shonky day party",
+    "publisher": "Resident Advisor / promoter listing",
+    "url": "https://ra.co/events/2425220",
+    "kind": "event listing",
+    "last_verified": "2026-12-28",
+    "verification": "The day-party listing names Shonky, Lubelski, Silky and Enzo Muro. The venue field is TBA."
+  },
+  {
+    "id": "certified-groovers-vinyl",
+    "title": "Certified Groovers: IAN, YUM & GIL, vinyl only",
+    "publisher": "Resident Advisor / promoter listing",
+    "url": "https://ra.co/events/2399671",
+    "kind": "event listing",
+    "last_verified": "2026-12-28",
+    "verification": "The published event identifies Certified Groovers and describes a vinyl-only program."
+  },
+  {
+    "id": "in-between-call-super-yu-su",
+    "title": "In Between: Call Super & Yu Su",
+    "publisher": "Resident Advisor / promoter listing",
+    "url": "https://ra.co/events/2330213",
+    "kind": "event listing",
+    "last_verified": "2026-12-28",
+    "verification": "The event listing identifies In Between and bills Call Super and Yu Su in Los Angeles."
+  },
+  {
+    "id": "loc-nwa",
+    "title": "Straight Outta Compton",
+    "publisher": "Library of Congress National Recording Registry",
+    "url": "https://loc.gov/static/programs/national-recording-preservation-board/documents/StraightOuttaCompton.pdf",
+    "kind": "historical catalog essay",
+    "last_verified": "2026-12-28",
+    "verification": "The National Recording Registry essay documents N.W.A, including Eazy-E and Dr. Dre, and the Compton recording."
+  },
+  {
+    "id": "warren-g-regulate-interview",
+    "title": "Warren G revisits Regulate: The G-Funk Era",
+    "publisher": "Recording Academy",
+    "url": "https://www.grammy.com/news/warren-g-interview-regulate-g-funk-era-nate-dogg-30th-anniversary/",
+    "kind": "artist interview",
+    "last_verified": "2026-12-28",
+    "verification": "Warren G discusses Regulate, Nate Dogg and the G-funk album in a first-person interview."
+  },
+  {
+    "id": "chicago-house-wttw",
+    "title": "How a Group of Chicago Friends Laid the Foundation for the House Music Movement",
+    "publisher": "WTTW Chicago",
+    "url": "https://www.wttw.com/chicago-stories/house-music/foundation-for-the-house-music-movement",
+    "kind": "historical feature",
+    "last_verified": "2026-12-28",
+    "verification": "Documents Chicago dance floors and the people who helped shape house music."
+  },
+  {
+    "id": "masters-at-work-ny",
+    "title": "Masters At Work on growing up in New York and making records",
+    "publisher": "Red Bull Music Academy",
+    "url": "https://www.redbullmusicacademy.com/lectures/masters-at-work/",
+    "kind": "artist interview",
+    "last_verified": "2026-12-28",
+    "verification": "Louie Vega and Kenny Dope discuss early musical and production experiences in New York."
+  },
+  {
+    "id": "stardust-making",
+    "title": "Stardust on making Music Sounds Better With You",
+    "publisher": "The Guardian",
+    "url": "https://www.theguardian.com/culture/2023/apr/03/stardust-music-sounds-better-with-you-michel-gondry",
+    "kind": "artist interview",
+    "last_verified": "2026-12-28",
+    "verification": "Alan Braxe identifies the Chaka Khan sample and describes how Stardust developed and played the track."
+  },
+  {
+    "id": "gerald-manchester",
+    "title": "A Guy Called Gerald: The Man from Manchester",
+    "publisher": "Roland Articles",
+    "url": "https://articles.roland.com/a-guy-called-gerald-man-from-manchester/",
+    "kind": "artist interview",
+    "last_verified": "2026-12-28",
+    "verification": "Gerald Simpson describes working with the TB-303 in the production of Voodoo Ray."
+  },
+  {
+    "id": "klein-mbo-dejavu",
+    "title": "Klein & MBO: De-Ja-Vu",
+    "publisher": "Klein & MBO Records",
+    "url": "https://www.kleinandmbo.com/nang238.html",
+    "kind": "label catalog",
+    "last_verified": "2026-12-28",
+    "verification": "The release identifies Dirty Talk among Klein & MBO’s early Italo and proto-house recordings."
   }
 ]
