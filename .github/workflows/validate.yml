@@ -1,0 +1,51 @@
+name: Validate research archive
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - run: python scripts/validate_content.py
+      - run: python scripts/build_site.py
+      - run: python -m unittest discover -s tests
+      - run: git diff --exit-code -- site/index.html
+      - name: Prepare the public Pages artifact
+        run: |
+          mkdir -p "$RUNNER_TEMP/pacific-frequencies-pages"
+          install -m 0644 site/index.html "$RUNNER_TEMP/pacific-frequencies-pages/index.html"
+          install -m 0644 llms.txt "$RUNNER_TEMP/pacific-frequencies-pages/llms.txt"
+      - name: Upload the Pages artifact
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: ${{ runner.temp }}/pacific-frequencies-pages
+
+  deploy:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: validate
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    concurrency:
+      group: github-pages
+    environment:
+      name: github-pages
+      url: ${{ steps.publish.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: publish
+        uses: actions/deploy-pages@v4

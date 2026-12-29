@@ -1,0 +1,342 @@
+[
+  {
+    "id": "skyline-image",
+    "title": "Downtown LA skyline",
+    "kind": "image",
+    "source_id": "skyline-photo",
+    "creator": "Serouj",
+    "rights": "Public domain",
+    "caption": "Downtown Los Angeles viewed from Griffith Observatory, 2006.",
+    "alt": "Historic photograph of downtown Los Angeles skyline.",
+    "related": [
+      "real-scenes"
+    ],
+    "last_verified": "2026-12-28",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/b/ba/Downtown_Los_Angeles_skyline.jpg",
+    "dimensions": [1274, 752],
+    "date": "2006-12-19",
+    "display": "remote_image",
+    "license_url": "https://commons.wikimedia.org/wiki/File:Downtown_Los_Angeles_skyline.jpg",
+    "asset_status": "Image visually reviewed via web; local download unavailable; no local copy."
+  },
+  {
+    "id": "lowrider-image",
+    "title": "Syd’s Pink Lowrider Bike",
+    "kind": "image",
+    "source_id": "lowrider-photo",
+    "creator": "Marc Levin",
+    "rights": "CC BY 2.0",
+    "caption": "A lowrider bicycle at Festival de los Gente near the historic Sixth Street Bridge, 2007.",
+    "alt": "Pink and chrome lowrider bicycle at a Los Angeles cultural festival.",
+    "related": [
+      "lowrider-culture"
+    ],
+    "last_verified": "2026-12-28",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/e/e8/Syd%27s_Pink_Lowrider_Bike.jpg",
+    "preview_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e8/Syd%27s_Pink_Lowrider_Bike.jpg/1280px-Syd%27s_Pink_Lowrider_Bike.jpg",
+    "dimensions": [3888, 2592],
+    "date": "2007-10-28",
+    "display": "remote_image",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/",
+    "asset_status": "Image visually reviewed via web; local download unavailable; no local copy."
+  },
+  {
+    "id": "tr08-reference",
+    "title": "Roland TR-08 photograph",
+    "kind": "image",
+    "source_id": "tr08-photo",
+    "creator": "Davidblurton",
+    "rights": "CC BY-SA 4.0",
+    "caption": "A Roland TR-08, a modern remake of the TR-808, photographed in 2019.",
+    "alt": "Photograph of a Roland TR-08 drum machine.",
+    "related": [
+      "tr808"
+    ],
+    "last_verified": "2026-12-28",
+    "date": "2019-01-14",
+    "display": "remote_image",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/e/e5/Roland_TR-08.jpg",
+    "preview_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e5/Roland_TR-08.jpg/1280px-Roland_TR-08.jpg",
+    "dimensions": [3629, 2040],
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "asset_status": "Commons license reviewed; 1280px Wikimedia rendition verified on 2026-12-28."
+  },
+  {
+    "id": "low-rider-video",
+    "title": "Low Rider",
+    "kind": "video",
+    "source_id": "war-video",
+    "creator": "WAR",
+    "rights": "Publisher-hosted; no download permission asserted",
+    "caption": "Official video, restored from the original film.",
+    "alt": "Low Rider",
+    "related": [
+      "low-rider"
+    ],
+    "last_verified": "2026-12-28",
+    "display": "video",
+    "youtube_id": "BsrqKE1iqqo",
+    "asset_status": "Official publisher video found; playback and embed availability not tested."
+  },
+  {
+    "id": "regulate-video-media",
+    "title": "Regulate",
+    "kind": "video",
+    "source_id": "regulate-video",
+    "creator": "Warren G",
+    "rights": "Publisher-hosted; no download permission asserted",
+    "caption": "Official music video of the 1994 recording.",
+    "alt": "Regulate",
+    "related": [
+      "regulate"
+    ],
+    "last_verified": "2026-12-28",
+    "display": "video",
+    "youtube_id": "1plPyJdXKIY",
+    "asset_status": "Official publisher video found; playback and embed availability not tested."
+  },
+  {
+    "id": "ra-documentary",
+    "title": "Real Scenes: Los Angeles",
+    "kind": "video",
+    "source_id": "ra-video",
+    "creator": "Resident Advisor",
+    "rights": "Publisher-hosted; no download permission asserted",
+    "caption": "2016 documentary on the city’s underground networks.",
+    "alt": "Real Scenes: Los Angeles",
+    "related": [
+      "real-scenes"
+    ],
+    "last_verified": "2026-12-28",
+    "display": "video",
+    "youtube_id": "Gj7SiPX_1sM",
+    "asset_status": "Official publisher video found; playback and embed availability not tested."
+  },
+  {
+    "id": "ssla-documentary",
+    "title": "Sunday Sessions LA",
+    "kind": "video",
+    "source_id": "ssla-film",
+    "creator": "Trommel",
+    "rights": "Publisher-hosted; no download permission asserted",
+    "caption": "2025 mini-documentary on vinyl, Agora and MELT.",
+    "alt": "Sunday Sessions LA",
+    "related": [
+      "sunday-sessions"
+    ],
+    "last_verified": "2026-12-28",
+    "display": "video",
+    "youtube_id": "sOgdSkrYBc8",
+    "asset_status": "Official publisher video found; playback and embed availability not tested."
+  },
+  {
+    "id": "pc-tour",
+    "title": "Perfect Circuit showroom tour",
+    "kind": "video",
+    "source_id": "pc-video",
+    "creator": "Perfect Circuit",
+    "rights": "Publisher-hosted; no download permission asserted",
+    "caption": "Tour of the Burbank electronic instrument showroom, 2022.",
+    "alt": "Perfect Circuit showroom tour",
+    "related": [
+      "perfect-circuit"
+    ],
+    "last_verified": "2026-12-28",
+    "display": "video",
+    "youtube_id": "TEQbZga6Wvk",
+    "asset_status": "Official publisher video found; playback and embed availability not tested."
+  },
+  {
+    "id": "cowley-record",
+    "title": "Megatron Man / Menergy",
+    "kind": "source_media",
+    "source_id": "cowley-listen",
+    "creator": "Patrick Cowley / Unidisc",
+    "rights": "Link only; reproduction rights not asserted",
+    "caption": "Catalog listening and artwork on the publisher page.",
+    "alt": "Megatron Man / Menergy",
+    "related": [
+      "menergy"
+    ],
+    "last_verified": "2026-12-28",
+    "display": "link",
+    "asset_status": "Source page reviewed; individual media assets not copied."
+  },
+  {
+    "id": "egyptian-record",
+    "title": "Everything She Wants",
+    "kind": "source_media",
+    "source_id": "egyptian-track",
+    "creator": "The Egyptian Lover",
+    "rights": "Link only; reproduction rights not asserted",
+    "caption": "Artist-hosted record and audio.",
+    "alt": "Everything She Wants",
+    "related": [
+      "everything-she-wants"
+    ],
+    "last_verified": "2026-12-28",
+    "display": "link",
+    "asset_status": "Source page reviewed; individual media assets not copied."
+  },
+  {
+    "id": "jazz-record",
+    "title": "Jazz Salad",
+    "kind": "source_media",
+    "source_id": "pch-jazz",
+    "creator": "Pacific Coast House",
+    "rights": "Link only; reproduction rights not asserted",
+    "caption": "Reissue sleeve, short audio clips and Sam Robson’s liner notes.",
+    "alt": "Jazz Salad",
+    "related": [
+      "jazz-salad"
+    ],
+    "last_verified": "2026-12-28",
+    "display": "link",
+    "asset_status": "Source page reviewed; individual media assets not copied."
+  },
+  {
+    "id": "hank-record",
+    "title": "The People Passing By EP",
+    "kind": "source_media",
+    "source_id": "hank-ep",
+    "creator": "Kopa Records",
+    "rights": "Link only; reproduction rights not asserted",
+    "caption": "Official release page with artwork and listening.",
+    "alt": "The People Passing By EP",
+    "related": [
+      "hank-people"
+    ],
+    "last_verified": "2026-12-28",
+    "display": "link",
+    "asset_status": "Source page reviewed; individual media assets not copied."
+  },
+  {
+    "id": "hippe-record",
+    "title": "Strange Daze EP",
+    "kind": "source_media",
+    "source_id": "hippe-ep",
+    "creator": "Kopa Records",
+    "rights": "Link only; reproduction rights not asserted",
+    "caption": "Official release page and track previews.",
+    "alt": "Strange Daze EP",
+    "related": [
+      "strange-daze"
+    ],
+    "last_verified": "2026-12-28",
+    "display": "link",
+    "asset_status": "Source page reviewed; individual media assets not copied."
+  },
+  {
+    "id": "warehouse-record",
+    "title": "The Warehouse EP",
+    "kind": "source_media",
+    "source_id": "jeremy-ep",
+    "creator": "Jeremy Groove",
+    "rights": "Link only; reproduction rights not asserted",
+    "caption": "Artist’s release page with audio and sleeve.",
+    "alt": "The Warehouse EP",
+    "related": [
+      "warehouse-ep"
+    ],
+    "last_verified": "2026-12-28",
+    "display": "link",
+    "asset_status": "Source page reviewed; individual media assets not copied."
+  },
+  {
+    "id": "mungo-record",
+    "title": "Vamos A La Beach",
+    "kind": "source_media",
+    "source_id": "mungo-ep",
+    "creator": "Limousine Dream",
+    "rights": "Link only; reproduction rights not asserted",
+    "caption": "Official release page, vinyl information and artwork.",
+    "alt": "Vamos A La Beach",
+    "related": [
+      "vamos"
+    ],
+    "last_verified": "2026-12-28",
+    "display": "link",
+    "asset_status": "Source page reviewed; individual media assets not copied."
+  },
+  {
+    "id": "glendale-record",
+    "title": "Glendale Dub",
+    "kind": "source_media",
+    "source_id": "glendale",
+    "creator": "Deep Steppe",
+    "rights": "Link only; reproduction rights not asserted",
+    "caption": "Label release with vinyl artwork and audio clips.",
+    "alt": "Glendale Dub",
+    "related": [
+      "glendale-dub"
+    ],
+    "last_verified": "2026-12-28",
+    "display": "link",
+    "asset_status": "Source page reviewed; individual media assets not copied."
+  },
+  {
+    "id": "vsm-album",
+    "title": "Vintage Synth Museum EP",
+    "kind": "source_media",
+    "source_id": "vsm-record",
+    "creator": "Highland Park Sleep Collective",
+    "rights": "Link only; reproduction rights not asserted",
+    "caption": "Recorded at the museum; artist page with audio and artwork.",
+    "alt": "Vintage Synth Museum EP",
+    "related": [
+      "vsm",
+      "highland-park-sleep"
+    ],
+    "last_verified": "2026-12-28",
+    "display": "link",
+    "asset_status": "Source page reviewed; individual media assets not copied."
+  },
+  {
+    "id": "agora-article",
+    "title": "Tanz Talks: Agora",
+    "kind": "source_media",
+    "source_id": "agora-interview",
+    "creator": "Tanzform",
+    "rights": "Link only; reproduction rights not asserted",
+    "caption": "Interview and shop photography on the original article.",
+    "alt": "Tanz Talks: Agora",
+    "related": [
+      "agora"
+    ],
+    "last_verified": "2026-12-28",
+    "display": "link",
+    "asset_status": "Source page reviewed; individual media assets not copied."
+  },
+  {
+    "id": "future-article",
+    "title": "Future Music storefront",
+    "kind": "source_media",
+    "source_id": "future-music",
+    "creator": "Discover Los Angeles / Liz Ohanesian (storefront photo)",
+    "rights": "Link only; reproduction rights not asserted",
+    "caption": "Original guide contains credited storefront photography.",
+    "alt": "Future Music storefront",
+    "related": [
+      "future-music"
+    ],
+    "last_verified": "2026-12-28",
+    "display": "link",
+    "asset_status": "Source page reviewed; individual media assets not copied."
+  },
+  {
+    "id": "melt-listing",
+    "title": "MELT event archive",
+    "kind": "source_media",
+    "source_id": "melt-ra",
+    "creator": "Resident Advisor / MELT",
+    "rights": "Link only; reproduction rights not asserted",
+    "caption": "Official listing archive including event artwork where available.",
+    "alt": "MELT event archive",
+    "related": [
+      "melt"
+    ],
+    "last_verified": "2026-12-28",
+    "display": "link",
+    "asset_status": "Source page reviewed; individual media assets not copied."
+  }
+]

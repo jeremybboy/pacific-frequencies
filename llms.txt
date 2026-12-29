@@ -1,0 +1,18 @@
+# Pacific Frequencies
+
+> An independent source-backed archive of Los Angeles and wider California electronic music culture. Research edition, not an authoritative genre taxonomy.
+
+- [README](https://github.com/jeremybboy/pacific-frequencies/blob/main/README.md)
+- [Project status](https://github.com/jeremybboy/pacific-frequencies/blob/main/PROJECT_STATE.md)
+- [Research methodology](https://github.com/jeremybboy/pacific-frequencies/blob/main/docs/research-methodology.md)
+- [Editorial guidelines](https://github.com/jeremybboy/pacific-frequencies/blob/main/docs/editorial-guidelines.md)
+- [Media policy](https://github.com/jeremybboy/pacific-frequencies/blob/main/docs/media-policy.md)
+- [Architecture](https://github.com/jeremybboy/pacific-frequencies/blob/main/docs/architecture.md)
+- [Entities](https://github.com/jeremybboy/pacific-frequencies/blob/main/data/entities.json)
+- [Relationships](https://github.com/jeremybboy/pacific-frequencies/blob/main/data/relationships.json)
+- [Sources](https://github.com/jeremybboy/pacific-frequencies/blob/main/data/sources.json)
+- [Media](https://github.com/jeremybboy/pacific-frequencies/blob/main/data/media.json)
+- [Research backlog](https://github.com/jeremybboy/pacific-frequencies/blob/main/data/research-backlog.json)
+- [Listening journey](https://github.com/jeremybboy/pacific-frequencies/blob/main/content/listening-journey.json)
+- [Agent contract](https://github.com/jeremybboy/pacific-frequencies/blob/main/AGENTS.md)
+- [Reading Room](https://github.com/jeremybboy/pacific-frequencies/blob/main/content/reading-room.json)

@@ -1,0 +1,80 @@
+"""Offline semantic validation of the canonical archive."""
+import json,re
+from pathlib import Path
+from urllib.parse import urlsplit
+ROOT=Path(__file__).resolve().parents[1]
+TYPES={'artist','label','release','track','musical tradition','venue','record shop','instrument shop','studio / museum','collective','event','festival','place','production technique','instrument','interview','documentary','photograph','flyer','editorial article','personal field note'}
+REL={'created','associated_with','used_instrument','member_of','released_on','founded_by_artist','remixed','co_founded','influenced_by','organizes','collaborated_with','billed_at','recorded_at','performed_at','organized_by','sampled','historical_lineage','aesthetic_similarity'}
+def read(path):return json.loads((ROOT/path).read_text())
+def validate(data):
+ errors=[]
+ def check(ok,msg):
+  if not ok: errors.append(msg)
+ def index(rows,name):
+  ids={}
+  for r in rows:
+   i=r.get('id','');check(bool(re.fullmatch(r'[a-z0-9-]+',i)),f'{name}: invalid ID {i}');check(i not in ids,f'{name}: duplicate {i}');ids[i]=r
+  return ids
+ es=index(data['entities'],'entities');ss=index(data['sources'],'sources');ms=index(data['media'],'media')
+ sec=index(data['sections'],'sections')
+ check(len(sec)==6,'Exactly six editorial sections required')
+ for section in sec.values():
+  if 'featured_entity' in section:
+   pick=es.get(section['featured_entity'],{})
+   check(pick.get('section')==section['id'],f'{section["id"]}: featured entry must belong to this section')
+ for s in ss.values():
+  check(all(s.get(k) for k in ('title','publisher','url','kind','last_verified','verification')),f'{s["id"]}: missing source metadata')
+  check(urlsplit(s['url']).scheme=='https' and bool(urlsplit(s['url']).netloc),f'{s["id"]}: invalid URL')
+ for e in es.values():
+  check(e.get('type') in TYPES,f'{e["id"]}: invalid type');check(e.get('section') in sec,f'{e["id"]}: invalid section')
+  check(all(e.get(k) for k in ('name','region','era','summary','sources','last_verified')),f'{e["id"]}: missing content')
+  check(e['status']=='source_checked',f'{e["id"]}: not source checked')
+  for s in e['sources']+e['links']:check(s in ss,f'{e["id"]}: unknown source {s}')
+  for m in e['media']:check(m in ms,f'{e["id"]}: unknown media {m}')
+ seen=set()
+ for r in data['relationships']:
+  k=(r['from_id'],r['to_id'],r['type']);check(k not in seen,f'duplicate relationship {k}');seen.add(k)
+  check(r['from_id'] in es and r['to_id'] in es,f'invalid relationship {k}');check(r['type'] in REL,f'unknown relation {k}')
+  check(bool(r['sources']) and all(s in ss for s in r['sources']),f'uncited relationship {k}')
+  check(r['status'] in {'documented','interpretation','hypothesis'},f'unknown evidence status {k}')
+ for m in ms.values():
+  check(all(m.get(k) for k in ('title','kind','source_id','creator','rights','caption','alt','last_verified','asset_status')),f'{m["id"]}: missing media metadata')
+  check(m['source_id'] in ss,f'{m["id"]}: unknown media source');check(all(e in es for e in m['related']),f'{m["id"]}: unknown related entity')
+  if m['display']=='remote_image':check(bool(m.get('license_url')) and m['rights'] in {'Public domain','CC BY 2.0','CC BY-SA 4.0'} and urlsplit(m.get('url','')).scheme=='https',f'{m["id"]}: image rights or URL missing')
+  elif m['display']=='video':check(bool(re.fullmatch(r'[A-Za-z0-9_-]{11}',m.get('youtube_id',''))),f'{m["id"]}: invalid video ID')
+  else:check(m['display']=='link',f'{m["id"]}: unsupported display')
+  if m.get('preview_url'):
+   preview=urlsplit(m['preview_url'])
+   check(m['display']=='remote_image' and preview.scheme=='https' and bool(preview.netloc),f'{m["id"]}: invalid photo rendition')
+ for j in data['journey']['steps']:check(j['id'] in es and bool(j['lens']) and bool(j['note']),f'Invalid listening step {j}')
+ check(len(data['journey']['steps'])>=5,'Listening journey must contain at least five records')
+ seen_reading=set()
+ for group in data['reading_room']:
+  check(bool(group.get('title')) and bool(group.get('items')),'Reading room group missing title/items')
+  for item in group.get('items',[]):
+   sid=item.get('source_id');check(sid in ss,f'Reading room: unknown source {sid}')
+   check(sid not in seen_reading,f'Reading room: duplicate source {sid}');seen_reading.add(sid)
+   check(item.get('format') in {'Read','Watch','Listen','Explore'} and bool(item.get('why')) and bool(item.get('label')),f'Reading room: incomplete annotation {sid}')
+ stories=index(data['stories'],'stories')
+ check(bool(stories),'At least one cover story required')
+ for story_id,story in stories.items():
+  check(story.get('section') in sec and all(story.get(k) for k in ('title','intro','kind','body','related','links')),f'{story_id}: incomplete editorial story')
+  photo=ms.get(story.get('image'),{})
+  dimensions=photo.get('dimensions',[])
+  check(photo.get('display')=='remote_image' and len(dimensions)==2 and all(isinstance(size,int) and size>0 for size in dimensions),f'{story_id}: editorial image must be a credited public photo with dimensions')
+  for paragraph in story.get('body',[]):
+   paragraph_sources=paragraph.get('sources',[])
+   check(bool(paragraph.get('text') and paragraph_sources) and all(source in ss for source in paragraph_sources),f'{story_id}: incomplete paragraph or unknown source')
+  for item in story.get('links',[]):
+   check(item.get('kind') in {'Read','Listen','Watch','Visit'} and item.get('source') in ss,f'{story_id}: invalid editorial link')
+  for entity in story.get('related',[]):
+   check(entity in es,f'{story_id}: unknown related entry {entity}')
+ leads=index(data['backlog'],'backlog')
+ for row in leads.values():check(row['status'] in {'candidate','partially_researched'} and ('entity_id' not in row or row['entity_id'] in es),f'Invalid backlog row {row["id"]}')
+ return errors
+
+def load():return {**{n:read(f'data/{n}.json') for n in ('entities','sources','relationships','media')},'sections':read('content/sections.json'),'journey':read('content/listening-journey.json'),'reading_room':read('content/reading-room.json'),'stories':read('content/stories.json'),'backlog':read('data/research-backlog.json')}
+if __name__=='__main__':
+ d=load();errors=validate(d)
+ if errors:raise SystemExit('\n'.join(errors))
+ print('Validated: '+', '.join(f'{len(d[n])} {n}' for n in ('entities','sources','relationships','media','sections','backlog')))

@@ -1,0 +1,23 @@
+/* Private editorial photographs, with original proportions preserved in galleries. */
+.private-notice{border-left:2px solid var(--accent);padding:8px 12px;background:transparent;margin-bottom:24px;font:600 12px/1.45 var(--font);color:var(--accent)}
+.private-notice span{display:block;font-weight:400;letter-spacing:0;color:var(--muted);font-size:12px;margin-top:3px}
+.field-photo{margin:0;min-width:0;break-inside:avoid}
+.field-photo img{display:block;width:100%;height:auto;background:var(--soft)}
+.field-photo figcaption{padding:8px 0 14px;line-height:1.4}
+.field-photo figcaption strong{display:block;color:var(--ink);font-size:15px;letter-spacing:-.02em;margin-bottom:3px}
+.field-photo figcaption span{display:block;color:var(--muted);font:13px/1.45 var(--font)}
+.field-photo figcaption small{display:block;color:var(--muted);font-size:10px;margin-top:4px}
+.photo-section-label{font:500 .8125rem/1.5 var(--font);color:var(--accent);padding:8px 0 10px;border-top:1px solid var(--line)}
+.field-gallery{margin:12px 0 30px}
+.photo-grid{column-count:3;column-gap:18px}
+.photo-grid .field-photo{display:inline-block;width:100%;vertical-align:top;margin-bottom:12px}
+@media(max-width:760px){.photo-grid{column-count:2;column-gap:12px}.field-photo figcaption strong{font-size:13px}.field-photo figcaption span{font-size:12px}}
+@media(max-width:480px){.private-notice{margin-bottom:16px}.field-photo figcaption small{font-size:9px}.photo-grid{column-gap:10px}.field-gallery{margin-bottom:18px}}
+@media(max-width:330px){.photo-grid{column-count:1}}
+
+.reference-story{margin:28px 0 36px;padding-top:15px;border-top:1px solid var(--line)}
+.reference-story h3 a{color:var(--ink);text-decoration:none}
+.reference-story h3 a:hover{text-decoration:underline}
+.reference-story .photo-grid{margin-top:15px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:start;gap:18px;column-count:auto}
+.reference-story .photo-grid:has(figure:only-child){grid-template-columns:1fr;max-width:800px}
+@media(max-width:760px){.reference-story .photo-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
