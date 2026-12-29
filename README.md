@@ -4,7 +4,7 @@
 
 An independent magazine and cultural archive of Los Angeles and California electronic music by Harold Al Souk / SoukSounds. This first research edition connects historical roots, contemporary records, artists, shops, instruments and places through traceable sources.
 
-**[Open the built research edition](site/index.html)** (local browser after download; GitHub does not render repository HTML as a live page). [Reading Room data](content/reading-room.json) · [Source directory](data/sources.json). [Project status](PROJECT_STATE.md) · [Verification](docs/verification.md) · [Editorial guidelines](docs/editorial-guidelines.md) · [Media policy](docs/media-policy.md)
+**[Visit Pacific Frequencies](https://jeremybboy.github.io/pacific-frequencies/)** · [Built homepage](site/index.html) (open from a local checkout). [Reading Room data](content/reading-room.json) · [Source directory](data/sources.json). [Project status](PROJECT_STATE.md) · [Verification](docs/verification.md) · [Editorial guidelines](docs/editorial-guidelines.md) · [Media policy](docs/media-policy.md)
 
 ![Research leads are reviewed, classified and linked into a canonical archive that generates six editorial sections.](docs/assets/repository-overview.svg)
 
@@ -21,11 +21,11 @@ python -m unittest discover -s tests
 python -m http.server 8000 --bind 127.0.0.1 --directory site
 ```
 
-Visit <http://localhost:8000/> or open `site/index.html` directly. External links and cover photographs require an internet connection. No login, service credentials or local database are needed.
+Visit <http://localhost:8000/> or open `site/index.html` directly. The build places the Listening Room, Reading Room, Archive, article pages and public photographs beside the homepage. Publisher playback and externally hosted media require an internet connection. No login, service credentials or local database are needed.
 
 ## Local photo edition (private)
 
-If the owner-supplied `private/field-photos.json` and `private/photos/` assets are available, run `python scripts/build_site.py --with-field-photos` and open `private/preview/index.html` or serve `private/preview/` on loopback port 8001. This standalone edition embeds the selected photographs for offline review. An optional `private/editorial-photos.json` can place supplied photos in the cover, features, and articles. The public build excludes private photos. Keep the entire `private/` directory out of Git and public hosting until the owner approves rights and captions.
+If the owner-supplied `private/field-photos.json` and `private/photos/` assets are available, run `python scripts/build_site.py --with-field-photos` and open `private/preview/index.html` or serve `private/preview/` on loopback port 8001. This standalone edition embeds the selected photographs for offline review. An optional `private/editorial-photos.json` can place supplied photos in the cover, features, and articles. The public build copies only the photographs listed in `content/public-photos.json`. Keep the entire `private/` directory out of Git and public hosting until the owner approves rights and captions.
 
 ## Content map
 
@@ -37,7 +37,7 @@ If the owner-supplied `private/field-photos.json` and `private/photos/` assets a
 - `site/`: generated deliverable; rebuild instead of manually editing.
 - `docs/`: editorial standards, rights guidance, architecture, the original brief and the visual overview.
 
-The six sections are Culture, Music, People, Scenes, Sound Lab and Field Notes. Media, Watch, the Reading Room and sources are cross-cutting collections, not extra editorial pillars. The current collection contains 65 entries, 85 source records, 45 documented relationships, 69 annotated reading-room links, 20 public-source media references and 180 research leads.
+The six sections are Culture, Music, People, Scenes, Sound Lab and Field Notes. Media, Watch, the Reading Room and sources are cross-cutting collections, not extra editorial pillars. The current collection contains 65 entries, 86 source records, 45 documented relationships, 69 annotated reading-room links, 20 public-source media references and 180 research leads.
 
 ## Publication status
 

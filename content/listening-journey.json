@@ -2,6 +2,7 @@
   "title": "From LA Machine Funk to West Coast House",
   "subtitle": "Nine records, four decades of recordings, and a living underground.",
   "intro": "A listening route through different Californian communities and their international connections. This is an editorial comparison, not a proven single line of descent. Start with the groove, then follow what artists and labels actually document.",
+  "featured_release": {"title":"Maestropolis Various Artists Vol. 5","note":"The 2023 pressing spotted in Agora’s imports. Start with Aline Umber’s “Qu’un Jour Ca Dure”.","source":"maestropolis-vol-5","photo":"maestropolis-volume-five"},
   "steps": [
     {"id":"low-rider","lens":"Funk in motion","note":"Hear how a recurring rhythmic idea can make a track feel like cruising. The band traces its origin to a jam."},
     {"id":"menergy","lens":"Machines on the dancefloor","note":"Compare the propulsion of electronic disco in San Francisco with LA funk. The geographical distinction matters."},

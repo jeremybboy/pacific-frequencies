@@ -1,140 +1,293 @@
-"""Generate one portable, accessible static page, with no build dependencies."""
-from pathlib import Path
-from html import escape as esc
-from base64 import b64encode
-import re
+"""Generate the static magazine and its reviewed assets without build dependencies."""
 import argparse
-from editorial import place_local_photos, render_articles, render_contents, render_front
-from field_photos import load_field_photos,render_gallery,render_reference_stories
-from validate_content import load,validate,ROOT
+from base64 import b64encode
+from html import escape
+import json
+from pathlib import Path
+import re
+from shutil import copyfile
+from urllib.parse import urlsplit
 
-def a(url,label,cls=''):
- return f'<a class="{esc(cls)}" href="{esc(url,quote=True)}">{esc(label)}</a>'
-def text(s): return esc(s)
+from editorial import editorial_photos, place_local_photos, render_article, render_contents, render_front, story_url
+from field_photos import load_field_photos, render_gallery, render_photo, render_reference_stories, render_tags
+from validate_content import ROOT, load, validate
+
+
+def link(url, label):
+    return f'<a href="{escape(url, quote=True)}">{escape(label)}</a>'
+
+
+def source_link(source, label=None):
+    return link(source["url"], label or source["title"])
+
+
 def notes_md(path):
- # This small renderer only supports the deliberately simple notebook format.
- s=(ROOT/path).read_text();parts=[]
- for line in s.splitlines():
-  if line.startswith('# '):parts.append(f'<h3>{text(line[2:])}</h3>')
-  elif line.startswith('- '):parts.append(f'<p>• {text(line[2:])}</p>')
-  elif line.strip():parts.append('<p>'+re.sub(r'\*\*(.*?)\*\*',r'<strong>\1</strong>',text(line))+'</p>')
- return ''.join(parts)
-def build(output, field_photos=False):
- photos=load_field_photos() if field_photos else []
- if field_photos and output.resolve().is_relative_to((ROOT/'site').resolve()):
-  raise ValueError('Private photograph preview cannot overwrite the public site build')
- d=load();err=validate(d)
- if err: raise ValueError('\n'.join(err))
- E={e['id']:e for e in d['entities']}; S={s['id']:s for s in d['sources']}; M={m['id']:m for m in d['media']}
- sections = {section['id']: section['title'] for section in d['sections']}
- local_photos, remaining_photos = place_local_photos(photos, d['stories'], ROOT/'private')
- def src(sid,label=None):s=S[sid];return a(s['url'],label or s['title'])
- def image(m, documentary=False, eager=False):
-  figure_class = ' class="documentary-photo"' if documentary else ''
-  loading = 'eager' if eager else 'lazy'
-  photo_url = m.get('preview_url', m['url'])
-  dimensions = ''
-  if 'dimensions' in m:
-   width, height = m['dimensions']
-   dimensions = f' width="{width}" height="{height}"'
-  return f'''<figure{figure_class}>
-   <div class="photo-frame">
-    <div class="photo-fallback"><span>{text(m['title'])}</span>{src(m['source_id'],'View original photograph ↗')}</div>
-    <img src="{esc(photo_url,quote=True)}" alt="{esc(m['alt'],quote=True)}"{dimensions} loading="{loading}" referrerpolicy="no-referrer" onerror="this.hidden=true">
-   </div>
-   <figcaption>{text(m['caption'])} {text(m['creator'])} · {a(m['license_url'],m['rights'])} · {src(m['source_id'],'Source')}</figcaption>
-  </figure>'''
- def media_view(m):
-  if m['display']=='remote_image':return image(m)
-  if m['display']=='video':
-   return f'''<article class="media-item"><h3>{text(m['title'])}</h3><p>{text(m['caption'])}</p><div class="meta">{text(m['creator'])} · {src(m['source_id'],'Watch on YouTube ↗')}</div></article>'''
-  return f'''<article class="media-item"><div class="kicker">Original source</div><h4>{text(m['title'])}</h4><p>{text(m['caption'])}</p><div class="meta">{text(m['creator'])} · {src(m['source_id'],'View media ↗')}</div></article>'''
- def card(e):
-  relations=[r for r in d['relationships'] if e['id'] in (r['from_id'],r['to_id'])]
-  evid=''.join(f'<li>{src(s)} <span class="meta">{text(S[s]["publisher"])}</span></li>' for s in e['sources'])
-  rels=''.join(f'<li>{a("#"+(r["to_id"] if r["from_id"]==e["id"] else r["from_id"]),E[r["to_id"] if r["from_id"]==e["id"] else r["from_id"]]["name"])} · {text(r["type"].replace("_"," "))}<br>{text(r["explanation"])} ({", ".join(src(s,"source") for s in r["sources"])})</li>' for r in relations)
-  links=''.join(src(s,'Listen / visit ↗' if len(e['links'])==1 else S[s]['title']+' ↗')+' ' for s in e['links'])
-  med=''.join(a('#media-'+m,'Media ↘')+' ' for m in e['media'])
-  key=' '.join([e['name'],e['type'],e['section'],e['region'],e['era'],e['summary'],*e['aliases']])
-  return f'''<article class="entry" id="{e['id']}" data-search="{esc(key,quote=True)}" data-section="{e['section']}"><div class="kicker">{text(e['type'])}</div><h3>{text(e['name'])}</h3><div class="meta">{text(e['region'])}<br>{text(e['era'])}</div><p>{text(e['summary'])}</p><div class="linkrow">{links}{med}</div><details><summary>Sources ({len(e['sources'])}) · Connections ({len(relations)})</summary><ul>{evid}</ul>{'<h4>Connections</h4><ul>'+rels+'</ul>' if rels else ''}<p class="meta">Source reviewed {e['last_verified']}; not a comprehensive biography.</p></details></article>'''
- nav=''.join(a('#'+s['id'],s['title']) for s in d['sections'])+a('#journey','Listen')+a('#watch','Watch')+a('#reading-room','Reading Room')+a('#archive','Archive')
- font_dir = ROOT/'frontend/fonts'
- font = b64encode((font_dir/'instrument-sans-latin.woff2').read_bytes()).decode('ascii')
- font_license = (font_dir/'instrument-sans-OFL.txt').read_text()
- font_css = f"""
-@font-face {{
-  font-family: "Instrument Sans";
-  src: url(data:font/woff2;base64,{font}) format("woff2");
-  font-style: normal;
-  font-weight: 400 700;
-  font-display: swap;
-}}
-"""
- css=font_css+(ROOT/'frontend/styles.css').read_text()+(ROOT/'frontend/editorial.css').read_text()
- if photos:css+=(ROOT/'frontend/field-photos.css').read_text()
- private_archive_note='The local photo edition contains supplied photographs for private review. No unpublished locations, downloaded unlicensed covers or public photo permissions are asserted.' if photos else 'No unpublished author photographs, downloaded unlicensed covers or private event locations.'
- private_notice='<aside class="private-notice">PHOTO EDITION / PRIVATE PREVIEW <span>Supplied photographs and reference images; dates, credits and public reuse rights await confirmation.</span></aside>' if photos else ''
- out=[f'''<!doctype html>
+    parts = []
+    for line in (ROOT / path).read_text().splitlines():
+        if line.startswith('# '):
+            parts.append(f'<h3>{escape(line[2:])}</h3>')
+        elif line.startswith('- '):
+            parts.append(f'<p>• {escape(line[2:])}</p>')
+        elif line.strip():
+            formatted = re.sub(r'\*\*(.*?)\*\*', r'<strong>\1</strong>', escape(line))
+            parts.append(f'<p>{formatted}</p>')
+    return "".join(parts)
+
+
+def render_image(photo, documentary=False, eager=False):
+    classes = ' class="documentary-photo"' if documentary else ''
+    loading = "eager" if eager else "lazy"
+    width, height = photo["dimensions"]
+    if "file" in photo:
+        url = "photos/" + photo["file"]
+        attribution = ""
+        fallback = ""
+    else:
+        url = photo.get("preview_url", photo["url"])
+        attribution = f'{escape(photo["creator"])} · {link(photo["license_url"], photo["rights"])} · {source_link(photo["source"], "Source")}'
+        fallback = f'<div class="photo-fallback">{source_link(photo["source"], "View original photograph ↗")}</div>'
+    credit = f' <span class="photo-credit">{attribution}</span>' if attribution else ""
+    return f'''<figure{classes}>
+      <div class="photo-frame">{fallback}<img src="{escape(url, quote=True)}" alt="{escape(photo["alt"], quote=True)}"
+        width="{width}" height="{height}" loading="{loading}" referrerpolicy="no-referrer" onerror="this.hidden=true"></div>
+      <figcaption>{escape(photo["caption"])}{credit}{render_tags(photo.get("tags", []))}</figcaption>
+    </figure>'''
+
+
+def media_view(item, sources):
+    source = sources[item["source_id"]]
+    if item["display"] == "remote_image":
+        return render_image({**item, "source": source})
+    label = "Watch on YouTube ↗" if item["display"] == "video" else "View at source ↗"
+    return f'''<article class="media-item">
+      <h3>{escape(item["title"])}</h3><p>{escape(item["caption"])}</p>
+      <div class="meta">{escape(item["creator"])} · {source_link(source, label)}</div>
+    </article>'''
+
+
+def archive_entry(entry, data, entities, sources, media):
+    relations = [r for r in data["relationships"] if entry["id"] in (r["from_id"], r["to_id"])]
+    evidence = "".join(f'<li>{source_link(sources[key])} <span class="meta">{escape(sources[key]["publisher"])}</span></li>'
+                       for key in entry["sources"])
+    related_items = []
+    for relation in relations:
+        target = relation["to_id"] if relation["from_id"] == entry["id"] else relation["from_id"]
+        evidence_links = ", ".join(source_link(sources[key], "source") for key in relation["sources"])
+        related_items.append(
+            f'<li>{link("#" + target, entities[target]["name"])} · {escape(relation["type"].replace("_", " "))}'
+            f'<br>{escape(relation["explanation"])} ({evidence_links})</li>'
+        )
+    related = f'<h4>Connections</h4><ul>{"".join(related_items)}</ul>' if related_items else ""
+    links = " ".join(source_link(sources[key]) for key in entry["links"])
+    media_links = " ".join(link(("listen.html" if media[key]["display"] == "video" else "") + "#media-" + key,
+                                media[key]["title"]) for key in entry["media"])
+    search = " ".join(entry[key] for key in ("name", "type", "section", "region", "era", "summary"))
+    search += " " + " ".join(entry["aliases"])
+    return f'''<article class="entry" id="{entry["id"]}" data-search="{escape(search, quote=True)}" data-section="{entry["section"]}">
+      <p class="kicker">{escape(entry["type"])}</p><h3>{escape(entry["name"])}</h3>
+      <div class="meta">{escape(entry["region"])}<br>{escape(entry["era"])}</div>
+      <p>{escape(entry["summary"])}</p><div class="linkrow">{links} {media_links}</div>
+      <details><summary>Sources ({len(entry["sources"])}) · Connections ({len(relations)})</summary>
+      <ul>{evidence}</ul>{related}<p class="meta">Source reviewed {escape(entry["last_verified"])}.</p></details>
+    </article>'''
+
+
+def render_archive(data, entities, sources, media, photos):
+    parts = [render_contents(data["sections"], entities, data["stories"])]
+    options = "".join(f'<option value="{section["id"]}">{escape(section["title"])}</option>' for section in data["sections"])
+    parts.append(f'''<div class="filter" hidden id="filters"><label for="q">Find an entry</label>
+      <input type="search" id="q" placeholder="Artist, shop, location, record…">
+      <label for="filter-section">Section</label><select id="filter-section"><option value="">All</option>{options}</select>
+      <button id="reset" type="button">Clear</button><span class="search-state" id="search-state" aria-live="polite"></span></div>''')
+    for section in data["sections"]:
+        section_id = section["id"]
+        parts.append(f'<section id="{section_id}" class="section editorial"><div class="sectionhead"><h2>{escape(section["title"])}</h2><p>{escape(section["intro"])}</p></div>')
+        if photos:
+            parts.append(render_reference_stories(photos, section_id) + render_gallery(photos, section_id))
+        if section_id in {"sound-lab", "field-notes"}:
+            parts.append('<div class="feature">' + notes_md(f'content/{section_id}.md') + '</div>')
+        parts.append('<div class="entries">' + "".join(archive_entry(row, data, entities, sources, media)
+                      for row in data["entities"] if row["section"] == section_id) + '</div></section>')
+    media_rows = "".join(f'<div id="media-{item["id"]}">{media_view(item, sources)}</div>'
+                         for item in media.values() if item["display"] != "video")
+    parts.append(f'<section id="visual-library" class="section"><h2>Media library</h2><div class="watch-grid">{media_rows}</div></section>')
+    source_rows = "".join(f'<li>{source_link(row)}<br><span class="meta">{escape(row["publisher"])} · {escape(row["kind"])}</span></li>' for row in sources.values())
+    backlog = []
+    for row in data["backlog"]:
+        value = link("#" + row["entity_id"], row["name"]) if "entity_id" in row else escape(row["name"])
+        backlog.append(f'<li>{value} <span class="meta">· {escape(row["category"])} · {escape(row["status"].replace("_", " "))}</span></li>')
+    parts.append(f'''<section id="archive" class="archive"><h2>Sources and research leads</h2>
+      <details><summary>Source directory ({len(sources)})</summary><ol class="source-list">{source_rows}</ol></details>
+      <details><summary>Original research intake ({len(backlog)} leads)</summary><ul>{"".join(backlog)}</ul></details>
+    </section>''')
+    return "".join(parts)
+
+
+def render_reading_room(groups, sources):
+    out = ['<section id="reading-room" class="destination"><h1>Reading Room</h1>']
+    for group in groups:
+        out.append(f'<div class="reading-group"><h2>{escape(group["title"])}</h2><div class="reading-grid">')
+        for item in group["items"]:
+            source = sources[item["source_id"]]
+            out.append(f'''<article class="reading-item"><p class="kicker">{escape(item["format"])} · {escape(item["label"])}</p>
+              <h3>{source_link(source)}</h3><div class="meta">{escape(source["publisher"])}</div>
+              <p>{escape(item["why"])}</p></article>''')
+        out.append('</div></div>')
+    return "".join(out) + '</section>'
+
+
+def featured_record(release, sources, image, home=False):
+    if not release:
+        return ""
+    source = sources[release["source"]]
+    title = escape(release["title"])
+    heading = "h3" if home else "h2"
+    extra = link("listen.html", "Explore the listening room ↗") if home else ""
+    return f'''<section class="record-feature" id="featured-record">
+      {image(release["photo"], documentary=True)}
+      <div><p class="story-label">On vinyl · {escape(source["publisher"])}</p>
+        <{heading}>{title}</{heading}><p>{escape(release["note"])}</p>
+        <div class="record-actions">{source_link(source, "▶ Listen on Bandcamp ↗")} {extra}</div>
+      </div></section>'''
+
+
+def render_listen(data, entities, sources, media, image):
+    journey = data["journey"]
+    tracks = []
+    for step in journey["steps"]:
+        entry = entities[step["id"]]
+        release = sources[entry["links"][0]]
+        platform = urlsplit(release["url"]).hostname or ""
+        if platform.endswith(".bandcamp.com"):
+            label = "Cover & listening on Bandcamp ↗"
+        elif platform in {"www.youtube.com", "youtu.be"}:
+            label = "Watch on YouTube ↗"
+        elif platform == "music.apple.com":
+            label = "Listen on Apple Music ↗"
+        else:
+            label = "Listen at source ↗"
+        more = " ".join(source_link(sources[source_id]) for source_id in entry["links"][1:])
+        tracks.append(f'''<article class="track-row" id="listen-{entry["id"]}">
+          <div><p class="story-label">{escape(step["lens"])}</p><h3>{escape(entry["name"])}</h3></div>
+          <div class="track-action">{source_link(release, label)}
+          <details><summary>Listening notes</summary><p>{escape(step["note"])}</p>{more}
+          <p>{link("archive.html#" + entry["id"], "Archive entry ↗")}</p></details></div></article>''')
+    videos = "".join(f'<div id="media-{item["id"]}">{media_view(item, sources)}</div>'
+                     for item in media.values() if item["display"] == "video")
+    return f'''<div class="destination">
+      <h1>Listening Room</h1>
+      {featured_record(journey.get("featured_release"), sources, image)}
+      <section class="journey" id="journey"><h2>{escape(journey["title"])}</h2>
+        <p class="journey-intro">{escape(journey["intro"])}</p><div class="track-list">{"".join(tracks)}</div></section>
+      <section class="section" id="watch"><h2>Watch</h2><div class="watch-grid">{videos}</div></section>
+    </div>'''
+
+
+def render_page(title, body, css, font_license, page_name, private, script="", home_url="index.html"):
+    choices = ((home_url, "Home"), ("listen.html", "Listen"), ("listen.html#watch", "Watch"), ("archive.html#field-notes", "Field Notes"),
+               ("reading-room.html", "Reading Room"), ("archive.html", "Archive"))
+    nav = "".join(
+        f'<a href="{escape(url, quote=True)}"{" aria-current=page" if url == page_name else ""}>{label}</a>'
+        for url, label in choices if not (page_name == "index.html" and url == home_url)
+    )
+    if page_name == "index.html":
+        name = '<h1>Pacific Frequencies</h1><p>A French musician’s exploration of California’s electronic soul.</p>'
+        mast_class = "masthead"
+    else:
+        name = link(home_url, "Pacific Frequencies")
+        mast_class = "masthead masthead-compact"
+    notice = '<p class="private-notice">PHOTO EDITION / PRIVATE PREVIEW</p>' if private else ""
+    page_title = "Pacific Frequencies" if page_name == "index.html" else f"{title} | Pacific Frequencies"
+    script_tag = f"<script>{script}</script>" if script else ""
+    return f'''<!doctype html>
 <html lang="en">
 <head>
  <meta charset="utf-8">
  <meta name="viewport" content="width=device-width, initial-scale=1">
- <meta name="description" content="An independent cultural exploration of California electronic music, records, people and scenes.">
- <title>Pacific Frequencies | California’s electronic soul</title>
- <style>{css}</style>
+ <meta name="description" content="An independent magazine on California electronic music, records, people and scenes.">
+ <title>{escape(page_title)}</title><style>{css}</style>
 </head>
 <body>
  <a class="skip" href="#main">Skip to content</a>
- <header class="magazine-header" id="top">
-  <div class="mast">
-   <div class="masthead">
-    <h1>Pacific Frequencies</h1>
-    <p>A French musician’s exploration of California’s electronic soul.</p>
-   </div>
-   <nav aria-label="Editorial sections">{nav}</nav>
-  </div>
- </header>
- <main id="main">{private_notice}
-{render_front(d['stories'], sections, local_photos, M, image)}''']
- out.append(render_contents(d['sections'], E))
- j=d['journey'];out.append(f'<section id="journey" class="journey"><p class="kicker">Listening journey</p><h2>{text(j["title"])}</h2><p class="journey-intro">{text(j["intro"])}</p><div class="steps">')
- for i,step in enumerate(j['steps'],1):
-  e=E[step['id']];links=' · '.join(src(s,'Listen / source ↗' if len(e['links'])==1 else S[s]['title']) for s in e['links'])
-  out.append(f'<article class="step"><div class="index">{i:02} · {text(step["lens"])}</div><h3>{a("#"+e["id"],e["name"])}</h3><div class="small">{text(e["era"])} · {text(e["region"])}</div><p>{text(step["note"])}</p><div class="linkrow">{links}</div></article>')
- out.append('</div></section>')
- out.append('<section id="watch" class="section"><div class="sectionhead"><h2>Watch</h2><p>Documentaries, music videos and a synthesizer shop tour. Watch at the original publisher.</p></div><div class="watch-grid">')
- for m in d['media']:
-  if m['display']=='video':out.append(f'<div id="media-{m["id"]}">'+media_view(m)+'</div>')
- out.append('</div></section>')
- out.append('<section id="reading-room" class="section"><div class="sectionhead"><h2>Reading Room</h2><p>A curated route into the culture. Start with firsthand interviews, then follow records, films and archives. Every link opens the original source; the notes explain why it matters.</p></div>')
- for group in d['reading_room']:
-  out.append(f'<div class="reading-group"><h3>{text(group["title"])}</h3><div class="reading-grid">')
-  for item in group['items']:
-   source=S[item['source_id']]
-   out.append(f'<article class="reading-item"><div class="kicker">{text(item["format"])} · {text(item["label"])}</div><h4>{src(item["source_id"],source["title"]+" ↗")}</h4><div class="meta">{text(source["publisher"])}</div><p>{text(item["why"])}</p></article>')
-  out.append('</div></div>')
- out.append('</section>')
- out.append(render_articles(d['stories'], sections, E, S, local_photos, remaining_photos, M, image))
- out.append('<div class="filter" hidden id="filters"><label for="q">Find an entry</label><input type="search" id="q" placeholder="Artist, shop, location, record…"><label for="filter-section">Section</label><select id="filter-section"><option value="">All</option>'+''.join(f'<option value="{s["id"]}">{s["title"]}</option>' for s in d['sections'])+'</select><button id="reset" type="button">Clear</button><span class="search-state" id="search-state" aria-live="polite"></span></div>')
- for s in d['sections']:
-  out.append(f'<section id="{s["id"]}" class="section editorial"><div class="sectionhead"><h2>{s["title"]}</h2><p>{text(s["intro"])}</p></div>')
-  if remaining_photos:out.append(render_reference_stories(remaining_photos,s['id'])+render_gallery(remaining_photos,s['id']))
-  if s['id']=='sound-lab':out.append('<div class="feature">'+notes_md('content/sound-lab.md')+'</div>')
-  if s['id']=='field-notes':out.append('<div class="feature">'+notes_md('content/field-notes.md')+'</div>')
-  out.append('<div class="entries">'+''.join(card(e) for e in d['entities'] if e['section']==s['id'])+'</div></section>')
- out.append('<section class="section" id="visual-library"><div class="sectionhead"><h2>Media library</h2><p>Original release artwork, event flyers, interviews and storefront photography are linked to their publishers when redistribution rights are unknown. Only licensed images are displayed directly.</p></div><div class="watch-grid">')
- for m in d['media']:
-  if m['display']!='video':out.append(f'<div id="media-{m["id"]}">'+media_view(m)+'</div>')
- out.append('</div></section>')
- out.append(f'<section class="archive" id="archive"><h2>Open archive</h2><p>Initial research checked against source pages on 28 December 2026. The following source directory and intake backlog preserve research leads without silently promoting them to facts.</p><details open><summary>Source directory ({len(S)})</summary><ol class="source-list">'+''.join(f'<li>{src(s["id"])}<br><span class="meta">{text(s["publisher"])} · {text(s["kind"])}</span></li>' for s in S.values())+'</ol></details>')
- out.append(f'<details><summary>Original research intake ({len(d["backlog"])} leads, including partial research)</summary><ul>'+''.join(f'<li>{a("#"+r["entity_id"],r["name"]) if "entity_id" in r else text(r["name"])} <span class="meta">· {text(r["category"])} · {text(r["status"].replace("_"," "))}</span></li>' for r in d['backlog'])+'</ul></details><p class="small">{private_archive_note} External media depends on publisher availability. Source-page review does not certify playback, rights beyond the stated license, or attendance at listed events.</p></section></main><footer class="foot"><p>Pacific Frequencies · An independent publication by Harold Al Souk</p><div class="small">Editorial references: '+a('https://www.durevie.paris/','Dure Vie')+' · '+a('https://trommelmusic.com/','Trommel')+' · '+a('https://ra.co/','Resident Advisor')+'</div></footer>')
- js=(ROOT/'frontend/main.js').read_text()
- out.append(f'<script>{js}</script><!--\n{font_license}--></body></html>')
- output.parent.mkdir(parents=True,exist_ok=True);output.write_text(''.join(out),encoding='utf-8');print(f'Built {output}')
-if __name__=='__main__':
- parser=argparse.ArgumentParser(description=__doc__)
- parser.add_argument('--with-field-photos',action='store_true',help='Build a local private photo edition; not for public deployment')
- parser.add_argument('--output',type=Path,help='Optional output path')
- args=parser.parse_args()
- output=args.output or (ROOT/'private/preview/index.html' if args.with_field_photos else ROOT/'site/index.html')
- build(output,args.with_field_photos)
+ <header class="magazine-header" id="top"><div class="mast">
+  <div class="{mast_class}">{name}</div><nav aria-label="Editorial sections">{nav}</nav>
+ </div></header>
+ <main id="main">{notice}{body}</main>
+ <footer class="foot"><p>Pacific Frequencies · An independent publication by Harold Al Souk</p>
+ <div class="small">Editorial references: {link("https://www.durevie.paris/", "Dure Vie")} · {link("https://trommelmusic.com/", "Trommel")} · {link("https://ra.co/", "Resident Advisor")}</div></footer>
+ {script_tag}<!--
+{font_license}--></body></html>'''
+
+
+def build(output, field_photos=False):
+    if field_photos and output.resolve().is_relative_to((ROOT / "site").resolve()):
+        raise ValueError("Private photograph preview cannot overwrite the public site build")
+    data = load()
+    if errors := validate(data):
+        raise ValueError("\n".join(errors))
+    entities = {entry["id"]: entry for entry in data["entities"]}
+    sources = {source["id"]: source for source in data["sources"]}
+    media = {item["id"]: item for item in data["media"]}
+    public_photos = {photo["id"]: photo for photo in data["public_photos"]}
+    sections = {section["id"]: section["title"] for section in data["sections"]}
+    photos = load_field_photos(data["entities"]) if field_photos else []
+    stories = data["stories"]
+    local_photos, remaining = place_local_photos(photos, stories, ROOT / "private")
+
+    def image(photo_id, documentary=False, eager=False):
+        if photo_id in public_photos:
+            photo = public_photos[photo_id]
+        else:
+            record = media[photo_id]
+            photo = {**record, "source": sources[record["source_id"]]}
+        return render_image(photo, documentary, eager)
+
+    font_dir = ROOT / "frontend/fonts"
+    font = b64encode((font_dir / "instrument-sans-latin.woff2").read_bytes()).decode("ascii")
+    font_license = (font_dir / "instrument-sans-OFL.txt").read_text()
+    css = f'@font-face {{font-family: "Instrument Sans";src: url(data:font/woff2;base64,{font}) format("woff2");font-weight: 400 700;font-display: swap;}}\n'
+    css += "".join((ROOT / "frontend" / file).read_text() for file in ("styles.css", "editorial.css"))
+    if photos:
+        css += (ROOT / "frontend/field-photos.css").read_text()
+
+    def write(name, title, body, script=""):
+        path = output if name == "index.html" else output.with_name(name)
+        path.write_text(render_page(title, body, css, font_license, name, field_photos, script, output.name), encoding="utf-8")
+
+    album = data["journey"].get("featured_release")
+    home = render_front(stories, sections, local_photos, image)
+    home += '<section class="home-listening" aria-labelledby="home-listening"><h2 id="home-listening">Listening Room</h2>'
+    home += featured_record(album, sources, image, home=True) + '</section>'
+    legacy = {section_id: f"archive.html#{section_id}" for section_id in sections}
+    legacy.update({entry_id: f"archive.html#{entry_id}" for entry_id in entities})
+    legacy.update({"archive":"archive.html#archive","visual-library":"archive.html#visual-library",
+                   "reading-room":"reading-room.html","journey":"listen.html#journey","watch":"listen.html#watch"})
+    legacy.update({"story-" + story["id"]: story_url(story) for story in stories})
+    legacy.update({"media-" + key: ("listen.html" if item["display"] == "video" else "archive.html") + "#media-" + key
+                   for key, item in media.items()})
+    redirects = f'const routes={json.dumps(legacy)};const previous=location.hash.slice(1);if(Object.hasOwn(routes,previous))location.replace(routes[previous]);'
+    output.parent.mkdir(parents=True, exist_ok=True)
+    assets = output.parent / "photos"
+    assets.mkdir(exist_ok=True)
+    for photo in public_photos.values():
+        copyfile(ROOT / "frontend/public-photos" / photo["file"], assets / photo["file"])
+    write("index.html", "", home, redirects)
+    write("listen.html", "Listening Room", render_listen(data, entities, sources, media, image))
+    write("reading-room.html", "Reading Room", render_reading_room(data["reading_room"], sources))
+    write("archive.html", "Archive", render_archive(data, entities, sources, media, remaining), (ROOT / "frontend/main.js").read_text())
+    for position, story in enumerate(stories):
+        next_story = stories[position + 1] if position + 1 < len(stories) else None
+        photographs = editorial_photos(story, "articles", local_photos, image)
+        if position == 0:
+            photographs += "".join(render_photo(photo, editorial=True) for photo in remaining if photo["section"] == "hero")
+        write(story_url(story), story["title"], render_article(story, next_story, sections, entities, sources, photographs, output.name))
+    print(f"Built magazine at {output}")
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--with-field-photos", action="store_true", help="Include the local photo collection for private review")
+    parser.add_argument("--output", type=Path, help="Homepage output path; companion pages are built beside it")
+    args = parser.parse_args()
+    destination = ROOT / ("private/preview/index.html" if args.with_field_photos else "site/index.html")
+    build(args.output or destination, args.with_field_photos)

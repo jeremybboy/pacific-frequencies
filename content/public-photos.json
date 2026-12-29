@@ -1,0 +1,89 @@
+[
+  {
+    "id": "san-vicente-sunset",
+    "file": "san-vicente-sunset.webp",
+    "title": "Sunset from San Vicente",
+    "caption": "The Pacific at sunset from San Vicente in the Los Angeles coastal area.",
+    "alt": "An orange sunset over the ocean beyond a dark coastal bluff.",
+    "dimensions": [
+      1700,
+      1275
+    ],
+    "tags": []
+  },
+  {
+    "id": "agora-record-bins",
+    "file": "agora-record-bins.webp",
+    "title": "Record bins at Agora",
+    "caption": "The record bins at Agora Records, where Harold Al Souk came across releases from Paris label Maestropolis.",
+    "alt": "Records in a shop bin labeled Local Labels.",
+    "dimensions": [
+      975,
+      1300
+    ],
+    "tags": [
+      {
+        "label": "Agora Records",
+        "entity": "agora"
+      },
+      {
+        "label": "Maestropolis Records",
+        "entity": "maestropolis-records"
+      }
+    ]
+  },
+  {
+    "id": "maestropolis-volume-five",
+    "file": "maestropolis-volume-five.webp",
+    "title": "Maestropolis Vol. 5 at Agora",
+    "caption": "Maestropolis Various Artists Vol. 5 in the new arrivals at Agora Records.",
+    "alt": "A Maestropolis record sleeve in the New Arrivals / Imports bin.",
+    "dimensions": [
+      975,
+      1300
+    ],
+    "tags": [
+      {
+        "label": "Agora Records",
+        "entity": "agora"
+      },
+      {
+        "label": "Maestropolis Records",
+        "entity": "maestropolis-records"
+      }
+    ]
+  },
+  {
+    "id": "future-music-effects",
+    "file": "future-music-effects.webp",
+    "title": "Outboard effects at Future Music",
+    "caption": "A rack of audio effects at Future Music in Highland Park.",
+    "alt": "Stacked rack-mounted audio processors with knobs and displays.",
+    "dimensions": [
+      1300,
+      975
+    ],
+    "tags": [
+      {
+        "label": "Future Music",
+        "entity": "future-music"
+      }
+    ]
+  },
+  {
+    "id": "namm-modular",
+    "file": "namm-modular.webp",
+    "title": "Modular synthesis at NAMM",
+    "caption": "A modular synthesizer display at the NAMM Show in Anaheim.",
+    "alt": "Rows of modular synthesizer panels and patch points above a keyboard.",
+    "dimensions": [
+      1300,
+      975
+    ],
+    "tags": [
+      {
+        "label": "NAMM Show"
+      }
+    ]
+  }
+]

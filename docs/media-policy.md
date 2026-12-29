@@ -1,10 +1,14 @@
 # Media policy and rights
 
-The media manifest records title, creator or publisher, original source ID, caption, alt text, rights, display mode, last verification and asset status. Dates are included when known. Three Wikimedia Commons photographs are served from Wikimedia: Serouj’s 2006 Los Angeles skyline is public domain, Marc Levin’s lowrider bicycle photograph is CC BY 2.0, and Davidblurton’s 2019 Roland TR-08 photograph is CC BY-SA 4.0. The latter two use scaled Wikimedia renditions. Captions credit and link to the original source and license. The Roland photo depicts the modern TR-08 remake.
+The media manifest records title, creator or publisher, original source ID, caption, alt text, rights, display mode, last verification and asset status. Dates are included when known. The media library retains Serouj’s public-domain Los Angeles skyline, Davidblurton’s CC BY-SA 4.0 TR-08 photograph, and a source link to Marc Levin’s CC BY 2.0 lowrider bicycle photograph. Captions credit and link to the original source and license. The Roland photo depicts the modern TR-08 remake.
 
 Official publisher videos open at their source. Playback and regional availability are determined by the publisher. Release covers, photographs in interviews and event flyers with unknown reproduction rights remain links to original pages. Do not scrape, download, hotlink unknown-rights art or bypass access restrictions. The original brief and editorial content do not confer third-party media licenses. No local or private photographs are included without explicit approval. No artificial historical imagery is used.
 
 A future rights-cleared download should retain source, creator, exact license, retrieval date, checksum, and transformation notes; follow attribution/share-alike terms. If an image is unavailable, keep a textual credit and link rather than substitute unrelated art. The owner must approve public publication. No general open-content license is assigned yet.
+
+## Public photograph selection
+
+The local draft selects five owner-supplied documentary WebPs in `content/public-photos.json`. The recorded source for those files is the Pacific Frequencies photo collection. Images show no identified attendees. The photographed Maestropolis Vol. 5 sleeve is shown in the Agora record bins as part of the supplied documentary photograph. The label’s Bandcamp release supplies playback and official artwork. Photo tags preserve supplied names and link to canonical entries where a match exists. Unselected images and the original photo archive are confined to the local working copy.
 
 ## Private photo curation
 
