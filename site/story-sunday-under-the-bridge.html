@@ -212,10 +212,6 @@ details ul { padding-left: 1.2em; }
 .magazine-header nav a { padding-block: 3px; }
 .magazine-header nav .story-action { color: var(--accent); text-decoration: underline; }
 .masthead {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(140px, 19ch);
-  align-items: end;
-  gap: 1rem 2rem;
   padding-block: clamp(26px, 5vw, 58px) clamp(18px, 3vw, 33px);
 }
 .masthead h1 {
@@ -224,13 +220,6 @@ details ul { padding-left: 1.2em; }
   line-height: .92;
   letter-spacing: -.035em;
   word-spacing: .035em;
-}
-.masthead p {
-  margin: 0;
-  padding-left: .9rem;
-  border-left: 2px solid var(--accent);
-  color: var(--muted);
-  line-height: 1.35;
 }
 .story-label {
   margin: 0 0 .65em;
@@ -289,7 +278,21 @@ details ul { padding-left: 1.2em; }
   gap: clamp(17px, 3vw, 42px);
   align-items: start;
 }
-.home-grid-shops { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.home-shop-grid, .home-grid-venues {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(17px, 3vw, 42px);
+}
+.home-event-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  gap: clamp(17px, 3vw, 42px);
+}
+.home-section > h2 > a, .home-event-grid h2 > a { color: var(--ink); text-decoration: none; }
+.home-section > h2 > a:is(:hover, :focus-visible), .home-event-grid h2 > a:is(:hover, :focus-visible) {
+  color: var(--accent);
+  text-decoration: underline;
+}
 .home-card > figure figcaption { display: none; }
 .home-card .photo-frame, .home-card > .field-photo img { aspect-ratio: 4 / 3; }
 .home-card .photo-frame { display: block; }
@@ -376,6 +379,7 @@ details ul { padding-left: 1.2em; }
   margin-top: clamp(24px, 4vw, 50px);
 }
 .article-prose { max-width: 64ch; font-size: clamp(1.04rem, 1.65vw, 1.2rem); line-height: 1.68; }
+.article-prose > h2 { margin-top: 1.65em; }
 .article-prose > figure { margin: 1.2rem 0 1.65rem; }
 .article-prose sup { font-size: .72em; line-height: 0; }
 .article-aside { padding-left: 1.3rem; border-left: 1px solid var(--line); overflow-wrap: anywhere; }
@@ -391,13 +395,13 @@ details ul { padding-left: 1.2em; }
 }
 .article-sources ol { padding-left: 1.4rem; margin-top: .5em; }
 
-@media (max-width: 960px) {
-  .masthead { grid-template-columns: 1fr; gap: .75rem; }
-  .masthead p { max-width: 42ch; }
+@media (max-width: 900px) {
+  .home-event-grid { grid-template-columns: 1fr; }
 }
 @media (max-width: 700px) {
   .masthead h1 { font-size: clamp(2.55rem, 10.4vw, 4.55rem); }
-  .cover-story, .home-grid, .article-layout, .story-listen li { grid-template-columns: 1fr; }
+  .cover-story, .home-shop-grid, .home-grid, .article-layout, .story-listen li { grid-template-columns: 1fr; }
+  .home-shop-grid { gap: 0; }
   .home-grid { row-gap: 1.5rem; }
   .home-card {
     display: grid;
@@ -579,12 +583,67 @@ details ul { padding-left: 1.2em; }
 }
 .artist-note h4 { font-size: .875rem; }
 .entry .artist-note p { margin-block: .3rem 0; }
+
+.history-feature {
+  padding-block: 1.25rem;
+  margin-bottom: 1.6rem;
+  border-block: 1px solid var(--line);
+}
+.history-feature h2, .history-feature h3 {
+  max-width: 22ch;
+  font-size: clamp(1.5rem, 3.4vw, 2.65rem);
+  text-wrap: balance;
+}
+.history-feature .story-label { margin-bottom: .35rem; }
+.history-feature h2 + p, .history-feature h3 + p {
+  max-width: 56ch;
+  margin: .6rem 0 0;
+}
+.history-with-photo {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, .65fr);
+  align-items: center;
+  gap: clamp(18px, 4vw, 50px);
+}
+.history-with-photo > figure { max-width: 20rem; }
+.artist-features, .production-notes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0 clamp(12px, 3vw, 36px);
+  margin: 0 0 1.5rem;
+  padding: 0;
+  list-style: none;
+}
+.artist-features li, .production-notes li { padding-block: .65rem; border-top: 1px solid var(--line); }
+.artist-features a { font-weight: 600; }
+.artist-features p { margin: .2rem 0 0; color: var(--muted); }
+.production-notes { margin-top: .85rem; }
+.production-notes p { margin-block: .5rem 0; }
+.subject-collection > h1 { margin-bottom: .55em; }
+.subject-collection .entry { scroll-margin-top: 15px; }
+.collection-opening { margin-block: 1.25rem 2rem; }
+.collection-opening ul { margin-block: .6rem 0; }
+.collection-group + .collection-group { margin-top: 2.4rem; }
+.collection-group h2 { margin-bottom: .55em; }
+.related-stories {
+  display: block;
+  margin-top: 1.25rem;
+  padding-block: .8rem;
+  border-top: 1px solid var(--line);
+}
+.related-stories h2 { font-size: .875rem; }
+.related-stories ul { display: flex; flex-wrap: wrap; gap: .25rem 1rem; list-style: none; margin: .45rem 0 0; padding: 0; }
+
+@media (max-width: 700px) {
+  .artist-features, .production-notes, .history-with-photo { grid-template-columns: 1fr; }
+  .history-with-photo > figure { max-width: min(100%, 15rem); }
+}
 </style>
 </head>
 <body>
  <a class="skip" href="#main">Skip to content</a>
  <header class="magazine-header" id="top"><div class="mast">
-  <div class="masthead masthead-compact"><a href="index.html">Pacific Frequencies</a></div><nav aria-label="Editorial sections"><a href="editors-letter.html" class=story-action>About</a><a href="index.html#shops">Shops</a><a href="index.html#events">Events</a><a href="index.html#artists">Artists</a><a href="archive.html">Archive</a></nav>
+  <div class="masthead masthead-compact"><a href="index.html">Pacific Frequencies</a></div><nav aria-label="Editorial sections"><a href="editors-letter.html" class=story-action>About</a><a href="vinyl-shops.html">Vinyl Shops</a><a href="synth-shops.html">Synth Shops</a><a href="collectives.html">Collectives</a><a href="venues.html">Venues</a><a href="listen.html">West Coast DNA</a><a href="artists.html">Artists</a><a href="archive.html">Archive</a></nav>
  </div></header>
  <main id="main">
     <article class="editorial-article" id="story-sunday-under-the-bridge">
@@ -592,27 +651,27 @@ details ul { padding-left: 1.2em; }
         <a href="index.html#featured" class="article-return">← In this edition</a>
         <p class="story-label">Scenes · Field story · Harold Al Souk</p>
         <h1>Sunday, Under the Bridge</h1>
-        <p class="article-deck">A vinyl party, a record fair, and a look at HANK’s place in the scene.</p>
+        <p class="article-deck">A vinyl party, a record fair, and a look at HANK’s place in the scene.</p><nav class="related-stories" aria-label="Related stories"><h2>Related stories</h2><ul><li><a href="story-la-warehouse-desert-history.html">From LA warehouses to desert parties</a></li><li><a href="story-how-melt-builds-a-room.html">MELT before the first record</a></li></ul></nav>
       </header><div class="article-photographs"><figure class="documentary-photo" data-photo-number="42" data-caption-basis="supplied_context" data-capture-date="2026-12-27">
       <div class="photo-frame"><img src="photos/bridge-at-twilight.webp" alt="An outdoor crowd beneath illuminated bridge arches at twilight."
         width="975" height="1300" loading="lazy" referrerpolicy="no-referrer" onerror="this.hidden=true"></div>
-      <figcaption>Under the Bridge, Sunday Sessions LA on December 27, 2026, with HANK, Luke, Krane and others on the lineup.<small class="photo-tags"><a href="archive.html#hank">HANK</a> · <a href="archive.html#luke">Luke</a> · <a href="archive.html#krane">Krane</a> · <a href="archive.html#sunday-sessions">Sunday Sessions LA</a> · <a href="archive.html#under-the-bridge">Under the Bridge</a></small></figcaption>
+      <figcaption>Under the Bridge, Sunday Sessions LA on December 27, 2026, with HANK, Luke, Krane and others on the lineup.<small class="photo-tags"><a href="artists.html#hank">HANK</a> · <a href="artists.html#luke">Luke</a> · <a href="artists.html#krane">Krane</a> · <a href="collectives.html#sunday-sessions">Sunday Sessions LA</a> · <a href="venues.html#under-the-bridge">Under the Bridge</a></small></figcaption>
     </figure></div>
       <div class="article-layout">
         <div class="article-prose"><p>At the December 27, 2026 Sunday Sessions gathering, I could move between the party and the record fair. The published lineup lists HANK, Luke, Krane and Miro. My photographs follow the crowd as daylight gives way to night. <sup><a href="#story-sunday-under-the-bridge-source-1" aria-label="Source 1: Trommel × Sunday Sessions LA: December 27, 2026">1</a></sup></p><figure class="documentary-photo" data-photo-number="4" data-caption-basis="supplied_context" data-capture-date="2026-12-27">
       <div class="photo-frame"><img src="photos/sunday-sessions-bridge-night.webp" alt="Red-lit crowd and stage."
         width="731" height="1300" loading="lazy" referrerpolicy="no-referrer" onerror="this.hidden=true"></div>
-      <figcaption>Sunday Sessions LA at Under the Bridge, with HANK, Luke, Krane and others on the lineup, December 27, 2026.<small class="photo-tags"><a href="archive.html#hank">HANK</a> · <a href="archive.html#luke">Luke</a> · <a href="archive.html#krane">Krane</a> · <a href="archive.html#sunday-sessions">Sunday Sessions LA</a> · <a href="archive.html#under-the-bridge">Under the Bridge</a></small></figcaption>
+      <figcaption>Sunday Sessions LA at Under the Bridge, with HANK, Luke, Krane and others on the lineup, December 27, 2026.<small class="photo-tags"><a href="artists.html#hank">HANK</a> · <a href="artists.html#luke">Luke</a> · <a href="artists.html#krane">Krane</a> · <a href="collectives.html#sunday-sessions">Sunday Sessions LA</a> · <a href="venues.html#under-the-bridge">Under the Bridge</a></small></figcaption>
     </figure><p>HANK is one of my entry points into this sound. His People Passing By EP on Kopa gives me the swing and bass I listen for, and the Hipp-E remix offers another way to hear the same track. The organizers explain to Trommel why they make vinyl part of a recurring Sunday gathering. The TROI documentary puts the gathering in conversation with Agora and MELT. <sup><a href="#story-sunday-under-the-bridge-source-2" aria-label="Source 2: The People Passing By EP">2</a>, <a href="#story-sunday-under-the-bridge-source-3" aria-label="Source 3: Sunday Sessions LA: vinyl-only Sunday party">3</a>, <a href="#story-sunday-under-the-bridge-source-4" aria-label="Source 4: Sunday Sessions LA: TROI documentary">4</a></sup></p><p>I also remember a sunset party with Shonky and a warm-up by Lubelski. Dialogue’s public day-party bill lists both names. I remember the light as much as I remember the mood of the room, which is part of what makes me want to follow this sound outside the city next. <sup><a href="#story-sunday-under-the-bridge-source-5" aria-label="Source 5: Dialogue: Shonky day party">5</a></sup></p><figure class="documentary-photo" data-photo-number="2" data-caption-basis="supplied_context">
       <div class="photo-frame"><img src="photos/shonky-under-bridge.webp" alt="A daytime dancefloor beneath the bridge."
         width="731" height="1300" loading="lazy" referrerpolicy="no-referrer" onerror="this.hidden=true"></div>
-      <figcaption>A sunset party welcoming Shonky from France, with Lubelski on warm-up duties. Harold Al Souk recalls the atmosphere as especially memorable.<small class="photo-tags">Shonky · <a href="archive.html#lubelski">Lubelski</a> · <a href="archive.html#under-the-bridge">Under the Bridge</a></small></figcaption>
+      <figcaption>A sunset party welcoming Shonky from France, with Lubelski on warm-up duties. Harold Al Souk recalls the atmosphere as especially memorable.<small class="photo-tags">Shonky · <a href="artists.html#lubelski">Lubelski</a> · <a href="venues.html#under-the-bridge">Under the Bridge</a></small></figcaption>
     </figure><p class="next-story"><span class="story-label">Next story</span> <a href="story-yoon-away-from-the-city.html">YOON, away from the city</a></p></div>
         <aside class="article-aside" aria-label="Sources and related material">
           <h2>Read, listen and watch</h2>
           <ul><li><span class="story-label">Listen</span> <a href="https://koparecords.bandcamp.com/album/hank-the-people-passing-by-ep">The People Passing By EP</a></li><li><span class="story-label">Read</span> <a href="https://trommelmusic.com/featured/sunday-sessions-la-how-a-vinyl-only-sunday-party-found-its-place-in-las-cultural-fabric/">Sunday Sessions LA: vinyl-only Sunday party</a></li><li><span class="story-label">Watch</span> <a href="https://www.youtube.com/watch?v=sOgdSkrYBc8">Sunday Sessions LA: TROI documentary</a></li></ul>
-          <h2>Related in the archive</h2>
-          <ul><li><a href="archive.html#sunday-sessions">Sunday Sessions LA</a></li><li><a href="archive.html#hank">HANK</a></li><li><a href="archive.html#hank-people">The People Passing By EP</a></li><li><a href="archive.html#agora">Agora Records</a></li><li><a href="archive.html#krane">Krane</a></li><li><a href="archive.html#lubelski">Lubelski</a></li><li><a href="archive.html#under-the-bridge">Under the Bridge</a></li><li><a href="archive.html#luke">Luke</a></li><li><a href="archive.html#la-record-fairs">Los Angeles record fairs</a></li></ul>
+          <h2>People and places</h2>
+          <ul><li><a href="collectives.html#sunday-sessions">Sunday Sessions LA</a></li><li><a href="artists.html#hank">HANK</a></li><li><a href="archive.html#hank-people">The People Passing By EP</a></li><li><a href="vinyl-shops.html#agora">Agora Records</a></li><li><a href="artists.html#krane">Krane</a></li><li><a href="artists.html#lubelski">Lubelski</a></li><li><a href="venues.html#under-the-bridge">Under the Bridge</a></li><li><a href="artists.html#luke">Luke</a></li><li><a href="venues.html#la-record-fairs">Los Angeles record fairs</a></li></ul>
         </aside>
       </div>
       <div class="article-sources">

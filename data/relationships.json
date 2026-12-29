@@ -699,5 +699,40 @@
     ],
     "explanation": "Both were billed for the same Temple event.",
     "status": "documented"
+  },
+  {
+    "from_id": "egyptian-lover",
+    "to_id": "uncle-jamms-army",
+    "type": "member_of",
+    "explanation": "Stones Throw’s anthology notes document the Egyptian Lover’s DJ work with the crew.",
+    "sources": [
+      "egyptian-anthology",
+      "uncle-jamms-clayton"
+    ],
+    "status": "documented",
+    "last_verified": "2026-12-29"
+  },
+  {
+    "from_id": "lee-reynolds",
+    "to_id": "moontribe",
+    "type": "associated_with",
+    "explanation": "Reynolds’s Desert Hearts biography names Moontribe as part of his development as a DJ.",
+    "sources": [
+      "lee-reynolds-desert-hearts"
+    ],
+    "status": "documented",
+    "last_verified": "2026-12-29"
+  },
+  {
+    "from_id": "desert-hearts",
+    "to_id": "lee-reynolds",
+    "type": "founded_by_artist",
+    "explanation": "Gray Area and the founders’ account document Reynolds’s role in the crew that established Desert Hearts.",
+    "sources": [
+      "desert-hearts-origins",
+      "desert-hearts-founders"
+    ],
+    "status": "documented",
+    "last_verified": "2026-12-29"
   }
 ]

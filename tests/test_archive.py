@@ -69,7 +69,21 @@ class TestArchive(unittest.TestCase):
    self.assertIn('listen.html#compare-scenes',pages[EDITORS_LETTER_PAGE].hrefs)
    self.assertIn('compare-scenes',pages['listen.html'].ids)
    self.assertIn(EDITORS_LETTER_PAGE,pages['index.html'].hrefs)
+   self.assertNotIn('A French musician’s exploration',html['index.html'])
    data=load()
+   history_page='story-'+data['homepage']['event_history']+'.html'
+   self.assertTrue({'vinyl-shops.html','synth-shops.html','collectives.html','venues.html',
+                    'artists.html','listen.html',history_page}.issubset(pages['index.html'].hrefs))
+   for name in ('venues.html','collectives.html'):
+    self.assertIn(history_page,pages[name].hrefs)
+   self.assertIn(history_page,pages['story-how-melt-builds-a-room.html'].hrefs)
+   self.assertIn('moontribe',pages['collectives.html'].ids)
+   self.assertIn('desert-hearts',pages['venues.html'].ids)
+   self.assertIn('chapter-one-records',pages['vinyl-shops.html'].ids)
+   self.assertIn('future-music',pages['synth-shops.html'].ids)
+   self.assertIn('production-notes',pages['listen.html'].ids)
+   for entity in ('adam-rose','hank','lubelski'):
+    self.assertIn(f'artists.html#{entity}',pages['index.html'].hrefs)
    photos={photo['id']:photo['file'] for photo in data['public_photos']}
    expected=['photos/'+photos[paragraph['photo']] for section in data['editors_letter']['sections']
              for paragraph in section['paragraphs'] if 'photo' in paragraph]
@@ -92,6 +106,7 @@ class TestArchive(unittest.TestCase):
    for entity in entities.values():
     if entity['type']=='artist':
      self.assertIn(sources[entity['profile']['source']],pages['archive.html'].hrefs)
+     self.assertIn(entity['id'],pages['artists.html'].ids)
    self.assertTrue({'photos.html','listen.html'}.issubset(pages['archive.html'].hrefs))
    for group in data['reading_room']:
     for item in group['items']:

@@ -18,8 +18,10 @@ def check_layout(page, name):
 def main():
     stories = json.loads((ROOT / "content/stories.json").read_text())
     homepage = json.loads((ROOT / "content/homepage.json").read_text())
+    history = next(story for story in stories if story["id"] == homepage["event_history"])
     letter = json.loads((ROOT / "content/editors-letter.json").read_text())
-    comparison = json.loads((ROOT / "content/listening-journey.json").read_text())["comparison"]
+    journey = json.loads((ROOT / "content/listening-journey.json").read_text())
+    comparison = journey["comparison"]
     photos = {photo["id"]: photo for photo in json.loads((ROOT / "content/public-photos.json").read_text())}
     entities = {entity["id"]: entity for entity in json.loads((ROOT / "data/entities.json").read_text())}
     sources = {source["id"]: source for source in json.loads((ROOT / "data/sources.json").read_text())}
@@ -27,6 +29,14 @@ def main():
     expected_videos = sum(
         item["display"] == "video" for item in json.loads((ROOT / "data/media.json").read_text())
     )
+    destinations = {
+        "Vinyl Shops": "vinyl-shops",
+        "Synth Shops": "synth-shops",
+        "Collectives": "collectives",
+        "Venues": "venues",
+        "West Coast DNA": "listen",
+        "Artists": "artists",
+    }
     with sync_playwright() as playwright:
         options = {"args": ["--no-sandbox"]}
         if os.environ.get("CHROMIUM_PATH"):
@@ -40,17 +50,30 @@ def main():
             cover = page.locator("#cover img")
             assert cover.count() == 1 and cover.get_attribute("src") == "photos/" + photos[homepage["cover_photo"]]["file"]
             nav = page.get_by_role("navigation", name="Editorial sections")
-            assert nav.get_by_role("link").all_text_contents() == ["About", "Shops", "Events", "Artists", "Archive"]
+            assert nav.get_by_role("link").all_text_contents() == ["About", *destinations, "Archive"]
             letter_link = nav.get_by_role("link", name="About")
             box = letter_link.bounding_box()
             assert 0 <= box["y"] and box["y"] + box["height"] <= height
             assert box["y"] < cover.bounding_box()["y"]
+            assert page.locator(".masthead").inner_text() == "Pacific Frequencies"
             for photo in page.locator("main img").all():
                 photo.scroll_into_view_if_needed()
                 assert photo.evaluate("async image => { await image.decode(); return image.naturalWidth > 0; }")
-            for anchor in ("shops", "events", "artists"):
-                nav.get_by_role("link", name=anchor.capitalize(), exact=True).click()
-                assert page.url.endswith("index.html#" + anchor)
+            for label, destination in destinations.items():
+                nav.get_by_role("link", name=label, exact=True).click()
+                assert page.url.endswith(destination + ".html")
+                check_layout(page, name + " " + destination)
+                if destination == "venues":
+                    page.get_by_role("link", name=history["title"], exact=True).click()
+                    assert page.get_by_role("heading", level=1).inner_text() == history["title"]
+                    assert page.get_by_role("heading", name="How Desert Hearts started").count() == 1
+                    page.get_by_role("navigation", name="Related stories").get_by_role("link", name="MELT before the first record").click()
+                    assert page.get_by_role("navigation", name="Related stories").get_by_role("link", name=history["title"]).count() == 1
+                elif destination == "listen":
+                    assert page.get_by_role("heading", level=1).inner_text() == "West Coast DNA"
+                    assert page.get_by_role("table", name=comparison["title"]).count() == 1
+                    assert page.locator("#production-notes li").count() == len(journey["production_notes"])
+                page.goto(HOME_PAGE)
             for section in ("shops", "events"):
                 assert page.locator(f"#{section} .home-card h3").all_text_contents() == [
                     card["title"] for card in homepage[section]
@@ -107,7 +130,8 @@ def main():
             assert page.url.endswith("story-at-the-agora-bins.html")
             photo_tag = page.locator(".article-photographs .photo-tags").get_by_role("link", name="Agora Records")
             photo_tag.first.click()
-            assert page.url.endswith("archive.html#agora")
+            assert page.url.endswith("vinyl-shops.html#agora")
+            page.get_by_role("navigation", name="Editorial sections").get_by_role("link", name="Archive").click()
             assert page.locator(".entry:visible").count() == expected_entries
             check_layout(page, name + " archive")
             if name == "desktop":
@@ -122,7 +146,9 @@ def main():
             archive_nav.get_by_role("link", name="Listening guides").click()
             check_layout(page, name + " listening room")
             assert page.locator(".track-row").count() == 9
-            assert page.locator("#featured-record img").evaluate("(image) => image.complete && image.naturalWidth > 0")
+            record_photo = page.locator("#featured-record img")
+            record_photo.scroll_into_view_if_needed()
+            assert record_photo.evaluate("async image => { await image.decode(); return image.naturalWidth > 0; }")
             assert page.locator("#watch .media-item a[href^='https://www.youtube.com/']").count() == expected_videos
             assert page.locator("iframe, audio, video").count() == 0
             page.get_by_role("navigation", name="Editorial sections").get_by_role("link", name="Archive").click()
@@ -137,21 +163,24 @@ def main():
             subject.get_by_text("Parties and spaces").click()
             assert page.url.endswith("photos.html#photos-scenes")
             page.goto(HOME_PAGE)
-            page.locator("#artists").get_by_role("link", name="Adam Rose", exact=True).click()
+            page.locator("#artists .artist-features").get_by_role("link", name="Adam Rose", exact=True).click()
+            assert page.url.endswith("artists.html#adam-rose")
             adam = page.locator("#adam-rose")
             assert adam.locator(".context-links").get_by_role("link", name="Interview: Adam Rose").count() == 1
             assert adam.locator(".context-links").get_by_role("link", name="Glendale Dub (DS004)").count() == 1
             page.goto(HOME_PAGE)
-            page.locator("#artists").get_by_role("link", name="Lubelski", exact=True).click()
+            page.locator("#artists .artist-features").get_by_role("link", name="Lubelski", exact=True).click()
+            assert page.url.endswith("artists.html#lubelski")
             assert page.locator("#lubelski .context-links").get_by_role("link", name="Artist.log: Lubelski").count() == 1
             page.goto(HOME_PAGE)
             page.locator("#shops").get_by_role("link", name="Luke", exact=True).click()
+            assert page.url.endswith("artists.html#luke")
             luke = page.locator("#luke")
             assert luke.get_by_role("link", name="Luke on Resident Advisor").count() == 1
             assert luke.get_by_role("heading", name="Harold’s notes").count() == 1
             assert luke.locator(".context-links").get_by_role("link", name="Tanz Talks 009: Agora").count() == 1
             luke.locator(".entry-related").get_by_role("link", name="Agora Records").click()
-            assert page.url.endswith("archive.html#agora")
+            assert page.url.endswith("vinyl-shops.html#agora")
             page.close()
 
         page = browser.new_page(java_script_enabled=False, viewport={"width": 800, "height": 900})

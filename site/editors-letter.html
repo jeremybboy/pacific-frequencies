@@ -212,10 +212,6 @@ details ul { padding-left: 1.2em; }
 .magazine-header nav a { padding-block: 3px; }
 .magazine-header nav .story-action { color: var(--accent); text-decoration: underline; }
 .masthead {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(140px, 19ch);
-  align-items: end;
-  gap: 1rem 2rem;
   padding-block: clamp(26px, 5vw, 58px) clamp(18px, 3vw, 33px);
 }
 .masthead h1 {
@@ -224,13 +220,6 @@ details ul { padding-left: 1.2em; }
   line-height: .92;
   letter-spacing: -.035em;
   word-spacing: .035em;
-}
-.masthead p {
-  margin: 0;
-  padding-left: .9rem;
-  border-left: 2px solid var(--accent);
-  color: var(--muted);
-  line-height: 1.35;
 }
 .story-label {
   margin: 0 0 .65em;
@@ -289,7 +278,21 @@ details ul { padding-left: 1.2em; }
   gap: clamp(17px, 3vw, 42px);
   align-items: start;
 }
-.home-grid-shops { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.home-shop-grid, .home-grid-venues {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(17px, 3vw, 42px);
+}
+.home-event-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  gap: clamp(17px, 3vw, 42px);
+}
+.home-section > h2 > a, .home-event-grid h2 > a { color: var(--ink); text-decoration: none; }
+.home-section > h2 > a:is(:hover, :focus-visible), .home-event-grid h2 > a:is(:hover, :focus-visible) {
+  color: var(--accent);
+  text-decoration: underline;
+}
 .home-card > figure figcaption { display: none; }
 .home-card .photo-frame, .home-card > .field-photo img { aspect-ratio: 4 / 3; }
 .home-card .photo-frame { display: block; }
@@ -376,6 +379,7 @@ details ul { padding-left: 1.2em; }
   margin-top: clamp(24px, 4vw, 50px);
 }
 .article-prose { max-width: 64ch; font-size: clamp(1.04rem, 1.65vw, 1.2rem); line-height: 1.68; }
+.article-prose > h2 { margin-top: 1.65em; }
 .article-prose > figure { margin: 1.2rem 0 1.65rem; }
 .article-prose sup { font-size: .72em; line-height: 0; }
 .article-aside { padding-left: 1.3rem; border-left: 1px solid var(--line); overflow-wrap: anywhere; }
@@ -391,13 +395,13 @@ details ul { padding-left: 1.2em; }
 }
 .article-sources ol { padding-left: 1.4rem; margin-top: .5em; }
 
-@media (max-width: 960px) {
-  .masthead { grid-template-columns: 1fr; gap: .75rem; }
-  .masthead p { max-width: 42ch; }
+@media (max-width: 900px) {
+  .home-event-grid { grid-template-columns: 1fr; }
 }
 @media (max-width: 700px) {
   .masthead h1 { font-size: clamp(2.55rem, 10.4vw, 4.55rem); }
-  .cover-story, .home-grid, .article-layout, .story-listen li { grid-template-columns: 1fr; }
+  .cover-story, .home-shop-grid, .home-grid, .article-layout, .story-listen li { grid-template-columns: 1fr; }
+  .home-shop-grid { gap: 0; }
   .home-grid { row-gap: 1.5rem; }
   .home-card {
     display: grid;
@@ -579,6 +583,61 @@ details ul { padding-left: 1.2em; }
 }
 .artist-note h4 { font-size: .875rem; }
 .entry .artist-note p { margin-block: .3rem 0; }
+
+.history-feature {
+  padding-block: 1.25rem;
+  margin-bottom: 1.6rem;
+  border-block: 1px solid var(--line);
+}
+.history-feature h2, .history-feature h3 {
+  max-width: 22ch;
+  font-size: clamp(1.5rem, 3.4vw, 2.65rem);
+  text-wrap: balance;
+}
+.history-feature .story-label { margin-bottom: .35rem; }
+.history-feature h2 + p, .history-feature h3 + p {
+  max-width: 56ch;
+  margin: .6rem 0 0;
+}
+.history-with-photo {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, .65fr);
+  align-items: center;
+  gap: clamp(18px, 4vw, 50px);
+}
+.history-with-photo > figure { max-width: 20rem; }
+.artist-features, .production-notes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0 clamp(12px, 3vw, 36px);
+  margin: 0 0 1.5rem;
+  padding: 0;
+  list-style: none;
+}
+.artist-features li, .production-notes li { padding-block: .65rem; border-top: 1px solid var(--line); }
+.artist-features a { font-weight: 600; }
+.artist-features p { margin: .2rem 0 0; color: var(--muted); }
+.production-notes { margin-top: .85rem; }
+.production-notes p { margin-block: .5rem 0; }
+.subject-collection > h1 { margin-bottom: .55em; }
+.subject-collection .entry { scroll-margin-top: 15px; }
+.collection-opening { margin-block: 1.25rem 2rem; }
+.collection-opening ul { margin-block: .6rem 0; }
+.collection-group + .collection-group { margin-top: 2.4rem; }
+.collection-group h2 { margin-bottom: .55em; }
+.related-stories {
+  display: block;
+  margin-top: 1.25rem;
+  padding-block: .8rem;
+  border-top: 1px solid var(--line);
+}
+.related-stories h2 { font-size: .875rem; }
+.related-stories ul { display: flex; flex-wrap: wrap; gap: .25rem 1rem; list-style: none; margin: .45rem 0 0; padding: 0; }
+
+@media (max-width: 700px) {
+  .artist-features, .production-notes, .history-with-photo { grid-template-columns: 1fr; }
+  .history-with-photo > figure { max-width: min(100%, 15rem); }
+}
 .editors-letter {
   max-width: 42rem;
   margin-inline: auto;
@@ -606,7 +665,7 @@ details ul { padding-left: 1.2em; }
 <body>
  <a class="skip" href="#main">Skip to content</a>
  <header class="magazine-header" id="top"><div class="mast">
-  <div class="masthead masthead-compact"><a href="index.html">Pacific Frequencies</a></div><nav aria-label="Editorial sections"><a href="editors-letter.html" class=story-action aria-current=page>About</a><a href="index.html#shops">Shops</a><a href="index.html#events">Events</a><a href="index.html#artists">Artists</a><a href="archive.html">Archive</a></nav>
+  <div class="masthead masthead-compact"><a href="index.html">Pacific Frequencies</a></div><nav aria-label="Editorial sections"><a href="editors-letter.html" class=story-action aria-current=page>About</a><a href="vinyl-shops.html">Vinyl Shops</a><a href="synth-shops.html">Synth Shops</a><a href="collectives.html">Collectives</a><a href="venues.html">Venues</a><a href="listen.html">West Coast DNA</a><a href="artists.html">Artists</a><a href="archive.html">Archive</a></nav>
  </div></header>
  <main id="main">
     <article class="editorial-article editors-letter" id="editors-letter">
@@ -620,7 +679,7 @@ details ul { padding-left: 1.2em; }
         <figure class="documentary-photo" data-photo-number="85" data-caption-basis="supplied_context">
       <div class="photo-frame"><img src="photos/wearabouts-justjoe.webp" alt="Black-and-white photograph of a DJ booth beneath disco balls."
         width="1040" height="1300" loading="lazy" referrerpolicy="no-referrer" onerror="this.hidden=true"></div>
-      <figcaption>JustJoe at Wearabouts LA, Bar Franca. Harold Al Souk also played at the party and identifies himself behind JustJoe in this photograph.<small class="photo-tags"><a href="archive.html#justjoe">JustJoe</a> · <a href="archive.html#harold-al-souk">Harold Al Souk</a></small></figcaption>
+      <figcaption>JustJoe at Wearabouts LA, Bar Franca. Harold Al Souk also played at the party and identifies himself behind JustJoe in this photograph.<small class="photo-tags"><a href="artists.html#justjoe">JustJoe</a> · <a href="artists.html#harold-al-souk">Harold Al Souk</a></small></figcaption>
     </figure>
         <h2>Paris</h2>
         <p>My musical background is in Paris. My Jewish roots drew me toward music from the Middle East, and I got into Acid Arab, Middle Eastern house and disco. I was interested in how producers worked with Arabic scales over a steady rhythm. There’s a melodic, meditative quality in some of that music that I’ve tried to bring into my own productions. I like giving a melody time to repeat and leaving space around it.</p>
@@ -629,7 +688,7 @@ details ul { padding-left: 1.2em; }
         <figure class="documentary-photo" data-photo-number="14" data-caption-basis="supplied_context">
       <div class="photo-frame"><img src="photos/maestropolis-volume-five.webp" alt="A Maestropolis record sleeve in the New Arrivals / Imports bin."
         width="975" height="1300" loading="lazy" referrerpolicy="no-referrer" onerror="this.hidden=true"></div>
-      <figcaption>Maestropolis Various Artists Vol. 5 in the new arrivals at Agora Records.<small class="photo-tags"><a href="archive.html#agora">Agora Records</a> · <a href="archive.html#maestropolis-records">Maestropolis Records</a> · <a href="archive.html#lucas-moinet">Lucas Moinet</a> · <a href="archive.html#jeremy-groove">Jeremy Groove</a></small></figcaption>
+      <figcaption>Maestropolis Various Artists Vol. 5 in the new arrivals at Agora Records.<small class="photo-tags"><a href="vinyl-shops.html#agora">Agora Records</a> · <a href="archive.html#maestropolis-records">Maestropolis Records</a> · <a href="artists.html#lucas-moinet">Lucas Moinet</a> · <a href="artists.html#jeremy-groove">Jeremy Groove</a></small></figcaption>
     </figure>
         <h2>Listening in Los Angeles</h2>
         <p>In LA, I keep going back to HANK’s <em>The People Passing By EP</em> and <em>Glendale Dub</em> by Krane, Miro and Adam Rose. I like the swing on HANK’s record and the space around the drums on <em>Glendale Dub</em>. There’s a psychedelic side to some of this house, and it’s music I’d put on for a drive at dusk. Chicago and New York house, Detroit techno, UK garage and dub are reference points when I listen. The Pacific Coast House catalog gives me older West Coast records to go back through.</p>
@@ -642,7 +701,7 @@ details ul { padding-left: 1.2em; }
         <figure class="documentary-photo" data-photo-number="12" data-caption-basis="supplied_context">
       <div class="photo-frame"><img src="photos/warehouse-load-in.webp" alt="Equipment cases and trusses inside a brick warehouse."
         width="1300" height="975" loading="lazy" referrerpolicy="no-referrer" onerror="this.hidden=true"></div>
-      <figcaption>MELT organizers preparing the warehouse venue before the event, with sound and lighting equipment being assembled.<small class="photo-tags"><a href="archive.html#melt">MELT</a></small></figcaption>
+      <figcaption>MELT organizers preparing the warehouse venue before the event, with sound and lighting equipment being assembled.<small class="photo-tags"><a href="collectives.html#melt">MELT</a></small></figcaption>
     </figure>
         <h2>San Diego, San Francisco and Vancouver</h2>
         <p>Dylan Payne is a starting point for San Diego, and I’m following Max Coletto’s releases and sets in Southern California. In San Francisco and Vancouver, I want to spend time with the labels and parties that have supported house there. What do these four scenes share, and which connections can I trace through a record, label or party? That’s the question I want to work through in <em>Pacific Frequencies</em>.</p>

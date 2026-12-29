@@ -212,10 +212,6 @@ details ul { padding-left: 1.2em; }
 .magazine-header nav a { padding-block: 3px; }
 .magazine-header nav .story-action { color: var(--accent); text-decoration: underline; }
 .masthead {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(140px, 19ch);
-  align-items: end;
-  gap: 1rem 2rem;
   padding-block: clamp(26px, 5vw, 58px) clamp(18px, 3vw, 33px);
 }
 .masthead h1 {
@@ -224,13 +220,6 @@ details ul { padding-left: 1.2em; }
   line-height: .92;
   letter-spacing: -.035em;
   word-spacing: .035em;
-}
-.masthead p {
-  margin: 0;
-  padding-left: .9rem;
-  border-left: 2px solid var(--accent);
-  color: var(--muted);
-  line-height: 1.35;
 }
 .story-label {
   margin: 0 0 .65em;
@@ -289,7 +278,21 @@ details ul { padding-left: 1.2em; }
   gap: clamp(17px, 3vw, 42px);
   align-items: start;
 }
-.home-grid-shops { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.home-shop-grid, .home-grid-venues {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(17px, 3vw, 42px);
+}
+.home-event-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  gap: clamp(17px, 3vw, 42px);
+}
+.home-section > h2 > a, .home-event-grid h2 > a { color: var(--ink); text-decoration: none; }
+.home-section > h2 > a:is(:hover, :focus-visible), .home-event-grid h2 > a:is(:hover, :focus-visible) {
+  color: var(--accent);
+  text-decoration: underline;
+}
 .home-card > figure figcaption { display: none; }
 .home-card .photo-frame, .home-card > .field-photo img { aspect-ratio: 4 / 3; }
 .home-card .photo-frame { display: block; }
@@ -376,6 +379,7 @@ details ul { padding-left: 1.2em; }
   margin-top: clamp(24px, 4vw, 50px);
 }
 .article-prose { max-width: 64ch; font-size: clamp(1.04rem, 1.65vw, 1.2rem); line-height: 1.68; }
+.article-prose > h2 { margin-top: 1.65em; }
 .article-prose > figure { margin: 1.2rem 0 1.65rem; }
 .article-prose sup { font-size: .72em; line-height: 0; }
 .article-aside { padding-left: 1.3rem; border-left: 1px solid var(--line); overflow-wrap: anywhere; }
@@ -391,13 +395,13 @@ details ul { padding-left: 1.2em; }
 }
 .article-sources ol { padding-left: 1.4rem; margin-top: .5em; }
 
-@media (max-width: 960px) {
-  .masthead { grid-template-columns: 1fr; gap: .75rem; }
-  .masthead p { max-width: 42ch; }
+@media (max-width: 900px) {
+  .home-event-grid { grid-template-columns: 1fr; }
 }
 @media (max-width: 700px) {
   .masthead h1 { font-size: clamp(2.55rem, 10.4vw, 4.55rem); }
-  .cover-story, .home-grid, .article-layout, .story-listen li { grid-template-columns: 1fr; }
+  .cover-story, .home-shop-grid, .home-grid, .article-layout, .story-listen li { grid-template-columns: 1fr; }
+  .home-shop-grid { gap: 0; }
   .home-grid { row-gap: 1.5rem; }
   .home-card {
     display: grid;
@@ -579,12 +583,67 @@ details ul { padding-left: 1.2em; }
 }
 .artist-note h4 { font-size: .875rem; }
 .entry .artist-note p { margin-block: .3rem 0; }
+
+.history-feature {
+  padding-block: 1.25rem;
+  margin-bottom: 1.6rem;
+  border-block: 1px solid var(--line);
+}
+.history-feature h2, .history-feature h3 {
+  max-width: 22ch;
+  font-size: clamp(1.5rem, 3.4vw, 2.65rem);
+  text-wrap: balance;
+}
+.history-feature .story-label { margin-bottom: .35rem; }
+.history-feature h2 + p, .history-feature h3 + p {
+  max-width: 56ch;
+  margin: .6rem 0 0;
+}
+.history-with-photo {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, .65fr);
+  align-items: center;
+  gap: clamp(18px, 4vw, 50px);
+}
+.history-with-photo > figure { max-width: 20rem; }
+.artist-features, .production-notes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0 clamp(12px, 3vw, 36px);
+  margin: 0 0 1.5rem;
+  padding: 0;
+  list-style: none;
+}
+.artist-features li, .production-notes li { padding-block: .65rem; border-top: 1px solid var(--line); }
+.artist-features a { font-weight: 600; }
+.artist-features p { margin: .2rem 0 0; color: var(--muted); }
+.production-notes { margin-top: .85rem; }
+.production-notes p { margin-block: .5rem 0; }
+.subject-collection > h1 { margin-bottom: .55em; }
+.subject-collection .entry { scroll-margin-top: 15px; }
+.collection-opening { margin-block: 1.25rem 2rem; }
+.collection-opening ul { margin-block: .6rem 0; }
+.collection-group + .collection-group { margin-top: 2.4rem; }
+.collection-group h2 { margin-bottom: .55em; }
+.related-stories {
+  display: block;
+  margin-top: 1.25rem;
+  padding-block: .8rem;
+  border-top: 1px solid var(--line);
+}
+.related-stories h2 { font-size: .875rem; }
+.related-stories ul { display: flex; flex-wrap: wrap; gap: .25rem 1rem; list-style: none; margin: .45rem 0 0; padding: 0; }
+
+@media (max-width: 700px) {
+  .artist-features, .production-notes, .history-with-photo { grid-template-columns: 1fr; }
+  .history-with-photo > figure { max-width: min(100%, 15rem); }
+}
 </style>
 </head>
 <body>
  <a class="skip" href="#main">Skip to content</a>
  <header class="magazine-header" id="top"><div class="mast">
-  <div class="masthead masthead-compact"><a href="index.html">Pacific Frequencies</a></div><nav aria-label="Editorial sections"><a href="editors-letter.html" class=story-action>About</a><a href="index.html#shops">Shops</a><a href="index.html#events">Events</a><a href="index.html#artists">Artists</a><a href="archive.html">Archive</a></nav>
+  <div class="masthead masthead-compact"><a href="index.html">Pacific Frequencies</a></div><nav aria-label="Editorial sections"><a href="editors-letter.html" class=story-action>About</a><a href="vinyl-shops.html">Vinyl Shops</a><a href="synth-shops.html">Synth Shops</a><a href="collectives.html">Collectives</a><a href="venues.html">Venues</a><a href="listen.html">West Coast DNA</a><a href="artists.html">Artists</a><a href="archive.html">Archive</a></nav>
  </div></header>
  <main id="main">
     <article class="editorial-article" id="story-the-drum-machine-in-the-room">
@@ -602,13 +661,13 @@ details ul { padding-left: 1.2em; }
         <div class="article-prose"><p>The Egyptian Lover’s notes for “Everything She Wants” trace the idea to an LA warehouse soundcheck with Brian Ellis and David Zylberman. An 808 beat was already playing as they worked through the idea. The account is a useful way into the track: listen for what the drum pattern leaves open for the musicians around it. <sup><a href="#story-the-drum-machine-in-the-room-source-1" aria-label="Source 1: Everything She Wants (Instrumental) studio notes">1</a></sup></p><p>For a present-day route into the hardware, Perfect Circuit’s Burbank showroom offers a look at instruments and effects in one room. Future Music in Highland Park is another point of entry for used instruments and repairs. <sup><a href="#story-the-drum-machine-in-the-room-source-2" aria-label="Source 2: Burbank showroom">2</a>, <a href="#story-the-drum-machine-in-the-room-source-3" aria-label="Source 3: Guide to Shopping in Highland Park">3</a></sup></p><figure class="documentary-photo" data-photo-number="21" data-caption-basis="supplied_context">
       <div class="photo-frame"><img src="photos/future-music-effects.webp" alt="Stacked rack-mounted audio processors with knobs and displays."
         width="1300" height="975" loading="lazy" referrerpolicy="no-referrer" onerror="this.hidden=true"></div>
-      <figcaption>A rack of audio effects at Future Music in Highland Park.<small class="photo-tags"><a href="archive.html#future-music">Future Music</a></small></figcaption>
+      <figcaption>A rack of audio effects at Future Music in Highland Park.<small class="photo-tags"><a href="synth-shops.html#future-music">Future Music</a></small></figcaption>
     </figure><p>The photographed Roland TR-08 is a later remake of the TR-808. It is a reference for the instrument family, not a photograph of the machine at that soundcheck. The Egyptian Lover’s lecture gives the artist his own space to describe his approach to the instrument. <sup><a href="#story-the-drum-machine-in-the-room-source-4" aria-label="Source 4: Roland TR-08.jpg">4</a>, <a href="#story-the-drum-machine-in-the-room-source-5" aria-label="Source 5: Egyptian Lover: 2013 lecture">5</a></sup></p><p class="next-story"><span class="story-label">Next story</span> <a href="story-cruising-to-low-rider.html">A groove built for cruising</a></p></div>
         <aside class="article-aside" aria-label="Sources and related material">
           <h2>Read, listen and watch</h2>
           <ul><li><span class="story-label">Listen</span> <a href="https://thegyptianlover.bandcamp.com/track/everything-she-wants">Everything She Wants</a></li><li><span class="story-label">Watch</span> <a href="https://www.youtube.com/watch?v=TEQbZga6Wvk">Burbank showroom tour</a></li><li><span class="story-label">Visit</span> <a href="https://www.perfectcircuit.com/burbank-showroom">Burbank showroom</a></li></ul>
-          <h2>Related in the archive</h2>
-          <ul><li><a href="archive.html#egyptian-lover">The Egyptian Lover</a></li><li><a href="archive.html#tr808">Roland TR-808</a></li><li><a href="archive.html#perfect-circuit">Perfect Circuit</a></li><li><a href="archive.html#future-music">Future Music</a></li></ul>
+          <h2>People and places</h2>
+          <ul><li><a href="artists.html#egyptian-lover">The Egyptian Lover</a></li><li><a href="archive.html#tr808">Roland TR-808</a></li><li><a href="synth-shops.html#perfect-circuit">Perfect Circuit</a></li><li><a href="synth-shops.html#future-music">Future Music</a></li></ul>
         </aside>
       </div>
       <div class="article-sources">

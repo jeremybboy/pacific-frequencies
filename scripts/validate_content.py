@@ -64,6 +64,9 @@ def validate(data):
   for record in row.get('records',[]):
    check(all(record.get(key) for key in ('artist','title')) and record.get('source') in ss,
          'Listening comparison record needs a title, artist and known source')
+ for note in data['journey'].get('production_notes',[]):
+  check(all(note.get(key) for key in ('title','text','sources')) and all(key in ss for key in note['sources']),
+        'Production note needs a title, listening cue and known source')
  seen_reading=set()
  for group in data['reading_room']:
   check(bool(group.get('title')) and bool(group.get('items')),'Reading room group missing title/items')
@@ -116,6 +119,8 @@ def validate(data):
    check(item.get('kind') in {'Read','Listen','Watch','Visit'} and item.get('source') in ss,f'{story_id}: invalid editorial link')
   for entity in story.get('related',[]):
    check(entity in es,f'{story_id}: unknown related entry {entity}')
+  for related in story.get('related_stories',[]):
+   check(related in stories and related!=story_id,f'{story_id}: unknown or self-referencing related story {related}')
  letter=data['editors_letter']
  check(all(letter.get(key) for key in ('title','byline','sections','sources')),'Incomplete editor’s letter')
  for section in letter.get('sections',[]):
@@ -127,6 +132,12 @@ def validate(data):
  check(all(source in ss for source in letter.get('sources',[])),'Editor’s letter has an unknown source')
  homepage=data['homepage']
  check(homepage.get('cover_photo') in photos,'Homepage cover must be an approved photo')
+ for page in ('vinyl-shops','synth-shops'):
+  check(all(key in stories for key in homepage.get('shop_stories',{}).get(page,[])), f'{page} has an unknown story')
+ history=stories.get(homepage.get('event_history'),{})
+ check(history.get('section')=='scenes' and history.get('image') in photos,'Events needs an illustrated history story')
+ for feature in homepage.get('featured_artists',[]):
+  check(bool(feature.get('note')) and es.get(feature.get('entity'),{}).get('type')=='artist','Invalid featured artist')
  for section in ('shops','events'):
   check(bool(homepage.get(section)),f'Homepage {section} is empty')
   for card in homepage.get(section,[]):

@@ -50,14 +50,18 @@ def load_field_photos(entities=()):
     return rows
 
 
-def render_tags(tags):
+def render_tags(tags, subject_links=None):
     if not tags:
         return ""
     rendered = []
     for tag in tags:
         label = escape(tag["label"])
         entity = tag.get("entity")
-        rendered.append(f'<a href="archive.html#{escape(entity, quote=True)}">{label}</a>' if entity else label)
+        if entity:
+            url = (subject_links or {}).get(entity, f"archive.html#{entity}")
+            rendered.append(f'<a href="{escape(url, quote=True)}">{label}</a>')
+        else:
+            rendered.append(label)
     return '<small class="photo-tags">' + " · ".join(rendered) + '</small>'
 
 

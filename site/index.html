@@ -212,10 +212,6 @@ details ul { padding-left: 1.2em; }
 .magazine-header nav a { padding-block: 3px; }
 .magazine-header nav .story-action { color: var(--accent); text-decoration: underline; }
 .masthead {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(140px, 19ch);
-  align-items: end;
-  gap: 1rem 2rem;
   padding-block: clamp(26px, 5vw, 58px) clamp(18px, 3vw, 33px);
 }
 .masthead h1 {
@@ -224,13 +220,6 @@ details ul { padding-left: 1.2em; }
   line-height: .92;
   letter-spacing: -.035em;
   word-spacing: .035em;
-}
-.masthead p {
-  margin: 0;
-  padding-left: .9rem;
-  border-left: 2px solid var(--accent);
-  color: var(--muted);
-  line-height: 1.35;
 }
 .story-label {
   margin: 0 0 .65em;
@@ -289,7 +278,21 @@ details ul { padding-left: 1.2em; }
   gap: clamp(17px, 3vw, 42px);
   align-items: start;
 }
-.home-grid-shops { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.home-shop-grid, .home-grid-venues {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(17px, 3vw, 42px);
+}
+.home-event-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  gap: clamp(17px, 3vw, 42px);
+}
+.home-section > h2 > a, .home-event-grid h2 > a { color: var(--ink); text-decoration: none; }
+.home-section > h2 > a:is(:hover, :focus-visible), .home-event-grid h2 > a:is(:hover, :focus-visible) {
+  color: var(--accent);
+  text-decoration: underline;
+}
 .home-card > figure figcaption { display: none; }
 .home-card .photo-frame, .home-card > .field-photo img { aspect-ratio: 4 / 3; }
 .home-card .photo-frame { display: block; }
@@ -376,6 +379,7 @@ details ul { padding-left: 1.2em; }
   margin-top: clamp(24px, 4vw, 50px);
 }
 .article-prose { max-width: 64ch; font-size: clamp(1.04rem, 1.65vw, 1.2rem); line-height: 1.68; }
+.article-prose > h2 { margin-top: 1.65em; }
 .article-prose > figure { margin: 1.2rem 0 1.65rem; }
 .article-prose sup { font-size: .72em; line-height: 0; }
 .article-aside { padding-left: 1.3rem; border-left: 1px solid var(--line); overflow-wrap: anywhere; }
@@ -391,13 +395,13 @@ details ul { padding-left: 1.2em; }
 }
 .article-sources ol { padding-left: 1.4rem; margin-top: .5em; }
 
-@media (max-width: 960px) {
-  .masthead { grid-template-columns: 1fr; gap: .75rem; }
-  .masthead p { max-width: 42ch; }
+@media (max-width: 900px) {
+  .home-event-grid { grid-template-columns: 1fr; }
 }
 @media (max-width: 700px) {
   .masthead h1 { font-size: clamp(2.55rem, 10.4vw, 4.55rem); }
-  .cover-story, .home-grid, .article-layout, .story-listen li { grid-template-columns: 1fr; }
+  .cover-story, .home-shop-grid, .home-grid, .article-layout, .story-listen li { grid-template-columns: 1fr; }
+  .home-shop-grid { gap: 0; }
   .home-grid { row-gap: 1.5rem; }
   .home-card {
     display: grid;
@@ -579,19 +583,74 @@ details ul { padding-left: 1.2em; }
 }
 .artist-note h4 { font-size: .875rem; }
 .entry .artist-note p { margin-block: .3rem 0; }
+
+.history-feature {
+  padding-block: 1.25rem;
+  margin-bottom: 1.6rem;
+  border-block: 1px solid var(--line);
+}
+.history-feature h2, .history-feature h3 {
+  max-width: 22ch;
+  font-size: clamp(1.5rem, 3.4vw, 2.65rem);
+  text-wrap: balance;
+}
+.history-feature .story-label { margin-bottom: .35rem; }
+.history-feature h2 + p, .history-feature h3 + p {
+  max-width: 56ch;
+  margin: .6rem 0 0;
+}
+.history-with-photo {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, .65fr);
+  align-items: center;
+  gap: clamp(18px, 4vw, 50px);
+}
+.history-with-photo > figure { max-width: 20rem; }
+.artist-features, .production-notes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0 clamp(12px, 3vw, 36px);
+  margin: 0 0 1.5rem;
+  padding: 0;
+  list-style: none;
+}
+.artist-features li, .production-notes li { padding-block: .65rem; border-top: 1px solid var(--line); }
+.artist-features a { font-weight: 600; }
+.artist-features p { margin: .2rem 0 0; color: var(--muted); }
+.production-notes { margin-top: .85rem; }
+.production-notes p { margin-block: .5rem 0; }
+.subject-collection > h1 { margin-bottom: .55em; }
+.subject-collection .entry { scroll-margin-top: 15px; }
+.collection-opening { margin-block: 1.25rem 2rem; }
+.collection-opening ul { margin-block: .6rem 0; }
+.collection-group + .collection-group { margin-top: 2.4rem; }
+.collection-group h2 { margin-bottom: .55em; }
+.related-stories {
+  display: block;
+  margin-top: 1.25rem;
+  padding-block: .8rem;
+  border-top: 1px solid var(--line);
+}
+.related-stories h2 { font-size: .875rem; }
+.related-stories ul { display: flex; flex-wrap: wrap; gap: .25rem 1rem; list-style: none; margin: .45rem 0 0; padding: 0; }
+
+@media (max-width: 700px) {
+  .artist-features, .production-notes, .history-with-photo { grid-template-columns: 1fr; }
+  .history-with-photo > figure { max-width: min(100%, 15rem); }
+}
 </style>
 </head>
 <body>
  <a class="skip" href="#main">Skip to content</a>
  <header class="magazine-header" id="top"><div class="mast">
-  <div class="masthead"><h1>Pacific Frequencies</h1><p>A French musician’s exploration of West Coast house.</p></div><nav aria-label="Editorial sections"><a href="editors-letter.html" class=story-action>About</a><a href="#shops">Shops</a><a href="#events">Events</a><a href="#artists">Artists</a><a href="archive.html">Archive</a></nav>
+  <div class="masthead"><h1>Pacific Frequencies</h1></div><nav aria-label="Editorial sections"><a href="editors-letter.html" class=story-action>About</a><a href="vinyl-shops.html">Vinyl Shops</a><a href="synth-shops.html">Synth Shops</a><a href="collectives.html">Collectives</a><a href="venues.html">Venues</a><a href="listen.html">West Coast DNA</a><a href="artists.html">Artists</a><a href="archive.html">Archive</a></nav>
  </div></header>
  <main id="main">
     <section class="cover-story" id="cover">
       <figure class="documentary-photo" data-photo-reference="agora-vinyl-car" data-caption-basis="supplied_context">
       <div class="photo-frame"><img src="photos/records-on-the-road.webp" alt="White Chevrolet carrying crates of vinyl records in a sunlit alley beside a mural and red flowers."
         width="1180" height="1600" loading="eager" referrerpolicy="no-referrer" onerror="this.hidden=true"></div>
-      <figcaption>A Chevrolet loaded with vinyl, from the supplied Agora collection.<small class="photo-tags"><a href="archive.html#agora">Agora Records</a> · Vinyl</small></figcaption>
+      <figcaption>A Chevrolet loaded with vinyl, from the supplied Agora collection.<small class="photo-tags"><a href="vinyl-shops.html#agora">Agora Records</a> · Vinyl</small></figcaption>
     </figure>
       <div class="cover-copy">
         <h2><a href="story-los-angeles-on-record.html">What I hear in LA house</a></h2>
@@ -600,73 +659,91 @@ details ul { padding-left: 1.2em; }
       </div>
     </section>
     <div id="featured">
-      <section class="home-section" id="shops">
-        <h2>Shops</h2>
-        <div class="home-grid home-grid-shops">
+      <div class="home-shop-grid" id="shops">
+        <section class="home-section" id="vinyl-shops">
+          <h2><a href="vinyl-shops.html">Vinyl Shops</a></h2>
         <article class="home-card">
           <figure class="documentary-photo" data-photo-number="13" data-caption-basis="supplied_context">
       <div class="photo-frame"><img src="photos/agora-record-bins.webp" alt="Records in a shop bin labeled Local Labels."
         width="975" height="1300" loading="lazy" referrerpolicy="no-referrer" onerror="this.hidden=true"></div>
-      <figcaption>The record bins at Agora Records, where Harold Al Souk came across releases from Paris label Maestropolis.<small class="photo-tags"><a href="archive.html#agora">Agora Records</a> · <a href="archive.html#maestropolis-records">Maestropolis Records</a> · Harold Al Souk · <a href="archive.html#lucas-moinet">Lucas Moinet</a></small></figcaption>
+      <figcaption>The record bins at Agora Records, where Harold Al Souk came across releases from Paris label Maestropolis.<small class="photo-tags"><a href="vinyl-shops.html#agora">Agora Records</a> · <a href="archive.html#maestropolis-records">Maestropolis Records</a> · Harold Al Souk · <a href="artists.html#lucas-moinet">Lucas Moinet</a></small></figcaption>
     </figure>
           <div class="teaser-copy">
             <p class="story-label">Vinyl shop</p>
             <h3><a href="story-at-the-agora-bins.html">Agora Records</a></h3>
-            <p>Imports, used vinyl, and a Paris pressing in the downtown bins.</p><p class="home-related"><a href="archive.html#luke">Luke</a></p>
+            <p>Imports, used vinyl, and a Paris pressing in the downtown bins.</p><p class="home-related"><a href="artists.html#luke">Luke</a></p>
           </div>
         </article>
+        </section>
+        <section class="home-section" id="synth-shops">
+          <h2><a href="synth-shops.html">Synth Shops</a></h2>
         <article class="home-card">
           <figure class="documentary-photo" data-photo-number="21" data-caption-basis="supplied_context">
       <div class="photo-frame"><img src="photos/future-music-effects.webp" alt="Stacked rack-mounted audio processors with knobs and displays."
         width="1300" height="975" loading="lazy" referrerpolicy="no-referrer" onerror="this.hidden=true"></div>
-      <figcaption>A rack of audio effects at Future Music in Highland Park.<small class="photo-tags"><a href="archive.html#future-music">Future Music</a></small></figcaption>
+      <figcaption>A rack of audio effects at Future Music in Highland Park.<small class="photo-tags"><a href="synth-shops.html#future-music">Future Music</a></small></figcaption>
     </figure>
           <div class="teaser-copy">
             <p class="story-label">Instrument shop</p>
-            <h3><a href="archive.html#future-music">Future Music</a></h3>
+            <h3><a href="synth-shops.html#future-music">Future Music</a></h3>
             <p>Used instruments, outboard effects, and repairs in Highland Park.</p>
           </div>
-        </article></div>
-      </section>
-      <section class="home-section" id="events">
-        <h2>Events &amp; venues</h2>
-        <div class="home-grid">
+        </article>
+        </section>
+      </div>
+      <div class="home-section" id="events">
+        <div class="home-event-grid">
+          <section id="collectives">
+            <h2><a href="collectives.html">Collectives</a></h2>
         <article class="home-card">
           <figure class="documentary-photo" data-photo-number="12" data-caption-basis="supplied_context">
       <div class="photo-frame"><img src="photos/warehouse-load-in.webp" alt="Equipment cases and trusses inside a brick warehouse."
         width="1300" height="975" loading="lazy" referrerpolicy="no-referrer" onerror="this.hidden=true"></div>
-      <figcaption>MELT organizers preparing the warehouse venue before the event, with sound and lighting equipment being assembled.<small class="photo-tags"><a href="archive.html#melt">MELT</a></small></figcaption>
+      <figcaption>MELT organizers preparing the warehouse venue before the event, with sound and lighting equipment being assembled.<small class="photo-tags"><a href="collectives.html#melt">MELT</a></small></figcaption>
     </figure>
           <div class="teaser-copy">
             <p class="story-label">Organizer</p>
             <h3><a href="story-how-melt-builds-a-room.html">MELT</a></h3>
-            <p>Inside the warehouse before the party. MELT billed Satoshi Tomiie and Ricardo Roessel in October 2025.</p><p class="home-related"><a href="archive.html#melt">Organizer profile</a> · <a href="archive.html#la-warehouse-parties">LA warehouse parties</a></p>
+            <p>Inside the warehouse before the party. MELT billed Satoshi Tomiie and Ricardo Roessel in October 2025.</p><p class="home-related"><a href="collectives.html#melt">Organizer profile</a></p>
           </div>
         </article>
+          </section>
+          <section id="venues">
+            <h2><a href="venues.html">Venues</a></h2>
+      <article class="history-feature">
+        <div>
+          <p class="story-label">Scene history</p>
+          <h3><a href="story-la-warehouse-desert-history.html">From LA warehouses to desert parties</a></h3>
+          <p>Why LA went looking for a dance floor after 2 a.m., from 1980s electro and early warehouse raves to Moontribe and Desert Hearts.</p>
+        </div>
+      </article>
+            <div class="home-grid home-grid-venues">
         <article class="home-card">
           <figure class="documentary-photo" data-photo-number="4" data-caption-basis="supplied_context" data-capture-date="2026-12-27">
       <div class="photo-frame"><img src="photos/sunday-sessions-bridge-night.webp" alt="Red-lit crowd and stage."
         width="731" height="1300" loading="lazy" referrerpolicy="no-referrer" onerror="this.hidden=true"></div>
-      <figcaption>Sunday Sessions LA at Under the Bridge, with HANK, Luke, Krane and others on the lineup, December 27, 2026.<small class="photo-tags"><a href="archive.html#hank">HANK</a> · <a href="archive.html#luke">Luke</a> · <a href="archive.html#krane">Krane</a> · <a href="archive.html#sunday-sessions">Sunday Sessions LA</a> · <a href="archive.html#under-the-bridge">Under the Bridge</a></small></figcaption>
+      <figcaption>Sunday Sessions LA at Under the Bridge, with HANK, Luke, Krane and others on the lineup, December 27, 2026.<small class="photo-tags"><a href="artists.html#hank">HANK</a> · <a href="artists.html#luke">Luke</a> · <a href="artists.html#krane">Krane</a> · <a href="collectives.html#sunday-sessions">Sunday Sessions LA</a> · <a href="venues.html#under-the-bridge">Under the Bridge</a></small></figcaption>
     </figure>
           <div class="teaser-copy">
             <p class="story-label">Venue</p>
             <h3><a href="story-sunday-under-the-bridge.html">Under the Bridge</a></h3>
-            <p>Vinyl and red light at Sunday Sessions, with HANK, Luke, Krane, and Miro on the bill.</p><p class="home-related"><a href="archive.html#under-the-bridge">Venue profile</a> · <a href="archive.html#sunday-sessions">Sunday Sessions LA</a></p>
+            <p>Vinyl and red light at Sunday Sessions, with HANK, Luke, Krane, and Miro on the bill.</p><p class="home-related"><a href="venues.html#under-the-bridge">Venue profile</a> · <a href="collectives.html#sunday-sessions">Sunday Sessions LA</a></p>
           </div>
         </article>
         <article class="home-card">
           <figure class="documentary-photo" data-photo-reference="yoon-after-dark" data-caption-basis="supplied_context">
       <div class="photo-frame"><img src="photos/yoon-lights-after-dark.webp" alt="Nighttime dancefloor with red hexagonal light panels and speakers."
         width="1600" height="1067" loading="lazy" referrerpolicy="no-referrer" onerror="this.hidden=true"></div>
-      <figcaption>YOON after dark, in a reference image supplied by Harold Al Souk. The edition and photographer are unconfirmed.<small class="photo-tags"><a href="archive.html#yoon">YOON Fest</a></small></figcaption>
+      <figcaption>YOON after dark, in a reference image supplied by Harold Al Souk. The edition and photographer are unconfirmed.<small class="photo-tags"><a href="venues.html#yoon">YOON Fest</a></small></figcaption>
     </figure>
           <div class="teaser-copy">
             <p class="story-label">Festival</p>
             <h3><a href="story-yoon-away-from-the-city.html">YOON Fest</a></h3>
-            <p>After dark at YOON. The announced 2027 edition heads to Sequoia National Forest.</p><p class="home-related"><a href="archive.html#adam-rose">Adam Rose</a></p>
+            <p>After dark at YOON. The announced 2027 edition heads to Sequoia National Forest.</p><p class="home-related"><a href="artists.html#adam-rose">Adam Rose</a></p>
           </div>
         </article></div>
+          </section>
+        </div>
         <div class="home-atmosphere">
           <h3>Daylight to red light</h3>
           <div class="home-grid"><figure class="documentary-photo" data-photo-number="15" data-caption-basis="visual_description">
@@ -680,18 +757,24 @@ details ul { padding-left: 1.2em; }
     </figure><figure class="documentary-photo" data-photo-number="80" data-caption-basis="supplied_context">
       <div class="photo-frame"><img src="photos/luke-under-bridge-80.webp" alt="A crowd facing a red-lit stage beneath bridge arches."
         width="975" height="1300" loading="lazy" referrerpolicy="no-referrer" onerror="this.hidden=true"></div>
-      <figcaption>The dancefloor during Luke’s set at Under the Bridge; the specific party and date are unconfirmed.<small class="photo-tags"><a href="archive.html#luke">Luke</a> · <a href="archive.html#under-the-bridge">Under the Bridge</a></small></figcaption>
+      <figcaption>The dancefloor during Luke’s set at Under the Bridge; the specific party and date are unconfirmed.<small class="photo-tags"><a href="artists.html#luke">Luke</a> · <a href="venues.html#under-the-bridge">Under the Bridge</a></small></figcaption>
     </figure></div>
         </div>
+      </div>
+      <section class="home-section" id="west-coast-dna">
+        <h2><a href="listen.html">West Coast DNA</a></h2>
+        <p>Compare West Coast house with French Touch, German dub techno and other scenes.</p>
+        <a class="story-action" href="listen.html#compare-scenes">Compare house scenes ↗</a>
       </section>
       <section class="home-section" id="artists">
         <h2>Artists</h2>
-        <ul class="artist-index" role="list"><li><a class="artist-name" href="archive.html#luke">Luke</a><a class="artist-profile-link" href="https://ra.co/dj/luke-3" aria-label="Luke on Resident Advisor">Resident Advisor ↗</a></li><li><a class="artist-name" href="archive.html#hank">HANK</a><a class="artist-profile-link" href="https://koparecords.bandcamp.com/album/hank-the-people-passing-by-ep" aria-label="HANK on Bandcamp">Bandcamp ↗</a></li><li><a class="artist-name" href="archive.html#adam-rose">Adam Rose</a><a class="artist-profile-link" href="https://deepsteppe.bandcamp.com/album/krane-miro-adam-rose-glendale-dub-ds004" aria-label="Adam Rose on Bandcamp">Bandcamp ↗</a></li><li><a class="artist-name" href="archive.html#juliet-mendoza">Juliet Mendoza</a><a class="artist-profile-link" href="https://open.spotify.com/artist/1NeZEhcwWoLpkNzByUetzR" aria-label="Juliet Mendoza on Spotify">Spotify ↗</a></li><li><a class="artist-name" href="archive.html#jeremy-groove">Jeremy Groove</a><a class="artist-profile-link" href="https://jeremygroove.bandcamp.com/" aria-label="Jeremy Groove on Bandcamp">Bandcamp ↗</a></li><li><a class="artist-name" href="archive.html#justjoe">JustJoe</a><a class="artist-profile-link" href="https://www.beatport.com/artist/justjoe/2345041" aria-label="JustJoe on Beatport">Beatport ↗</a></li><li><a class="artist-name" href="archive.html#mungo">Mungo Sound Machine</a><a class="artist-profile-link" href="https://limousinedream.bandcamp.com/album/vamos-a-la-beach" aria-label="Mungo Sound Machine on Bandcamp">Bandcamp ↗</a></li><li><a class="artist-name" href="archive.html#lubelski">Lubelski</a><a class="artist-profile-link" href="https://lubelski.bandcamp.com/" aria-label="Lubelski on Bandcamp">Bandcamp ↗</a></li><li><a class="artist-name" href="archive.html#hazy">Hazy</a><a class="artist-profile-link" href="https://ra.co/dj/hazy" aria-label="Hazy on Resident Advisor">Resident Advisor ↗</a></li><li><a class="artist-name" href="archive.html#max-coletto">Max Coletto</a><a class="artist-profile-link" href="https://maxcoletto.bandcamp.com/music" aria-label="Max Coletto on Bandcamp">Bandcamp ↗</a></li><li><a class="artist-name" href="archive.html#hudl">H.U.D.L</a><a class="artist-profile-link" href="https://ra.co/dj/h.u.d.l" aria-label="H.U.D.L on Resident Advisor">Resident Advisor ↗</a></li><li><a class="artist-name" href="archive.html#harold-al-souk">Harold Al Souk</a><a class="artist-profile-link" href="https://haroldalsouk.bandcamp.com/" aria-label="Harold Al Souk on Bandcamp">Bandcamp ↗</a></li><li><a class="artist-name" href="archive.html#neeko">nee.ko</a><a class="artist-profile-link" href="https://www.youtube.com/watch?v=fPC2rkIFaeg" aria-label="nee.ko on YouTube">YouTube ↗</a></li><li><a class="artist-name" href="archive.html#artur">artur</a><a class="artist-profile-link" href="https://ra.co/dj/artur-us" aria-label="artur on Resident Advisor">Resident Advisor ↗</a></li><li><a class="artist-name" href="archive.html#sam-robson">Big Sam</a><a class="artist-profile-link" href="https://www.youtube.com/watch?v=iSuUYH6DGkE" aria-label="Big Sam on YouTube">YouTube ↗</a></li><li><a class="artist-name" href="archive.html#lanky">Lanky</a><a class="artist-profile-link" href="https://linktr.ee/lankydj" aria-label="Lanky on Linktree">Linktree ↗</a></li><li><a class="artist-name" href="archive.html#enzo-muro">Enzo Muro</a><a class="artist-profile-link" href="https://electronicgroove.com/enzo-muro-delivers-deep-session-for-eg-minml-series/" aria-label="Enzo Muro on Electronic Groove">Electronic Groove ↗</a></li><li><a class="artist-name" href="archive.html#sky-rivers">Sky Rivers</a><a class="artist-profile-link" href="https://www.youtube.com/watch?v=T8tJfVg3Wu8" aria-label="Sky Rivers on YouTube">YouTube ↗</a></li><li><a class="artist-name" href="archive.html#belekboy">BelekBoy (Jeremy Grau)</a><a class="artist-profile-link" href="https://belekboy.bandcamp.com/" aria-label="BelekBoy on Bandcamp">Bandcamp ↗</a></li><li><a class="artist-name" href="archive.html#raamy">Raamy</a><a class="artist-profile-link" href="https://shotgun.live/en/events/this-week-at-bar-franca" aria-label="Raamy on Shotgun">Shotgun ↗</a></li><li><a class="artist-name" href="archive.html#coe">$coe</a><a class="artist-profile-link" href="https://www.youtube.com/watch?v=A6DsLgk-xaU" aria-label="$coe on YouTube">YouTube ↗</a></li><li><a class="artist-name" href="archive.html#huerta">Huerta</a><a class="artist-profile-link" href="https://ra.co/dj/stevehuerta" aria-label="Huerta on Resident Advisor">Resident Advisor ↗</a></li><li><a class="artist-name" href="archive.html#dylan-payne">Dylan Payne</a><a class="artist-profile-link" href="https://www.youtube.com/watch?v=gzKJzrg7FAU" aria-label="Dylan Payne on YouTube">YouTube ↗</a></li><li><a class="artist-name" href="archive.html#ray-kash">Ray Kash</a><a class="artist-profile-link" href="https://raykash.bandcamp.com/track/no-more-parties-in-la" aria-label="Ray Kash on Bandcamp">Bandcamp ↗</a></li><li><a class="artist-name" href="archive.html#deep-house-dad">Deep House Dad</a><a class="artist-profile-link" href="https://ra.co/dj/deephousedad" aria-label="Deep House Dad on Resident Advisor">Resident Advisor ↗</a></li><li><a class="artist-name" href="archive.html#kaveh">Kaveh</a><a class="artist-profile-link" href="https://www.beatport.com/artist/kaveh/59931" aria-label="Kaveh on Beatport">Beatport ↗</a></li><li><a class="artist-name" href="archive.html#geenu">Gee.nu</a><a class="artist-profile-link" href="https://ra.co/dj/gee.nu" aria-label="Gee.nu on Resident Advisor">Resident Advisor ↗</a></li><li><a class="artist-name" href="archive.html#krane">Krane</a><a class="artist-profile-link" href="https://ra.co/dj/krane" aria-label="Krane on Resident Advisor">Resident Advisor ↗</a></li><li><a class="artist-name" href="archive.html#miro">Miro</a><a class="artist-profile-link" href="https://www.youtube.com/watch?v=uB9VWNbGrGA" aria-label="Miro on YouTube">YouTube ↗</a></li><li><a class="artist-name" href="archive.html#puffie">PUFFIE</a><a class="artist-profile-link" href="https://www.youtube.com/watch?v=Ko587Dahsag" aria-label="PUFFIE on YouTube">YouTube ↗</a></li><li><a class="artist-name" href="archive.html#jonny-sum">Jonny Sum</a><a class="artist-profile-link" href="https://ra.co/dj/jonnysum" aria-label="Jonny Sum on Resident Advisor">Resident Advisor ↗</a></li></ul>
+        <ul class="artist-features" role="list"><li><a href="artists.html#adam-rose">Adam Rose</a><p>The Deep Steppe interview and Glendale Dub</p></li><li><a href="artists.html#lubelski">Lubelski</a><p>An Artist.log conversation and Mungo Sound Machine</p></li><li><a href="artists.html#hank">HANK</a><p>The People Passing By EP on Kopa Records</p></li></ul>
+        <ul class="artist-index" role="list"><li><a class="artist-name" href="artists.html#luke">Luke</a><a class="artist-profile-link" href="https://ra.co/dj/luke-3" aria-label="Luke on Resident Advisor">Resident Advisor ↗</a></li><li><a class="artist-name" href="artists.html#hank">HANK</a><a class="artist-profile-link" href="https://koparecords.bandcamp.com/album/hank-the-people-passing-by-ep" aria-label="HANK on Bandcamp">Bandcamp ↗</a></li><li><a class="artist-name" href="artists.html#adam-rose">Adam Rose</a><a class="artist-profile-link" href="https://deepsteppe.bandcamp.com/album/krane-miro-adam-rose-glendale-dub-ds004" aria-label="Adam Rose on Bandcamp">Bandcamp ↗</a></li><li><a class="artist-name" href="artists.html#juliet-mendoza">Juliet Mendoza</a><a class="artist-profile-link" href="https://open.spotify.com/artist/1NeZEhcwWoLpkNzByUetzR" aria-label="Juliet Mendoza on Spotify">Spotify ↗</a></li><li><a class="artist-name" href="artists.html#jeremy-groove">Jeremy Groove</a><a class="artist-profile-link" href="https://jeremygroove.bandcamp.com/" aria-label="Jeremy Groove on Bandcamp">Bandcamp ↗</a></li><li><a class="artist-name" href="artists.html#justjoe">JustJoe</a><a class="artist-profile-link" href="https://www.beatport.com/artist/justjoe/2345041" aria-label="JustJoe on Beatport">Beatport ↗</a></li><li><a class="artist-name" href="artists.html#mungo">Mungo Sound Machine</a><a class="artist-profile-link" href="https://limousinedream.bandcamp.com/album/vamos-a-la-beach" aria-label="Mungo Sound Machine on Bandcamp">Bandcamp ↗</a></li><li><a class="artist-name" href="artists.html#lubelski">Lubelski</a><a class="artist-profile-link" href="https://lubelski.bandcamp.com/" aria-label="Lubelski on Bandcamp">Bandcamp ↗</a></li><li><a class="artist-name" href="artists.html#hazy">Hazy</a><a class="artist-profile-link" href="https://ra.co/dj/hazy" aria-label="Hazy on Resident Advisor">Resident Advisor ↗</a></li><li><a class="artist-name" href="artists.html#max-coletto">Max Coletto</a><a class="artist-profile-link" href="https://maxcoletto.bandcamp.com/music" aria-label="Max Coletto on Bandcamp">Bandcamp ↗</a></li><li><a class="artist-name" href="artists.html#hudl">H.U.D.L</a><a class="artist-profile-link" href="https://ra.co/dj/h.u.d.l" aria-label="H.U.D.L on Resident Advisor">Resident Advisor ↗</a></li><li><a class="artist-name" href="artists.html#harold-al-souk">Harold Al Souk</a><a class="artist-profile-link" href="https://haroldalsouk.bandcamp.com/" aria-label="Harold Al Souk on Bandcamp">Bandcamp ↗</a></li><li><a class="artist-name" href="artists.html#neeko">nee.ko</a><a class="artist-profile-link" href="https://www.youtube.com/watch?v=fPC2rkIFaeg" aria-label="nee.ko on YouTube">YouTube ↗</a></li><li><a class="artist-name" href="artists.html#artur">artur</a><a class="artist-profile-link" href="https://ra.co/dj/artur-us" aria-label="artur on Resident Advisor">Resident Advisor ↗</a></li><li><a class="artist-name" href="artists.html#sam-robson">Big Sam</a><a class="artist-profile-link" href="https://www.youtube.com/watch?v=iSuUYH6DGkE" aria-label="Big Sam on YouTube">YouTube ↗</a></li><li><a class="artist-name" href="artists.html#lanky">Lanky</a><a class="artist-profile-link" href="https://linktr.ee/lankydj" aria-label="Lanky on Linktree">Linktree ↗</a></li><li><a class="artist-name" href="artists.html#enzo-muro">Enzo Muro</a><a class="artist-profile-link" href="https://electronicgroove.com/enzo-muro-delivers-deep-session-for-eg-minml-series/" aria-label="Enzo Muro on Electronic Groove">Electronic Groove ↗</a></li><li><a class="artist-name" href="artists.html#sky-rivers">Sky Rivers</a><a class="artist-profile-link" href="https://www.youtube.com/watch?v=T8tJfVg3Wu8" aria-label="Sky Rivers on YouTube">YouTube ↗</a></li><li><a class="artist-name" href="artists.html#belekboy">BelekBoy (Jeremy Grau)</a><a class="artist-profile-link" href="https://belekboy.bandcamp.com/" aria-label="BelekBoy on Bandcamp">Bandcamp ↗</a></li><li><a class="artist-name" href="artists.html#raamy">Raamy</a><a class="artist-profile-link" href="https://shotgun.live/en/events/this-week-at-bar-franca" aria-label="Raamy on Shotgun">Shotgun ↗</a></li><li><a class="artist-name" href="artists.html#coe">$coe</a><a class="artist-profile-link" href="https://www.youtube.com/watch?v=A6DsLgk-xaU" aria-label="$coe on YouTube">YouTube ↗</a></li><li><a class="artist-name" href="artists.html#huerta">Huerta</a><a class="artist-profile-link" href="https://ra.co/dj/stevehuerta" aria-label="Huerta on Resident Advisor">Resident Advisor ↗</a></li><li><a class="artist-name" href="artists.html#dylan-payne">Dylan Payne</a><a class="artist-profile-link" href="https://www.youtube.com/watch?v=gzKJzrg7FAU" aria-label="Dylan Payne on YouTube">YouTube ↗</a></li><li><a class="artist-name" href="artists.html#ray-kash">Ray Kash</a><a class="artist-profile-link" href="https://raykash.bandcamp.com/track/no-more-parties-in-la" aria-label="Ray Kash on Bandcamp">Bandcamp ↗</a></li><li><a class="artist-name" href="artists.html#deep-house-dad">Deep House Dad</a><a class="artist-profile-link" href="https://ra.co/dj/deephousedad" aria-label="Deep House Dad on Resident Advisor">Resident Advisor ↗</a></li><li><a class="artist-name" href="artists.html#kaveh">Kaveh</a><a class="artist-profile-link" href="https://www.beatport.com/artist/kaveh/59931" aria-label="Kaveh on Beatport">Beatport ↗</a></li><li><a class="artist-name" href="artists.html#geenu">Gee.nu</a><a class="artist-profile-link" href="https://ra.co/dj/gee.nu" aria-label="Gee.nu on Resident Advisor">Resident Advisor ↗</a></li><li><a class="artist-name" href="artists.html#krane">Krane</a><a class="artist-profile-link" href="https://ra.co/dj/krane" aria-label="Krane on Resident Advisor">Resident Advisor ↗</a></li><li><a class="artist-name" href="artists.html#miro">Miro</a><a class="artist-profile-link" href="https://www.youtube.com/watch?v=uB9VWNbGrGA" aria-label="Miro on YouTube">YouTube ↗</a></li><li><a class="artist-name" href="artists.html#puffie">PUFFIE</a><a class="artist-profile-link" href="https://www.youtube.com/watch?v=Ko587Dahsag" aria-label="PUFFIE on YouTube">YouTube ↗</a></li><li><a class="artist-name" href="artists.html#jonny-sum">Jonny Sum</a><a class="artist-profile-link" href="https://ra.co/dj/jonnysum" aria-label="Jonny Sum on Resident Advisor">Resident Advisor ↗</a></li></ul>
       </section>
     </div></main>
  <footer class="foot"><p>Pacific Frequencies · An independent publication by Harold Al Souk</p>
  <div class="small">Editorial references: <a href="https://www.durevie.paris/">Dure Vie</a> · <a href="https://trommelmusic.com/">Trommel</a> · <a href="https://ra.co/">Resident Advisor</a></div></footer>
- <script>const routes={"culture": "archive.html#culture", "music": "archive.html#music", "people": "archive.html#people", "scenes": "archive.html#scenes", "sound-lab": "archive.html#sound-lab", "field-notes": "archive.html#field-notes", "war": "archive.html#war", "low-rider": "archive.html#low-rider", "lowrider-culture": "archive.html#lowrider-culture", "patrick-cowley": "archive.html#patrick-cowley", "menergy": "archive.html#menergy", "egyptian-lover": "archive.html#egyptian-lover", "everything-she-wants": "archive.html#everything-she-wants", "tr808": "archive.html#tr808", "warren-g": "archive.html#warren-g", "regulate": "archive.html#regulate", "world-class-wreckin-cru": "archive.html#world-class-wreckin-cru", "dr-dre": "archive.html#dr-dre", "pch": "archive.html#pch", "sam-robson": "archive.html#sam-robson", "beatnonstop": "archive.html#beatnonstop", "lance-desardi": "archive.html#lance-desardi", "jazz-salad": "archive.html#jazz-salad", "hank": "archive.html#hank", "kopa": "archive.html#kopa", "hippe": "archive.html#hippe", "h-foundation": "archive.html#h-foundation", "hank-people": "archive.html#hank-people", "strange-daze": "archive.html#strange-daze", "adam-rose": "archive.html#adam-rose", "deep-steppe": "archive.html#deep-steppe", "yoon": "archive.html#yoon", "krane": "archive.html#krane", "miro": "archive.html#miro", "glendale-dub": "archive.html#glendale-dub", "jeremy-groove": "archive.html#jeremy-groove", "kerri-chandler": "archive.html#kerri-chandler", "warehouse-ep": "archive.html#warehouse-ep", "mungo": "archive.html#mungo", "lubelski": "archive.html#lubelski", "wyatt-marshall": "archive.html#wyatt-marshall", "marmalade": "archive.html#marmalade", "vamos": "archive.html#vamos", "agora": "archive.html#agora", "melt": "archive.html#melt", "satoshi-tomiie": "archive.html#satoshi-tomiie", "sunday-sessions": "archive.html#sunday-sessions", "relics": "archive.html#relics", "real-scenes": "archive.html#real-scenes", "perfect-circuit": "archive.html#perfect-circuit", "future-music": "archive.html#future-music", "vsm": "archive.html#vsm", "highland-park-sleep": "archive.html#highland-park-sleep", "big-city": "archive.html#big-city", "64-sound": "archive.html#64-sound", "buchla": "archive.html#buchla", "sequential": "archive.html#sequential", "doc-martin": "archive.html#doc-martin", "halo-varga": "archive.html#halo-varga", "wicked": "archive.html#wicked", "siesta-records": "archive.html#siesta-records", "coastal-commission": "archive.html#coastal-commission", "marques-wyatt": "archive.html#marques-wyatt", "deep-la": "archive.html#deep-la", "dam-funk": "archive.html#dam-funk", "dublab": "archive.html#dublab", "low-end-theory": "archive.html#low-end-theory", "maestropolis-records": "archive.html#maestropolis-records", "lucas-moinet": "archive.html#lucas-moinet", "thatchers-wine": "archive.html#thatchers-wine", "channel-one": "archive.html#channel-one", "luke": "archive.html#luke", "under-the-bridge": "archive.html#under-the-bridge", "la-warehouse-parties": "archive.html#la-warehouse-parties", "la-nightlife-communities": "archive.html#la-nightlife-communities", "hood-rave-la": "archive.html#hood-rave-la", "mochakk-venice-skatepark": "archive.html#mochakk-venice-skatepark", "la-record-fairs": "archive.html#la-record-fairs", "juliet-mendoza": "archive.html#juliet-mendoza", "justjoe": "archive.html#justjoe", "hazy": "archive.html#hazy", "max-coletto": "archive.html#max-coletto", "hudl": "archive.html#hudl", "harold-al-souk": "archive.html#harold-al-souk", "neeko": "archive.html#neeko", "artur": "archive.html#artur", "lanky": "archive.html#lanky", "enzo-muro": "archive.html#enzo-muro", "sky-rivers": "archive.html#sky-rivers", "belekboy": "archive.html#belekboy", "raamy": "archive.html#raamy", "coe": "archive.html#coe", "huerta": "archive.html#huerta", "dylan-payne": "archive.html#dylan-payne", "ray-kash": "archive.html#ray-kash", "deep-house-dad": "archive.html#deep-house-dad", "kaveh": "archive.html#kaveh", "geenu": "archive.html#geenu", "puffie": "archive.html#puffie", "jonny-sum": "archive.html#jonny-sum", "chapter-one-records": "archive.html#chapter-one-records", "park-day": "archive.html#park-day", "sunday-brunch": "archive.html#sunday-brunch", "home-listening": "listen.html", "archive": "archive.html#archive", "visual-library": "archive.html#visual-library", "reading-room": "reading-room.html", "journey": "listen.html#journey", "watch": "listen.html#watch", "story-los-angeles-on-record": "story-los-angeles-on-record.html", "story-at-the-agora-bins": "story-at-the-agora-bins.html", "story-how-melt-builds-a-room": "story-how-melt-builds-a-room.html", "story-sunday-under-the-bridge": "story-sunday-under-the-bridge.html", "story-yoon-away-from-the-city": "story-yoon-away-from-the-city.html", "story-older-grooves-different-routes": "story-older-grooves-different-routes.html", "story-the-drum-machine-in-the-room": "story-the-drum-machine-in-the-room.html", "story-cruising-to-low-rider": "story-cruising-to-low-rider.html", "media-skyline-image": "archive.html#media-skyline-image", "media-lowrider-image": "archive.html#media-lowrider-image", "media-tr08-reference": "archive.html#media-tr08-reference", "media-low-rider-video": "listen.html#media-low-rider-video", "media-regulate-video-media": "listen.html#media-regulate-video-media", "media-ra-documentary": "listen.html#media-ra-documentary", "media-ssla-documentary": "listen.html#media-ssla-documentary", "media-pc-tour": "listen.html#media-pc-tour", "media-cowley-record": "archive.html#media-cowley-record", "media-egyptian-record": "archive.html#media-egyptian-record", "media-jazz-record": "archive.html#media-jazz-record", "media-hank-record": "archive.html#media-hank-record", "media-hippe-record": "archive.html#media-hippe-record", "media-warehouse-record": "archive.html#media-warehouse-record", "media-mungo-record": "archive.html#media-mungo-record", "media-glendale-record": "archive.html#media-glendale-record", "media-vsm-album": "archive.html#media-vsm-album", "media-agora-article": "archive.html#media-agora-article", "media-future-article": "archive.html#media-future-article", "media-melt-listing": "archive.html#media-melt-listing"};const previous=location.hash.slice(1);if(!document.getElementById(previous)&&Object.hasOwn(routes,previous))location.replace(routes[previous]);</script><!--
+ <script>const routes={"culture": "archive.html#culture", "music": "archive.html#music", "people": "archive.html#people", "scenes": "archive.html#scenes", "sound-lab": "archive.html#sound-lab", "field-notes": "archive.html#field-notes", "war": "artists.html#war", "low-rider": "archive.html#low-rider", "lowrider-culture": "archive.html#lowrider-culture", "patrick-cowley": "artists.html#patrick-cowley", "menergy": "archive.html#menergy", "egyptian-lover": "artists.html#egyptian-lover", "everything-she-wants": "archive.html#everything-she-wants", "tr808": "archive.html#tr808", "warren-g": "artists.html#warren-g", "regulate": "archive.html#regulate", "world-class-wreckin-cru": "artists.html#world-class-wreckin-cru", "dr-dre": "artists.html#dr-dre", "pch": "archive.html#pch", "sam-robson": "artists.html#sam-robson", "beatnonstop": "vinyl-shops.html#beatnonstop", "lance-desardi": "artists.html#lance-desardi", "jazz-salad": "archive.html#jazz-salad", "hank": "artists.html#hank", "kopa": "archive.html#kopa", "hippe": "artists.html#hippe", "h-foundation": "artists.html#h-foundation", "hank-people": "archive.html#hank-people", "strange-daze": "archive.html#strange-daze", "adam-rose": "artists.html#adam-rose", "deep-steppe": "archive.html#deep-steppe", "yoon": "venues.html#yoon", "krane": "artists.html#krane", "miro": "artists.html#miro", "glendale-dub": "archive.html#glendale-dub", "jeremy-groove": "artists.html#jeremy-groove", "kerri-chandler": "artists.html#kerri-chandler", "warehouse-ep": "archive.html#warehouse-ep", "mungo": "artists.html#mungo", "lubelski": "artists.html#lubelski", "wyatt-marshall": "artists.html#wyatt-marshall", "marmalade": "collectives.html#marmalade", "vamos": "archive.html#vamos", "agora": "vinyl-shops.html#agora", "melt": "collectives.html#melt", "satoshi-tomiie": "artists.html#satoshi-tomiie", "sunday-sessions": "collectives.html#sunday-sessions", "relics": "venues.html#relics", "real-scenes": "archive.html#real-scenes", "perfect-circuit": "synth-shops.html#perfect-circuit", "future-music": "synth-shops.html#future-music", "vsm": "archive.html#vsm", "highland-park-sleep": "artists.html#highland-park-sleep", "big-city": "synth-shops.html#big-city", "64-sound": "archive.html#64-sound", "buchla": "archive.html#buchla", "sequential": "archive.html#sequential", "doc-martin": "artists.html#doc-martin", "halo-varga": "artists.html#halo-varga", "wicked": "collectives.html#wicked", "siesta-records": "archive.html#siesta-records", "coastal-commission": "artists.html#coastal-commission", "marques-wyatt": "artists.html#marques-wyatt", "deep-la": "collectives.html#deep-la", "dam-funk": "artists.html#dam-funk", "dublab": "collectives.html#dublab", "low-end-theory": "collectives.html#low-end-theory", "maestropolis-records": "archive.html#maestropolis-records", "lucas-moinet": "artists.html#lucas-moinet", "thatchers-wine": "venues.html#thatchers-wine", "channel-one": "collectives.html#channel-one", "luke": "artists.html#luke", "under-the-bridge": "venues.html#under-the-bridge", "la-warehouse-parties": "archive.html#la-warehouse-parties", "la-nightlife-communities": "archive.html#la-nightlife-communities", "hood-rave-la": "collectives.html#hood-rave-la", "mochakk-venice-skatepark": "venues.html#mochakk-venice-skatepark", "la-record-fairs": "venues.html#la-record-fairs", "juliet-mendoza": "artists.html#juliet-mendoza", "justjoe": "artists.html#justjoe", "hazy": "artists.html#hazy", "max-coletto": "artists.html#max-coletto", "hudl": "artists.html#hudl", "harold-al-souk": "artists.html#harold-al-souk", "neeko": "artists.html#neeko", "artur": "artists.html#artur", "lanky": "artists.html#lanky", "enzo-muro": "artists.html#enzo-muro", "sky-rivers": "artists.html#sky-rivers", "belekboy": "artists.html#belekboy", "raamy": "artists.html#raamy", "coe": "artists.html#coe", "huerta": "artists.html#huerta", "dylan-payne": "artists.html#dylan-payne", "ray-kash": "artists.html#ray-kash", "deep-house-dad": "artists.html#deep-house-dad", "kaveh": "artists.html#kaveh", "geenu": "artists.html#geenu", "puffie": "artists.html#puffie", "jonny-sum": "artists.html#jonny-sum", "chapter-one-records": "vinyl-shops.html#chapter-one-records", "park-day": "venues.html#park-day", "sunday-brunch": "collectives.html#sunday-brunch", "uncle-jamms-army": "collectives.html#uncle-jamms-army", "moontribe": "collectives.html#moontribe", "desert-hearts": "venues.html#desert-hearts", "lee-reynolds": "artists.html#lee-reynolds", "home-listening": "listen.html", "archive": "archive.html#archive", "visual-library": "archive.html#visual-library", "reading-room": "reading-room.html", "journey": "listen.html#journey", "watch": "listen.html#watch", "story-los-angeles-on-record": "story-los-angeles-on-record.html", "story-at-the-agora-bins": "story-at-the-agora-bins.html", "story-how-melt-builds-a-room": "story-how-melt-builds-a-room.html", "story-sunday-under-the-bridge": "story-sunday-under-the-bridge.html", "story-yoon-away-from-the-city": "story-yoon-away-from-the-city.html", "story-older-grooves-different-routes": "story-older-grooves-different-routes.html", "story-the-drum-machine-in-the-room": "story-the-drum-machine-in-the-room.html", "story-cruising-to-low-rider": "story-cruising-to-low-rider.html", "story-la-warehouse-desert-history": "story-la-warehouse-desert-history.html", "media-skyline-image": "archive.html#media-skyline-image", "media-lowrider-image": "archive.html#media-lowrider-image", "media-tr08-reference": "archive.html#media-tr08-reference", "media-low-rider-video": "listen.html#media-low-rider-video", "media-regulate-video-media": "listen.html#media-regulate-video-media", "media-ra-documentary": "listen.html#media-ra-documentary", "media-ssla-documentary": "listen.html#media-ssla-documentary", "media-pc-tour": "listen.html#media-pc-tour", "media-cowley-record": "archive.html#media-cowley-record", "media-egyptian-record": "archive.html#media-egyptian-record", "media-jazz-record": "archive.html#media-jazz-record", "media-hank-record": "archive.html#media-hank-record", "media-hippe-record": "archive.html#media-hippe-record", "media-warehouse-record": "archive.html#media-warehouse-record", "media-mungo-record": "archive.html#media-mungo-record", "media-glendale-record": "archive.html#media-glendale-record", "media-vsm-album": "archive.html#media-vsm-album", "media-agora-article": "archive.html#media-agora-article", "media-future-article": "archive.html#media-future-article", "media-melt-listing": "archive.html#media-melt-listing"};const previous=location.hash.slice(1);if(!document.getElementById(previous)&&Object.hasOwn(routes,previous))location.replace(routes[previous]);</script><!--
 Copyright 2022 The Instrument Sans Project Authors (https://github.com/Instrument/instrument-sans)
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.

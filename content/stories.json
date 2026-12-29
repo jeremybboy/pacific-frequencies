@@ -76,7 +76,8 @@
         "artist": "Pacific Coast House · label archive",
         "cue": "Try the “Jazz Salad” clips and read the liner notes for the record-shop and studio connections."
       }
-    ]
+    ],
+    "related_stories": ["older-grooves-different-routes", "cruising-to-low-rider"]
   },
   {
     "id": "at-the-agora-bins",
@@ -191,6 +192,10 @@
       "sunday-sessions",
       "la-warehouse-parties",
       "under-the-bridge"
+    ],
+    "related_stories": [
+      "la-warehouse-desert-history",
+      "sunday-under-the-bridge"
     ]
   },
   {
@@ -249,6 +254,10 @@
       "under-the-bridge",
       "luke",
       "la-record-fairs"
+    ],
+    "related_stories": [
+      "la-warehouse-desert-history",
+      "how-melt-builds-a-room"
     ]
   },
   {
@@ -472,5 +481,104 @@
       }
     ],
     "featured": false
+  },
+  {
+    "id": "la-warehouse-desert-history",
+    "title": "From LA warehouses to desert parties",
+    "section": "scenes",
+    "kind": "Scene history",
+    "intro": "Why LA went looking for a dance floor after 2 a.m., from 1980s electro and early warehouse raves to Moontribe and Desert Hearts.",
+    "image": "magenta-room",
+    "body": [
+      {
+        "heading": "Before the warehouse",
+        "text": "Before LA’s first wave of warehouse raves, mobile DJ crews were already drawing crowds to dance. Uncle Jamm’s Army played large parties at the Los Angeles Sports Arena, with the Egyptian Lover among its DJs. His records give you an idea of what that floor sounded like. On “Egypt, Egypt,” listen for the weight of the 808 and how much space there is around the beat.",
+        "sources": [
+          "uncle-jamms-clayton",
+          "egyptian-anthology"
+        ]
+      },
+      {
+        "heading": "After last call",
+        "text": "Steve and Jonathan Levy started the Moonshine parties in a West LA warehouse in 1989. California generally bars alcohol sales and drinking on licensed premises between 2 and 6 a.m. Resident Advisor’s history connects the early last call and the availability of industrial buildings to LA’s after-hours raves. Crews could also choose a room and set up the sound for the way they wanted people to dance.",
+        "sources": [
+          "ra-la-clubbing",
+          "abc-sale-hours",
+          "ra-video",
+          "warehouse-history"
+        ]
+      },
+      {
+        "heading": "House in the room and in the record shop",
+        "text": "By the 1990s, Doc Martin was playing house in Los Angeles, with the warehouse scene and the clubs both part of his world. Later in the decade, the producers around Beatnonstop on Melrose shared equipment and played works in progress for each other. The notes for the Pacific Coast House reissue of Jazz Salad give you the names of the people who recorded together and the shop where they met.",
+        "sources": [
+          "ra-la-clubbing",
+          "doc-martin-1997",
+          "pch-jazz"
+        ]
+      },
+      {
+        "heading": "Moontribe’s full moons",
+        "text": "In 1993 the LA-based Moontribe Collective began its Full Moon Gatherings in the Southern California desert. Crews brought a sound system into open country and dancers stayed into daylight. A night that lasted until sunrise gave a DJ time to change the pace and take the crowd through different sounds.",
+        "sources": [
+          "moontribe-ade",
+          "moontribe-collective",
+          "moontribe-firsthand"
+        ]
+      },
+      {
+        "heading": "How Desert Hearts started",
+        "text": "Desert Hearts came out of a San Diego circle. Mikey Lion recalls throwing Jungle in North County in 2010, then finding Lee Reynolds’s Moonshake party. Reynolds had spent time in the Moontribe scene before helping launch Desert Hearts in the Mojave in November 2012. The crew focused on house and techno.",
+        "sources": [
+          "desert-hearts-founders",
+          "desert-hearts-origins",
+          "lee-reynolds-desert-hearts"
+        ]
+      },
+      {
+        "heading": "Where to pick up the story today",
+        "text": "While Desert Hearts was getting started, LA Weekly reported on crews such as Making Shapes and Mount Analog putting on independent nights back in the city. Today the MELT field photographs show how the crew sets up a warehouse before people arrive. At Sunday Sessions under the bridge, a record fair shares the space with the vinyl sets.",
+        "sources": [
+          "warehouse-history",
+          "melt-tomiie-oct-2025",
+          "ssla-dec27"
+        ]
+      }
+    ],
+    "links": [
+      {
+        "kind": "Listen",
+        "source": "egypt-egypt-bandcamp"
+      },
+      {
+        "kind": "Listen",
+        "source": "pch-jazz"
+      },
+      {
+        "kind": "Watch",
+        "source": "ra-video"
+      },
+      {
+        "kind": "Read",
+        "source": "desert-hearts-founders"
+      },
+      {
+        "kind": "Read",
+        "source": "rave-flyers"
+      }
+    ],
+    "related": [
+      "uncle-jamms-army",
+      "egyptian-lover",
+      "doc-martin",
+      "beatnonstop",
+      "moontribe",
+      "desert-hearts"
+    ],
+    "related_stories": [
+      "how-melt-builds-a-room",
+      "sunday-under-the-bridge",
+      "yoon-away-from-the-city"
+    ]
   }
 ]
