@@ -1,0 +1,441 @@
+[
+  {
+    "title": "Start here: the contemporary scene",
+    "items": [
+      {
+        "source_id": "adam-interview",
+        "format": "Read",
+        "label": "Essential",
+        "why": "Rose connects surf, punk, psychedelic music, Halo’s mentorship, Deep Steppe, collaborative production and the DIY culture behind YOON."
+      },
+      {
+        "source_id": "agora-interview",
+        "format": "Read",
+        "label": "Essential",
+        "why": "Luke explains the shop’s origins, its 1990s/2000s digging philosophy, MELT and plans for distribution."
+      },
+      {
+        "source_id": "ssla-feature",
+        "format": "Read",
+        "label": "Essential",
+        "why": "The founders discuss why vinyl, Sundays and continuity create a community instead of merely a party."
+      },
+      {
+        "source_id": "ssla-film",
+        "format": "Watch",
+        "label": "Essential",
+        "why": "A close look at contemporary LA vinyl culture; use the original publisher video."
+      },
+      {
+        "source_id": "ra-video",
+        "format": "Watch",
+        "label": "Essential",
+        "why": "A 2016 documentary on geography, independent record shops, radio and warehouse communities."
+      },
+      {
+        "source_id": "ssla-dec27",
+        "format": "Explore",
+        "label": "Field context",
+        "why": "The December 27, 2026 collaboration with Trommel lists HANK, Luke, Krane and Miro and a record fair; useful context for the owner’s photos."
+      },
+      {
+        "source_id": "yoon-2027",
+        "format": "Explore",
+        "label": "Announced event",
+        "why": "The May 2027 advertised lineup maps connections among local and international DJs; it is not evidence of completed performances."
+      },
+      {
+        "source_id": "lubelski-interview",
+        "format": "Read",
+        "label": "Further reading",
+        "why": "An artist conversation to explore production practice, collaborations and label culture."
+      },
+      {
+        "source_id": "mungo-members",
+        "format": "Explore",
+        "label": "Lineup archive",
+        "why": "The event listing identifies Lubelski and Wyatt Marshall as Mungo Sound Machine."
+      },
+      {
+        "source_id": "hank-saddle",
+        "format": "Listen",
+        "label": "Essential",
+        "why": "Kopa’s own notes explicitly connect HANK to Tweekin, Seasons and Siesta. Listen for its low end, swing and dub accents."
+      }
+    ]
+  },
+  {
+    "title": "House history: California and its transatlantic connections",
+    "items": [
+      {
+        "source_id": "doc-powertools",
+        "format": "Watch",
+        "label": "Essential",
+        "why": "Doc Martin recalls early record digging, San Francisco, Los Angeles and the art of long DJ sets."
+      },
+      {
+        "source_id": "doc-innate",
+        "format": "Read",
+        "label": "Interview",
+        "why": "A biographical entry point into Doc Martin’s path from San Francisco to LA and beyond."
+      },
+      {
+        "source_id": "h-foundation-fabric",
+        "format": "Read",
+        "label": "Essential",
+        "why": "Hipp-E and Halo describe working together, the Wicked crew and Doc Martin; a documented link across regions."
+      },
+      {
+        "source_id": "wicked-interview",
+        "format": "Read",
+        "label": "Essential",
+        "why": "Founders trace the London acid-house and free-party roots of the San Francisco sound system."
+      },
+      {
+        "source_id": "siesta-official",
+        "format": "Explore",
+        "label": "Label archive",
+        "why": "San Diego’s label history and its contemporary revival; distinguish archival material from new releases."
+      },
+      {
+        "source_id": "coastal-rhodes",
+        "format": "Listen",
+        "label": "Essential",
+        "why": "Liner notes recount Sam Robson, CPen, the Santa Barbara scene and a revived 1990s release."
+      },
+      {
+        "source_id": "pch-jazz",
+        "format": "Listen",
+        "label": "Archival record",
+        "why": "Pacific Coast House liner notes are useful for the Beatnonstop/California-era studio network."
+      },
+      {
+        "source_id": "clovis-classics",
+        "format": "Listen",
+        "label": "Essential",
+        "why": "A selector’s annotated list of six West Coast classics, useful for testing the sonic hypothesis by listening."
+      },
+      {
+        "source_id": "deep-history",
+        "format": "Read",
+        "label": "History",
+        "why": "DEEP’s own history traces its beginnings in 1998 and long-running Sunday gatherings."
+      },
+      {
+        "source_id": "marques-bio",
+        "format": "Read",
+        "label": "Artist profile",
+        "why": "Wyatt’s own biography connects jazz, funk, soul and skate culture to his musical upbringing."
+      },
+      {
+        "source_id": "doc-magnetic",
+        "format": "Read",
+        "label": "Interview",
+        "why": "A 2026 discussion of West Coast Transmissions, creative choices and the relationship between old and new house."
+      }
+    ]
+  },
+  {
+    "title": "Machine funk, electro, hip-hop and the California groove",
+    "items": [
+      {
+        "source_id": "war-story",
+        "format": "Read",
+        "label": "Essential",
+        "why": "WAR’s account of how Low Rider came together."
+      },
+      {
+        "source_id": "war-video",
+        "format": "Watch",
+        "label": "Listening",
+        "why": "Hear the signature groove and see the official music video."
+      },
+      {
+        "source_id": "lowrider-smithsonian",
+        "format": "Read",
+        "label": "Essential",
+        "why": "A museum curator connects custom cars, Latino cultural identity, WAR and West Coast hip-hop."
+      },
+      {
+        "source_id": "cruise-night",
+        "format": "Read",
+        "label": "Visual archive",
+        "why": "Kristin Bedford’s photography documents lowriding as a lived culture, not a generic decorative California image."
+      },
+      {
+        "source_id": "chicano-soul",
+        "format": "Read",
+        "label": "Cultural history",
+        "why": "An introduction to Chicano soul, radio, oldies and the circulation of music through LA neighborhoods."
+      },
+      {
+        "source_id": "egyptian-lecture",
+        "format": "Read",
+        "label": "Essential",
+        "why": "Egyptian Lover explains Uncle Jamm’s Army, the 808, DJing and his early records in his own words."
+      },
+      {
+        "source_id": "egyptian-lecture-video",
+        "format": "Watch",
+        "label": "Essential",
+        "why": "The full artist lecture offers firsthand discussion of production, parties and vinyl."
+      },
+      {
+        "source_id": "egyptian-track",
+        "format": "Listen",
+        "label": "Record",
+        "why": "The 808-driven reinterpretation of Wham!’s Everything She Wants."
+      },
+      {
+        "source_id": "egyptian-story",
+        "format": "Read",
+        "label": "Production notes",
+        "why": "Read the artist’s notes about the origin of the instrumental."
+      },
+      {
+        "source_id": "wreckin",
+        "format": "Read",
+        "label": "History",
+        "why": "Context for World Class Wreckin’ Cru and early West Coast hip-hop."
+      },
+      {
+        "source_id": "gfunk",
+        "format": "Read",
+        "label": "Interview",
+        "why": "Warren G reflects on Regulate and the G-funk era."
+      },
+      {
+        "source_id": "regulate-video",
+        "format": "Watch",
+        "label": "Listening",
+        "why": "An official audiovisual entry point into the G-funk aesthetic."
+      },
+      {
+        "source_id": "dam-funk-lecture",
+        "format": "Read",
+        "label": "Essential",
+        "why": "Dâm-Funk discusses LA funk appreciation, synthesizers, records and his own influences."
+      },
+      {
+        "source_id": "dam-funk-video",
+        "format": "Watch",
+        "label": "Interview",
+        "why": "The artist’s lecture links Funkmosphere, digging, DJing and studio work."
+      },
+      {
+        "source_id": "cowley-archive",
+        "format": "Explore",
+        "label": "Wider California",
+        "why": "Dark Entries’ archival release connects San Francisco’s electronic disco history to the archive; not an LA artist profile."
+      }
+    ]
+  },
+  {
+    "title": "Warehouse culture, radio, identity and shared spaces",
+    "items": [
+      {
+        "source_id": "rave-flyers",
+        "format": "Explore",
+        "label": "Essential",
+        "why": "A university archival finding aid for historical rave flyers. Publication rights must be obtained separately."
+      },
+      {
+        "source_id": "rave-photography",
+        "format": "Read",
+        "label": "Visual archive",
+        "why": "A photographer’s retrospective on Southern California’s 1990s rave environments."
+      },
+      {
+        "source_id": "warehouse-history",
+        "format": "Read",
+        "label": "History",
+        "why": "A 2012 snapshot of DIY warehouse organizers and alternatives to conventional nightlife."
+      },
+      {
+        "source_id": "deep-routes-sgv",
+        "format": "Listen",
+        "label": "Essential",
+        "why": "Local oral histories of house parties, warehouses and Latino and Asian communities in the San Gabriel Valley."
+      },
+      {
+        "source_id": "deep-routes-wilshire",
+        "format": "Listen",
+        "label": "Cultural geography",
+        "why": "A radio documentary about the histories layered into LA’s neighborhoods and streets."
+      },
+      {
+        "source_id": "dublab-book",
+        "format": "Explore",
+        "label": "Archive",
+        "why": "A retrospective of independent LA radio, experimental listening and art communities."
+      },
+      {
+        "source_id": "dublab-support",
+        "format": "Explore",
+        "label": "Ongoing resource",
+        "why": "Find radio broadcasts and the community archive from the station’s own website."
+      },
+      {
+        "source_id": "daddy-kev",
+        "format": "Read",
+        "label": "Interview",
+        "why": "An adjacent scene: the origins and community of Low End Theory and LA’s beat culture."
+      },
+      {
+        "source_id": "mustache-artbound",
+        "format": "Read",
+        "label": "Cultural history",
+        "why": "Nightlife, contemporary art, design and DIY queer spaces in Downtown LA."
+      },
+      {
+        "source_id": "latinx-nightlife",
+        "format": "Read",
+        "label": "Cultural history",
+        "why": "How Latino party crews and queer collectives reshaped nightlife beyond West Hollywood."
+      },
+      {
+        "source_id": "afrodiasporic-ra",
+        "format": "Read",
+        "label": "Cultural history",
+        "why": "The role of Caribbean and African diasporic club sounds in LA’s underground."
+      },
+      {
+        "source_id": "hood-rave",
+        "format": "Read",
+        "label": "Cultural history",
+        "why": "A distinct Black and queer underground community; not reduced to the author’s preferred house scene."
+      },
+      {
+        "source_id": "channel-one-video",
+        "format": "Watch",
+        "label": "Essential",
+        "why": "Dub Siren HiFi’s own footage of a 2024 Channel One session; contextual reference, not confirmation of the owner’s photo date."
+      },
+      {
+        "source_id": "channel-one-return",
+        "format": "Explore",
+        "label": "Event archive",
+        "why": "A separate advertised Channel One and Dub Siren event in March 2025."
+      },
+      {
+        "source_id": "mochakk-venice",
+        "format": "Read",
+        "label": "Field context",
+        "why": "The free Venice Skatepark pop-up links electronic music, skating and public space."
+      },
+      {
+        "source_id": "mochakk-recap",
+        "format": "Watch",
+        "label": "Field context",
+        "why": "Independent event footage from the Venice Skatepark gathering."
+      }
+    ]
+  },
+  {
+    "title": "Record shops, instruments and the art of listening",
+    "items": [
+      {
+        "source_id": "record-fairs",
+        "format": "Explore",
+        "label": "Field research",
+        "why": "A guide to LA record fairs, including downtown digging; not proof of which fair appears in the owner’s photos."
+      },
+      {
+        "source_id": "maestropolis",
+        "format": "Listen",
+        "label": "Paris–LA connection",
+        "why": "The Paris label catalog lists Lucas Moinet and Jeremy Groove. The Agora encounter itself comes from the owner."
+      },
+      {
+        "source_id": "agora-ra",
+        "format": "Explore",
+        "label": "Scene directory",
+        "why": "A record shop and event listing hub; compare with Luke’s firsthand interview."
+      },
+      {
+        "source_id": "melt-ra",
+        "format": "Explore",
+        "label": "Scene directory",
+        "why": "The promoter archive is a lead for researching events; distinguish listings from attendance."
+      },
+      {
+        "source_id": "pc-showroom",
+        "format": "Explore",
+        "label": "Shop",
+        "why": "Perfect Circuit’s own Burbank showroom information."
+      },
+      {
+        "source_id": "pc-video",
+        "format": "Watch",
+        "label": "Shop tour",
+        "why": "A video introduction to the showroom and instrument culture."
+      },
+      {
+        "source_id": "future-music",
+        "format": "Read",
+        "label": "Shop",
+        "why": "Highland Park guide including Future Music, the vintage instrument space."
+      },
+      {
+        "source_id": "vsm",
+        "format": "Explore",
+        "label": "Studio / museum",
+        "why": "Official information about the playable vintage synthesizer collection."
+      },
+      {
+        "source_id": "bigcity",
+        "format": "Explore",
+        "label": "Shop",
+        "why": "Official source for specialist electronic instruments and vintage gear."
+      },
+      {
+        "source_id": "64sound",
+        "format": "Explore",
+        "label": "Studio",
+        "why": "A local recording studio reference."
+      },
+      {
+        "source_id": "buchla",
+        "format": "Watch",
+        "label": "Oral history",
+        "why": "Don Buchla’s oral history from NAMM, an entry point into West Coast synthesis."
+      },
+      {
+        "source_id": "buchla-loc",
+        "format": "Read",
+        "label": "Archive",
+        "why": "Library of Congress’s account of the Buchla Model 100."
+      },
+      {
+        "source_id": "sequential",
+        "format": "Explore",
+        "label": "Manufacturer archive",
+        "why": "Sequential’s own history of its instruments."
+      },
+      {
+        "source_id": "doc-musictech",
+        "format": "Read",
+        "label": "Sound Lab",
+        "why": "Doc Martin discusses mixing vintage and modern tools and independent releasing."
+      },
+      {
+        "source_id": "erbe-haffar",
+        "format": "Listen",
+        "label": "Sound Lab",
+        "why": "A discussion of computer music, CalArts, Mills College and experimental performance."
+      },
+      {
+        "source_id": "thatchers-design",
+        "format": "Read",
+        "label": "Field context",
+        "why": "Independent design reporting confirms a hi-fi installation at Thatcher’s; it does not establish the author’s role."
+      },
+      {
+        "source_id": "thatchers-official",
+        "format": "Explore",
+        "label": "Venue",
+        "why": "Official Brentwood venue information, complementing the private field notes."
+      }
+    ]
+  }
+]

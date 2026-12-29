@@ -1,0 +1,1299 @@
+[
+  {
+    "name": "HANK",
+    "category": "Contemporary LA and Southern California artists",
+    "status": "partially_researched",
+    "note": "Initial source-checked entry exists; deeper research may remain.",
+    "id": "lead-001",
+    "entity_id": "hank"
+  },
+  {
+    "name": "Adam Rose",
+    "category": "Contemporary LA and Southern California artists",
+    "status": "partially_researched",
+    "note": "Initial source-checked entry exists; deeper research may remain.",
+    "id": "lead-002",
+    "entity_id": "adam-rose"
+  },
+  {
+    "name": "Lubelski",
+    "category": "Contemporary LA and Southern California artists",
+    "status": "partially_researched",
+    "note": "Initial source-checked entry exists; deeper research may remain.",
+    "id": "lead-003",
+    "entity_id": "lubelski"
+  },
+  {
+    "name": "Wyatt Marshall",
+    "category": "Contemporary LA and Southern California artists",
+    "status": "partially_researched",
+    "note": "Initial source-checked entry exists; deeper research may remain.",
+    "id": "lead-004",
+    "entity_id": "wyatt-marshall"
+  },
+  {
+    "name": "Mungo Sound Machine",
+    "category": "Contemporary LA and Southern California artists",
+    "status": "partially_researched",
+    "note": "Initial source-checked entry exists; deeper research may remain.",
+    "id": "lead-005",
+    "entity_id": "mungo"
+  },
+  {
+    "name": "Jeremy Groove",
+    "category": "Contemporary LA and Southern California artists",
+    "status": "partially_researched",
+    "note": "Initial source-checked entry exists; deeper research may remain.",
+    "id": "lead-006",
+    "entity_id": "jeremy-groove"
+  },
+  {
+    "name": "Max Coletto",
+    "category": "Contemporary LA and Southern California artists",
+    "status": "candidate",
+    "note": "Original brief; not a factual assertion.",
+    "id": "lead-007"
+  },
+  {
+    "name": "Nee.ko",
+    "category": "Contemporary LA and Southern California artists",
+    "status": "candidate",
+    "note": "Original brief; not a factual assertion.",
+    "id": "lead-008"
+  },
+  {
+    "name": "Luke",
+    "category": "Contemporary LA and Southern California artists",
+    "status": "candidate",
+    "note": "Original brief; not a factual assertion.",
+    "id": "lead-009"
+  },
+  {
+    "name": "Krane",
+    "category": "Contemporary LA and Southern California artists",
+    "status": "partially_researched",
+    "note": "Initial source-checked entry exists; deeper research may remain.",
+    "id": "lead-010",
+    "entity_id": "krane"
+  },
+  {
+    "name": "Miro / Stereo Kitchen",
+    "category": "Contemporary LA and Southern California artists",
+    "status": "candidate",
+    "note": "Original brief; not a factual assertion.",
+    "id": "lead-011"
+  },
+  {
+    "name": "Hazy / Hazy Trips",
+    "category": "Contemporary LA and Southern California artists",
+    "status": "candidate",
+    "note": "Original brief; not a factual assertion.",
+    "id": "lead-012"
+  },
+  {
+    "name": "JustJoe",
+    "category": "Contemporary LA and Southern California artists",
+    "status": "candidate",
+    "note": "Original brief; not a factual assertion.",
+    "id": "lead-013"
+  },
+  {
+    "name": "Dvid / Dvvid",
+    "category": "Contemporary LA and Southern California artists",
+    "status": "candidate",
+    "note": "Original brief; not a factual assertion.",
+    "id": "lead-014"
+  },
+  {
+    "name": "Capes",
+    "category": "Contemporary LA and Southern California artists",
+    "status": "candidate",
+    "note": "Original brief; not a factual assertion.",
+    "id": "lead-015"
+  },
+  {
+    "name": "Huddl / HUdL",
+    "category": "Contemporary LA and Southern California artists",
+    "status": "candidate",
+    "note": "Original brief; not a factual assertion.",
+    "id": "lead-016"
+  },
+  {
+    "name": "Sydka",
+    "category": "Contemporary LA and Southern California artists",
+    "status": "candidate",
+    "note": "Original brief; not a factual assertion.",
+    "id": "lead-017"
+  },
+  {
+    "name": "Harold Al Souk",
+    "category": "Contemporary LA and Southern California artists",
+    "status": "candidate",
+    "note": "Original brief; not a factual assertion.",
+    "id": "lead-018"
+  },
+  {
+    "name": "Dylan Payne",
+    "category": "Wider contemporary Pacific Coast scene",
+    "status": "candidate",
+    "note": "Original brief; not a factual assertion.",
+    "id": "lead-019"
+  },
+  {
+    "name": "John Manhard",
+    "category": "Wider contemporary Pacific Coast scene",
+    "status": "candidate",
+    "note": "Original brief; not a factual assertion.",
+    "id": "lead-020"
+  },
+  {
+    "name": "Jay Tripwire",
+    "category": "Wider contemporary Pacific Coast scene",
+    "status": "candidate",
+    "note": "Original brief; not a factual assertion.",
+    "id": "lead-021"
+  },
+  {
+    "name": "Halo Varga",
+    "category": "Wider contemporary Pacific Coast scene",
+    "status": "partially_researched",
+    "note": "Source-checked starting entry exists; deeper research remains.",
+    "id": "lead-022",
+    "entity_id": "halo-varga"
+  },
+  {
+    "name": "Doc Martin",
+    "category": "Historical house pioneers",
+    "status": "partially_researched",
+    "note": "Source-checked starting entry exists; deeper research remains.",
+    "id": "lead-023",
+    "entity_id": "doc-martin"
+  },
+  {
+    "name": "Big Sam / Sam Robson / Sam XL",
+    "category": "Historical house pioneers",
+    "status": "candidate",
+    "note": "Original brief; not a factual assertion.",
+    "id": "lead-024"
+  },
+  {
+    "name": "Lance DeSardi",
+    "category": "Historical house pioneers",
+    "status": "partially_researched",
+    "note": "Initial source-checked entry exists; deeper research may remain.",
+    "id": "lead-025",
+    "entity_id": "lance-desardi"
+  },
+  {
+    "name": "JT Donaldson",
+    "category": "Historical house pioneers",
+    "status": "candidate",
+    "note": "Original brief; not a factual assertion.",
+    "id": "lead-026"
+  },
+  {
+    "name": "CPen",
+    "category": "Historical house pioneers",
+    "status": "candidate",
+    "note": "Original brief; not a factual assertion.",
+    "id": "lead-027"
+  },
+  {
+    "name": "Coastal Commission",
+    "category": "Historical house pioneers",
+    "status": "partially_researched",
+    "note": "Source-checked starting entry exists; deeper research remains.",
+    "id": "lead-028",
+    "entity_id": "coastal-commission"
+  },
+  {
+    "name": "H-Foundation",
+    "category": "Historical house pioneers",
+    "status": "partially_researched",
+    "note": "Initial source-checked entry exists; deeper research may remain.",
+    "id": "lead-029",
+    "entity_id": "h-foundation"
+  },
+  {
+    "name": "Hipp-E",
+    "category": "Historical house pioneers",
+    "status": "partially_researched",
+    "note": "Initial source-checked entry exists; deeper research may remain.",
+    "id": "lead-030",
+    "entity_id": "hippe"
+  },
+  {
+    "name": "Halo Varga",
+    "category": "Historical house pioneers",
+    "status": "partially_researched",
+    "note": "Source-checked starting entry exists; deeper research remains.",
+    "id": "lead-031",
+    "entity_id": "halo-varga"
+  },
+  {
+    "name": "Garth",
+    "category": "Historical house pioneers",
+    "status": "candidate",
+    "note": "Original brief; not a factual assertion.",
+    "id": "lead-032"
+  },
+  {
+    "name": "Jeno",
+    "category": "Historical house pioneers",
+    "status": "candidate",
+    "note": "Original brief; not a factual assertion.",
+    "id": "lead-033"
+  },
+  {
+    "name": "Markie",
+    "category": "Historical house pioneers",
+    "status": "candidate",
+    "note": "Original brief; not a factual assertion.",
+    "id": "lead-034"
+  },
+  {
+    "name": "Thomas Bullock",
+    "category": "Historical house pioneers",
+    "status": "candidate",
+    "note": "Original brief; not a factual assertion.",
+    "id": "lead-035"
+  },
+  {
+    "name": "Wicked Sound System",
+    "category": "Historical house pioneers",
+    "status": "partially_researched",
+    "note": "Source-checked starting entry exists; deeper research remains.",
+    "id": "lead-036",
+    "entity_id": "wicked"
+  },
+  {
+    "name": "DJ Buck",
+    "category": "Historical house pioneers",
+    "status": "candidate",
+    "note": "Original brief; not a factual assertion.",
+    "id": "lead-037"
+  },
+  {
+    "name": "Marques Wyatt",
+    "category": "Historical house pioneers",
+    "status": "partially_researched",
+    "note": "Source-checked starting entry exists; deeper research remains.",
+    "id": "lead-038",
+    "entity_id": "marques-wyatt"
+  },
+  {
+    "name": "Mark Farina",
+    "category": "Historical house pioneers",
+    "status": "candidate",
+    "note": "Original brief; not a factual assertion.",
+    "id": "lead-039"
+  },
+  {
+    "name": "DJ Rasoul",
+    "category": "Historical house pioneers",
+    "status": "candidate",
+    "note": "Original brief; not a factual assertion.",
+    "id": "lead-040"
+  },
+  {
+    "name": "Jamie Thinnes",
+    "category": "Historical house pioneers",
+    "status": "candidate",
+    "note": "Original brief; not a factual assertion.",
+    "id": "lead-041"
+  },
+  {
+    "name": "Jason Blakemore",
+    "category": "Historical house pioneers",
+    "status": "candidate",
+    "note": "Original brief; not a factual assertion.",
+    "id": "lead-042"
+  },
+  {
+    "name": "Rithma",
+    "category": "Historical house pioneers",
+    "status": "candidate",
+    "note": "Original brief; not a factual assertion.",
+    "id": "lead-043"
+  },
+  {
+    "name": "Dubtribe Sound System",
+    "category": "Historical house pioneers",
+    "status": "candidate",
+    "note": "Original brief; not a factual assertion.",
+    "id": "lead-044"
+  },
+  {
+    "name": "Kopa Records",
+    "category": "Labels",
+    "status": "partially_researched",
+    "note": "Initial source-checked entry exists; deeper research may remain.",
+    "id": "lead-045",
+    "entity_id": "kopa"
+  },
+  {
+    "name": "Deep Steppe",
+    "category": "Labels",
+    "status": "partially_researched",
+    "note": "Initial source-checked entry exists; deeper research may remain.",
+    "id": "lead-046",
+    "entity_id": "deep-steppe"
+  },
+  {
+    "name": "Pacific Coast House",
+    "category": "Labels",
+    "status": "partially_researched",
+    "note": "Initial source-checked entry exists; deeper research may remain.",
+    "id": "lead-047",
+    "entity_id": "pch"
+  },
+  {
+    "name": "Siesta Records",
+    "category": "Labels",
+    "status": "partially_researched",
+    "note": "Source-checked starting entry exists; deeper research remains.",
+    "id": "lead-048",
+    "entity_id": "siesta-records"
+  },
+  {
+    "name": "Seasons Recordings",
+    "category": "Labels",
+    "status": "candidate",
+    "note": "Original brief; not a factual assertion.",
+    "id": "lead-049"
+  },
+  {
+    "name": "Tweekin Records",
+    "category": "Labels",
+    "status": "candidate",
+    "note": "Original brief; not a factual assertion.",
+    "id": "lead-050"
+  },
+  {
+    "name": "Tango Recordings",
+    "category": "Labels",
+    "status": "candidate",
+    "note": "Original brief; not a factual assertion.",
+    "id": "lead-051"
+  },
+  {
+    "name": "Pacific Traxx",
+    "category": "Labels",
+    "status": "candidate",
+    "note": "Original brief; not a factual assertion.",
+    "id": "lead-052"
+  },
+  {
+    "name": "Inthebagg Records",
+    "category": "Labels",
+    "status": "candidate",
+    "note": "Original brief; not a factual assertion.",
+    "id": "lead-053"
+  },
+  {
+    "name": "Om Records",
+    "category": "Labels",
+    "status": "candidate",
+    "note": "Original brief; not a factual assertion.",
+    "id": "lead-054"
+  },
+  {
+    "name": "Naked Music",
+    "category": "Labels",
+    "status": "candidate",
+    "note": "Original brief; not a factual assertion.",
+    "id": "lead-055"
+  },
+  {
+    "name": "Percomaniacs",
+    "category": "Labels",
+    "status": "candidate",
+    "note": "Original brief; not a factual assertion.",
+    "id": "lead-056"
+  },
+  {
+    "name": "Dialogue Records",
+    "category": "Labels",
+    "status": "candidate",
+    "note": "Original brief; not a factual assertion.",
+    "id": "lead-057"
+  },
+  {
+    "name": "SSLA Records",
+    "category": "Labels",
+    "status": "candidate",
+    "note": "Original brief; not a factual assertion.",
+    "id": "lead-058"
+  },
+  {
+    "name": "Life Music",
+    "category": "Labels",
+    "status": "candidate",
+    "note": "Original brief; not a factual assertion.",
+    "id": "lead-059"
+  },
+  {
+    "name": "MELT",
+    "category": "Event collectives and festivals",
+    "status": "partially_researched",
+    "note": "Initial source-checked entry exists; deeper research may remain.",
+    "id": "lead-060",
+    "entity_id": "melt"
+  },
+  {
+    "name": "Certified Groovers",
+    "category": "Event collectives and festivals",
+    "status": "candidate",
+    "note": "Original brief; not a factual assertion.",
+    "id": "lead-061"
+  },
+  {
+    "name": "Sunday Sessions LA",
+    "category": "Event collectives and festivals",
+    "status": "partially_researched",
+    "note": "Initial source-checked entry exists; deeper research may remain.",
+    "id": "lead-062",
+    "entity_id": "sunday-sessions"
+  },
+  {
+    "name": "YOON Fest",
+    "category": "Event collectives and festivals",
+    "status": "partially_researched",
+    "note": "Initial source-checked entry exists; deeper research may remain.",
+    "id": "lead-063",
+    "entity_id": "yoon"
+  },
+  {
+    "name": "Midnight Lovers",
+    "category": "Event collectives and festivals",
+    "status": "candidate",
+    "note": "Original brief; not a factual assertion.",
+    "id": "lead-064"
+  },
+  {
+    "name": "YouKnowWhat!",
+    "category": "Event collectives and festivals",
+    "status": "candidate",
+    "note": "Original brief; not a factual assertion.",
+    "id": "lead-065"
+  },
+  {
+    "name": "Deep Steppe",
+    "category": "Event collectives and festivals",
+    "status": "partially_researched",
+    "note": "Initial source-checked entry exists; deeper research may remain.",
+    "id": "lead-066",
+    "entity_id": "deep-steppe"
+  },
+  {
+    "name": "Marmalade Jams",
+    "category": "Event collectives and festivals",
+    "status": "partially_researched",
+    "note": "Initial source-checked entry exists; deeper research may remain.",
+    "id": "lead-067",
+    "entity_id": "marmalade"
+  },
+  {
+    "name": "Surface DIY",
+    "category": "Event collectives and festivals",
+    "status": "candidate",
+    "note": "Original brief; not a factual assertion.",
+    "id": "lead-068"
+  },
+  {
+    "name": "AM.RADIO",
+    "category": "Event collectives and festivals",
+    "status": "candidate",
+    "note": "Original brief; not a factual assertion.",
+    "id": "lead-069"
+  },
+  {
+    "name": "Dialogue",
+    "category": "Event collectives and festivals",
+    "status": "candidate",
+    "note": "Original brief; not a factual assertion.",
+    "id": "lead-070"
+  },
+  {
+    "name": "Nocturna",
+    "category": "Event collectives and festivals",
+    "status": "candidate",
+    "note": "Original brief; not a factual assertion.",
+    "id": "lead-071"
+  },
+  {
+    "name": "GetUp!",
+    "category": "Event collectives and festivals",
+    "status": "candidate",
+    "note": "Original brief; not a factual assertion.",
+    "id": "lead-072"
+  },
+  {
+    "name": "Desert Hearts",
+    "category": "Event collectives and festivals",
+    "status": "candidate",
+    "note": "Original brief; not a factual assertion.",
+    "id": "lead-073"
+  },
+  {
+    "name": "Pure Filth",
+    "category": "Event collectives and festivals",
+    "status": "candidate",
+    "note": "Original brief; not a factual assertion.",
+    "id": "lead-074"
+  },
+  {
+    "name": "Wicked",
+    "category": "Event collectives and festivals",
+    "status": "candidate",
+    "note": "Original brief; not a factual assertion.",
+    "id": "lead-075"
+  },
+  {
+    "name": "Agora Records",
+    "category": "Places and record shops",
+    "status": "partially_researched",
+    "note": "Initial source-checked entry exists; deeper research may remain.",
+    "id": "lead-076",
+    "entity_id": "agora"
+  },
+  {
+    "name": "MELT Warehouse",
+    "category": "Places and record shops",
+    "status": "candidate",
+    "note": "Original brief; not a factual assertion.",
+    "id": "lead-077"
+  },
+  {
+    "name": "Under the Bridge",
+    "category": "Places and record shops",
+    "status": "candidate",
+    "note": "Original brief; not a factual assertion.",
+    "id": "lead-078"
+  },
+  {
+    "name": "Stellar Remnant",
+    "category": "Places and record shops",
+    "status": "candidate",
+    "note": "Original brief; not a factual assertion.",
+    "id": "lead-079"
+  },
+  {
+    "name": "Chapter One Records",
+    "category": "Places and record shops",
+    "status": "candidate",
+    "note": "Original brief; not a factual assertion.",
+    "id": "lead-080"
+  },
+  {
+    "name": "Beatnonstop Records (historical)",
+    "category": "Places and record shops",
+    "status": "candidate",
+    "note": "Original brief; not a factual assertion.",
+    "id": "lead-081"
+  },
+  {
+    "name": "Mount Analog",
+    "category": "Places and record shops",
+    "status": "candidate",
+    "note": "Original brief; not a factual assertion.",
+    "id": "lead-082"
+  },
+  {
+    "name": "Vinyl Dreams, San Francisco",
+    "category": "Places and record shops",
+    "status": "candidate",
+    "note": "Original brief; not a factual assertion.",
+    "id": "lead-083"
+  },
+  {
+    "name": "Dark Entries, San Francisco (label and archival culture)",
+    "category": "Places and record shops",
+    "status": "candidate",
+    "note": "Original brief; not a factual assertion.",
+    "id": "lead-084"
+  },
+  {
+    "name": "Dylan Payne's San Diego record ecosystem",
+    "category": "Places and record shops",
+    "status": "candidate",
+    "note": "Original brief; not a factual assertion.",
+    "id": "lead-085"
+  },
+  {
+    "name": "Chet Baker",
+    "category": "West Coast jazz",
+    "status": "candidate",
+    "note": "Original brief; not a factual assertion.",
+    "id": "lead-086"
+  },
+  {
+    "name": "Gerry Mulligan",
+    "category": "West Coast jazz",
+    "status": "candidate",
+    "note": "Original brief; not a factual assertion.",
+    "id": "lead-087"
+  },
+  {
+    "name": "Chico Hamilton",
+    "category": "West Coast jazz",
+    "status": "candidate",
+    "note": "Original brief; not a factual assertion.",
+    "id": "lead-088"
+  },
+  {
+    "name": "Dick Dale",
+    "category": "Surf and psychedelic rock",
+    "status": "candidate",
+    "note": "Original brief; not a factual assertion.",
+    "id": "lead-089"
+  },
+  {
+    "name": "The Beach Boys",
+    "category": "Surf and psychedelic rock",
+    "status": "candidate",
+    "note": "Original brief; not a factual assertion.",
+    "id": "lead-090"
+  },
+  {
+    "name": "The Doors",
+    "category": "Surf and psychedelic rock",
+    "status": "candidate",
+    "note": "Original brief; not a factual assertion.",
+    "id": "lead-091"
+  },
+  {
+    "name": "Grateful Dead",
+    "category": "Surf and psychedelic rock",
+    "status": "candidate",
+    "note": "Original brief; not a factual assertion.",
+    "id": "lead-092"
+  },
+  {
+    "name": "WAR",
+    "category": "Funk and Latin rock",
+    "status": "partially_researched",
+    "note": "Initial source-checked entry exists; deeper research may remain.",
+    "id": "lead-093",
+    "entity_id": "war"
+  },
+  {
+    "name": "Santana",
+    "category": "Funk and Latin rock",
+    "status": "candidate",
+    "note": "Original brief; not a factual assertion.",
+    "id": "lead-094"
+  },
+  {
+    "name": "Sly & the Family Stone",
+    "category": "Funk and Latin rock",
+    "status": "candidate",
+    "note": "Original brief; not a factual assertion.",
+    "id": "lead-095"
+  },
+  {
+    "name": "Tower of Power",
+    "category": "Funk and Latin rock",
+    "status": "candidate",
+    "note": "Original brief; not a factual assertion.",
+    "id": "lead-096"
+  },
+  {
+    "name": "Malo",
+    "category": "Funk and Latin rock",
+    "status": "candidate",
+    "note": "Original brief; not a factual assertion.",
+    "id": "lead-097"
+  },
+  {
+    "name": "Patrick Cowley",
+    "category": "Electronic disco and electro",
+    "status": "partially_researched",
+    "note": "Initial source-checked entry exists; deeper research may remain.",
+    "id": "lead-098",
+    "entity_id": "patrick-cowley"
+  },
+  {
+    "name": "Sylvester",
+    "category": "Electronic disco and electro",
+    "status": "candidate",
+    "note": "Original brief; not a factual assertion.",
+    "id": "lead-099"
+  },
+  {
+    "name": "Egyptian Lover",
+    "category": "Electronic disco and electro",
+    "status": "candidate",
+    "note": "Original brief; not a factual assertion.",
+    "id": "lead-100"
+  },
+  {
+    "name": "Uncle Jamm's Army",
+    "category": "Electronic disco and electro",
+    "status": "candidate",
+    "note": "Original brief; not a factual assertion.",
+    "id": "lead-101"
+  },
+  {
+    "name": "Arabian Prince",
+    "category": "Electronic disco and electro",
+    "status": "candidate",
+    "note": "Original brief; not a factual assertion.",
+    "id": "lead-102"
+  },
+  {
+    "name": "World Class Wreckin' Cru",
+    "category": "Electronic disco and electro",
+    "status": "candidate",
+    "note": "Original brief; not a factual assertion.",
+    "id": "lead-103"
+  },
+  {
+    "name": "Dr. Dre",
+    "category": "G-funk and hip-hop",
+    "status": "partially_researched",
+    "note": "Initial source-checked entry exists; deeper research may remain.",
+    "id": "lead-104",
+    "entity_id": "dr-dre"
+  },
+  {
+    "name": "Warren G",
+    "category": "G-funk and hip-hop",
+    "status": "partially_researched",
+    "note": "Initial source-checked entry exists; deeper research may remain.",
+    "id": "lead-105",
+    "entity_id": "warren-g"
+  },
+  {
+    "name": "DJ Quik",
+    "category": "G-funk and hip-hop",
+    "status": "candidate",
+    "note": "Original brief; not a factual assertion.",
+    "id": "lead-106"
+  },
+  {
+    "name": "Dâm-Funk",
+    "category": "Modern funk and electronic experimentation",
+    "status": "partially_researched",
+    "note": "Source-checked starting entry exists; deeper research remains.",
+    "id": "lead-107",
+    "entity_id": "dam-funk"
+  },
+  {
+    "name": "Flying Lotus",
+    "category": "Modern funk and electronic experimentation",
+    "status": "candidate",
+    "note": "Original brief; not a factual assertion.",
+    "id": "lead-108"
+  },
+  {
+    "name": "TOKiMONSTA",
+    "category": "Modern funk and electronic experimentation",
+    "status": "candidate",
+    "note": "Original brief; not a factual assertion.",
+    "id": "lead-109"
+  },
+  {
+    "name": "King Tubby",
+    "category": "Jamaican dub",
+    "status": "candidate",
+    "note": "Original brief; not a factual assertion.",
+    "id": "lead-110"
+  },
+  {
+    "name": "Lee Scratch Perry",
+    "category": "Jamaican dub",
+    "status": "candidate",
+    "note": "Original brief; not a factual assertion.",
+    "id": "lead-111"
+  },
+  {
+    "name": "Derrick Carter",
+    "category": "Chicago house",
+    "status": "candidate",
+    "note": "Original brief; not a factual assertion.",
+    "id": "lead-112"
+  },
+  {
+    "name": "Gemini",
+    "category": "Chicago house",
+    "status": "candidate",
+    "note": "Original brief; not a factual assertion.",
+    "id": "lead-113"
+  },
+  {
+    "name": "Louie Vega",
+    "category": "New York and New Jersey",
+    "status": "candidate",
+    "note": "Original brief; not a factual assertion.",
+    "id": "lead-114"
+  },
+  {
+    "name": "Kenny Dope",
+    "category": "New York and New Jersey",
+    "status": "candidate",
+    "note": "Original brief; not a factual assertion.",
+    "id": "lead-115"
+  },
+  {
+    "name": "Masters at Work",
+    "category": "New York and New Jersey",
+    "status": "candidate",
+    "note": "Original brief; not a factual assertion.",
+    "id": "lead-116"
+  },
+  {
+    "name": "Kerri Chandler",
+    "category": "New York and New Jersey",
+    "status": "partially_researched",
+    "note": "Initial source-checked entry exists; deeper research may remain.",
+    "id": "lead-117",
+    "entity_id": "kerri-chandler"
+  },
+  {
+    "name": "Bobby Konders",
+    "category": "New York and New Jersey",
+    "status": "candidate",
+    "note": "Original brief; not a factual assertion.",
+    "id": "lead-118"
+  },
+  {
+    "name": "Daft Punk",
+    "category": "French Touch",
+    "status": "candidate",
+    "note": "Original brief; not a factual assertion.",
+    "id": "lead-119"
+  },
+  {
+    "name": "Air",
+    "category": "French Touch",
+    "status": "candidate",
+    "note": "Original brief; not a factual assertion.",
+    "id": "lead-120"
+  },
+  {
+    "name": "Justice",
+    "category": "French Touch",
+    "status": "candidate",
+    "note": "Original brief; not a factual assertion.",
+    "id": "lead-121"
+  },
+  {
+    "name": "Motorbass",
+    "category": "French Touch",
+    "status": "candidate",
+    "note": "Original brief; not a factual assertion.",
+    "id": "lead-122"
+  },
+  {
+    "name": "Pépé Bradock",
+    "category": "French Touch",
+    "status": "candidate",
+    "note": "Original brief; not a factual assertion.",
+    "id": "lead-123"
+  },
+  {
+    "name": "St Germain",
+    "category": "French Touch",
+    "status": "candidate",
+    "note": "Original brief; not a factual assertion.",
+    "id": "lead-124"
+  },
+  {
+    "name": "I:Cube",
+    "category": "French Touch",
+    "status": "candidate",
+    "note": "Original brief; not a factual assertion.",
+    "id": "lead-125"
+  },
+  {
+    "name": "Stardust",
+    "category": "French Touch",
+    "status": "candidate",
+    "note": "Original brief; not a factual assertion.",
+    "id": "lead-126"
+  },
+  {
+    "name": "Cassius",
+    "category": "French Touch",
+    "status": "candidate",
+    "note": "Original brief; not a factual assertion.",
+    "id": "lead-127"
+  },
+  {
+    "name": "Modjo",
+    "category": "French Touch",
+    "status": "candidate",
+    "note": "Original brief; not a factual assertion.",
+    "id": "lead-128"
+  },
+  {
+    "name": "Ed Banger",
+    "category": "French Touch",
+    "status": "candidate",
+    "note": "Original brief; not a factual assertion.",
+    "id": "lead-129"
+  },
+  {
+    "name": "Giorgio Moroder",
+    "category": "Electronic disco and Italo disco",
+    "status": "candidate",
+    "note": "Original brief; not a factual assertion.",
+    "id": "lead-130"
+  },
+  {
+    "name": "Kano",
+    "category": "Electronic disco and Italo disco",
+    "status": "candidate",
+    "note": "Original brief; not a factual assertion.",
+    "id": "lead-131"
+  },
+  {
+    "name": "Acid house",
+    "category": "UK",
+    "status": "candidate",
+    "note": "Original brief; not a factual assertion.",
+    "id": "lead-132"
+  },
+  {
+    "name": "UK garage",
+    "category": "UK",
+    "status": "candidate",
+    "note": "Original brief; not a factual assertion.",
+    "id": "lead-133"
+  },
+  {
+    "name": "Underground tech house",
+    "category": "UK",
+    "status": "candidate",
+    "note": "Original brief; not a factual assertion.",
+    "id": "lead-134"
+  },
+  {
+    "name": "Basic Channel",
+    "category": "Berlin",
+    "status": "candidate",
+    "note": "Original brief; not a factual assertion.",
+    "id": "lead-135"
+  },
+  {
+    "name": "Maurizio",
+    "category": "Berlin",
+    "status": "candidate",
+    "note": "Original brief; not a factual assertion.",
+    "id": "lead-136"
+  },
+  {
+    "name": "Rhythm & Sound",
+    "category": "Berlin",
+    "status": "candidate",
+    "note": "Original brief; not a factual assertion.",
+    "id": "lead-137"
+  },
+  {
+    "name": "DeepChord as a related US dub-techno reference",
+    "category": "Berlin",
+    "status": "candidate",
+    "note": "Original brief; not a factual assertion.",
+    "id": "lead-138"
+  },
+  {
+    "name": "Egyptian Lover's interpretation of Wham!'s \"Everything She Wants\".",
+    "category": "4. Initial research leads",
+    "status": "candidate",
+    "note": "Original brief; not a factual assertion.",
+    "id": "lead-139"
+  },
+  {
+    "name": "The historical connection between LA electro, World Class Wreckin' Cru and Dr. Dre.",
+    "category": "4. Initial research leads",
+    "status": "candidate",
+    "note": "Original brief; not a factual assertion.",
+    "id": "lead-140"
+  },
+  {
+    "name": "WAR, Low Rider and Southern California cruising culture.",
+    "category": "4. Initial research leads",
+    "status": "candidate",
+    "note": "Original brief; not a factual assertion.",
+    "id": "lead-141"
+  },
+  {
+    "name": "Patrick Cowley and electronic disco.",
+    "category": "4. Initial research leads",
+    "status": "candidate",
+    "note": "Original brief; not a factual assertion.",
+    "id": "lead-142"
+  },
+  {
+    "name": "HANK's relationship with historical West Coast labels.",
+    "category": "4. Initial research leads",
+    "status": "candidate",
+    "note": "Original brief; not a factual assertion.",
+    "id": "lead-143"
+  },
+  {
+    "name": "Adam Rose's musical influences and YOON Fest.",
+    "category": "4. Initial research leads",
+    "status": "candidate",
+    "note": "Original brief; not a factual assertion.",
+    "id": "lead-144"
+  },
+  {
+    "name": "Mungo Sound Machine and the West Coast house revival.",
+    "category": "4. Initial research leads",
+    "status": "candidate",
+    "note": "Original brief; not a factual assertion.",
+    "id": "lead-145"
+  },
+  {
+    "name": "MELT's dubby artistic direction and Satoshi Tomiie's live appearance.",
+    "category": "4. Initial research leads",
+    "status": "candidate",
+    "note": "Original brief; not a factual assertion.",
+    "id": "lead-146"
+  },
+  {
+    "name": "Agora's record digging and community philosophy.",
+    "category": "4. Initial research leads",
+    "status": "candidate",
+    "note": "Original brief; not a factual assertion.",
+    "id": "lead-147"
+  },
+  {
+    "name": "Pacific Coast House and the Beatnonstop studio community.",
+    "category": "4. Initial research leads",
+    "status": "candidate",
+    "note": "Original brief; not a factual assertion.",
+    "id": "lead-148"
+  },
+  {
+    "name": "Big Sam's journey from Northern England to California.",
+    "category": "4. Initial research leads",
+    "status": "candidate",
+    "note": "Original brief; not a factual assertion.",
+    "id": "lead-149"
+  },
+  {
+    "name": "Jeremy Groove and the influence of Kerri Chandler.",
+    "category": "4. Initial research leads",
+    "status": "candidate",
+    "note": "Original brief; not a factual assertion.",
+    "id": "lead-150"
+  },
+  {
+    "name": "Sunday Sessions and its vinyl-only culture.",
+    "category": "4. Initial research leads",
+    "status": "candidate",
+    "note": "Original brief; not a factual assertion.",
+    "id": "lead-151"
+  },
+  {
+    "name": "Warehouse parties, morning after-hours and YOON Fest.",
+    "category": "4. Initial research leads",
+    "status": "candidate",
+    "note": "Original brief; not a factual assertion.",
+    "id": "lead-152"
+  },
+  {
+    "name": "Jay Tripwire and the wider Pacific Coast network.",
+    "category": "4. Initial research leads",
+    "status": "candidate",
+    "note": "Original brief; not a factual assertion.",
+    "id": "lead-153"
+  },
+  {
+    "name": "https://pacificcoasthouse.bandcamp.com/",
+    "category": "Source lead",
+    "status": "candidate",
+    "note": "Original brief; verify before publication.",
+    "id": "lead-154"
+  },
+  {
+    "name": "https://koparecords.bandcamp.com/",
+    "category": "Source lead",
+    "status": "candidate",
+    "note": "Original brief; verify before publication.",
+    "id": "lead-155"
+  },
+  {
+    "name": "https://jeremygroove.bandcamp.com/",
+    "category": "Source lead",
+    "status": "candidate",
+    "note": "Original brief; verify before publication.",
+    "id": "lead-156"
+  },
+  {
+    "name": "https://siestarecords.net/",
+    "category": "Source lead",
+    "status": "candidate",
+    "note": "Original brief; verify before publication.",
+    "id": "lead-157"
+  },
+  {
+    "name": "https://vinyldreamssf.com/",
+    "category": "Source lead",
+    "status": "candidate",
+    "note": "Original brief; verify before publication.",
+    "id": "lead-158"
+  },
+  {
+    "name": "https://www.darkentriesrecords.com/",
+    "category": "Source lead",
+    "status": "candidate",
+    "note": "Original brief; verify before publication.",
+    "id": "lead-159"
+  },
+  {
+    "name": "https://halfisenough.com/playlists/clovis-selects-6-west-coast-house-classics/",
+    "category": "Source lead",
+    "status": "candidate",
+    "note": "Original brief; verify before publication.",
+    "id": "lead-160"
+  },
+  {
+    "name": "https://www.laweekly.com/we-used-to-dance/",
+    "category": "Source lead",
+    "status": "candidate",
+    "note": "Original brief; verify before publication.",
+    "id": "lead-161"
+  },
+  {
+    "name": "https://tanzform.com/fr/blogs/tanz-talks/tanz-talks-009-agora",
+    "category": "Source lead",
+    "status": "candidate",
+    "note": "Original brief; verify before publication.",
+    "id": "lead-162"
+  },
+  {
+    "name": "https://torturetheartist.net/",
+    "category": "Source lead",
+    "status": "candidate",
+    "note": "Original brief; verify before publication.",
+    "id": "lead-163"
+  },
+  {
+    "name": "https://www.self-titledmag.com/",
+    "category": "Source lead",
+    "status": "candidate",
+    "note": "Original brief; verify before publication.",
+    "id": "lead-164"
+  },
+  {
+    "name": "https://ra.co/",
+    "category": "Source lead",
+    "status": "candidate",
+    "note": "Original brief; verify before publication.",
+    "id": "lead-165"
+  },
+  {
+    "name": "https://trommelmusic.com/",
+    "category": "Source lead",
+    "status": "candidate",
+    "note": "Original brief; verify before publication.",
+    "id": "lead-166"
+  },
+  {
+    "name": "Resident Advisor: Real Scenes Los Angeles",
+    "category": "Documentary leads",
+    "status": "candidate",
+    "note": "Original brief; not a factual assertion.",
+    "id": "lead-167"
+  },
+  {
+    "name": "Trommel: Sunday Sessions LA",
+    "category": "Documentary leads",
+    "status": "candidate",
+    "note": "Original brief; not a factual assertion.",
+    "id": "lead-168"
+  },
+  {
+    "name": "Personal French Touch playlist reference (local handoff)",
+    "category": "Source lead",
+    "status": "candidate",
+    "note": "Original brief; verify before publication.",
+    "id": "lead-169"
+  },
+  {
+    "name": "Perfect Circuit",
+    "category": "Instrument shops",
+    "status": "partially_researched",
+    "note": "Initial source-checked entry exists; deeper research may remain.",
+    "id": "lead-170",
+    "entity_id": "perfect-circuit"
+  },
+  {
+    "name": "Future Sound / Future Music",
+    "category": "Instrument shops",
+    "status": "candidate",
+    "note": "User tentative name; likely Future Music in Highland Park, verify with author.",
+    "id": "lead-171"
+  },
+  {
+    "name": "Vintage Synthesizer Museum",
+    "category": "Instrument shops & studios",
+    "status": "partially_researched",
+    "note": "Initial source-checked entry exists; deeper research may remain.",
+    "id": "lead-172",
+    "entity_id": "vsm"
+  },
+  {
+    "name": "Big City Music",
+    "category": "Instrument shops",
+    "status": "partially_researched",
+    "note": "Initial source-checked entry exists; deeper research may remain.",
+    "id": "lead-173",
+    "entity_id": "big-city"
+  },
+  {
+    "name": "64 Sound",
+    "category": "Studios",
+    "status": "partially_researched",
+    "note": "Initial source-checked entry exists; deeper research may remain.",
+    "id": "lead-174",
+    "entity_id": "64-sound"
+  },
+  {
+    "name": "Synthesizer heritage: Buchla, Serge, Oberheim, Sequential",
+    "category": "Sound Lab",
+    "status": "candidate",
+    "note": "Research California invention and instrument networks.",
+    "id": "lead-175"
+  },
+  {
+    "name": "NAMM Anaheim",
+    "category": "Sound Lab",
+    "status": "candidate",
+    "note": "Research instrument industry and events.",
+    "id": "lead-176"
+  },
+  {
+    "name": "Relics: A Los Angeles Retrospective",
+    "category": "Visual archives",
+    "status": "partially_researched",
+    "note": "Initial source-checked entry exists; deeper research may remain.",
+    "id": "lead-177",
+    "entity_id": "relics"
+  },
+  {
+    "name": "Romanian minimal house",
+    "category": "International comparisons",
+    "status": "candidate",
+    "note": "Retain non-bulleted lead from brief.",
+    "id": "lead-178"
+  },
+  {
+    "name": "Burning Man",
+    "category": "Neighboring context",
+    "status": "candidate",
+    "note": "Not central aesthetic.",
+    "id": "lead-179"
+  },
+  {
+    "name": "Dylan Payne’s San Diego record shop",
+    "category": "Unresolved identity",
+    "status": "candidate",
+    "note": "Do not infer ownership or a storefront.",
+    "id": "lead-180"
+  }
+]

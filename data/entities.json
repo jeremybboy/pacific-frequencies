@@ -1,0 +1,1296 @@
+[
+  {
+    "id": "war",
+    "name": "WAR",
+    "type": "artist",
+    "section": "culture",
+    "region": "Long Beach, California",
+    "era": "1969 onward",
+    "summary": "The band formed in Long Beach. Its 1975 Low Rider grew from a studio jam; the record became intertwined with custom car culture.",
+    "aliases": [],
+    "sources": [
+      "war-story",
+      "war-cruise"
+    ],
+    "links": [],
+    "media": [],
+    "status": "source_checked",
+    "last_verified": "2026-12-28"
+  },
+  {
+    "id": "low-rider",
+    "name": "Low Rider",
+    "type": "track",
+    "section": "music",
+    "region": "Long Beach, California",
+    "era": "1975",
+    "summary": "A groove that emerged from improvisation and studio editing. Listening lens: the relationship between repetition, percussion and the feeling of movement.",
+    "aliases": [],
+    "sources": [
+      "war-story",
+      "war-video"
+    ],
+    "links": [
+      "war-video"
+    ],
+    "media": [
+      "low-rider-video"
+    ],
+    "status": "source_checked",
+    "last_verified": "2026-12-28"
+  },
+  {
+    "id": "lowrider-culture",
+    "name": "Lowrider culture",
+    "type": "musical tradition",
+    "section": "culture",
+    "region": "Southern California",
+    "era": "Historical / continuing",
+    "summary": "WAR’s account connects the song Low Rider with the car clubs the band knew in Los Angeles. The lowrider bicycle photograph documents a separate 2007 cultural event.",
+    "aliases": [],
+    "sources": [
+      "war-cruise",
+      "lowrider-photo",
+      "lowrider-smithsonian",
+      "cruise-night"
+    ],
+    "links": [],
+    "media": [
+      "lowrider-image"
+    ],
+    "status": "source_checked",
+    "last_verified": "2026-12-28"
+  },
+  {
+    "id": "patrick-cowley",
+    "name": "Patrick Cowley",
+    "type": "artist",
+    "section": "people",
+    "region": "San Francisco, California",
+    "era": "1970s–1982",
+    "summary": "A synthesizer-driven disco and Hi-NRG pioneer associated with San Francisco; his production work included Sylvester. This is a wider California chapter, not an LA residency claim.",
+    "aliases": [],
+    "sources": [
+      "cowley-archive"
+    ],
+    "links": [],
+    "media": [],
+    "status": "source_checked",
+    "last_verified": "2026-12-28"
+  },
+  {
+    "id": "menergy",
+    "name": "Menergy",
+    "type": "track",
+    "section": "music",
+    "region": "San Francisco, California",
+    "era": "1981",
+    "summary": "Cowley’s electronic disco offers a parallel California history of machine-generated dance grooves. The catalog link provides a later digital edition.",
+    "aliases": [],
+    "sources": [
+      "cowley-archive",
+      "cowley-listen"
+    ],
+    "links": [
+      "cowley-listen"
+    ],
+    "media": [
+      "cowley-record"
+    ],
+    "status": "source_checked",
+    "last_verified": "2026-12-28"
+  },
+  {
+    "id": "egyptian-lover",
+    "name": "The Egyptian Lover",
+    "type": "artist",
+    "section": "people",
+    "region": "Los Angeles",
+    "era": "2018 remake; earlier catalog to research",
+    "summary": "The artist describes building a Wham! remake around an 808 beat played with Brian Ellis and David Zylberman at an LA warehouse soundcheck.",
+    "aliases": [],
+    "sources": [
+      "egyptian-track",
+      "egyptian-story",
+      "egyptian-lecture",
+      "egyptian-lecture-video"
+    ],
+    "links": [],
+    "media": [],
+    "status": "source_checked",
+    "last_verified": "2026-12-28"
+  },
+  {
+    "id": "everything-she-wants",
+    "name": "Everything She Wants",
+    "type": "track",
+    "section": "music",
+    "region": "Los Angeles",
+    "era": "2018",
+    "summary": "The Egyptian Lover’s electro reinterpretation of Wham! appears on the album 1985. The album title is not the recording or release year.",
+    "aliases": [],
+    "sources": [
+      "egyptian-track",
+      "egyptian-story"
+    ],
+    "links": [
+      "egyptian-track",
+      "egyptian-story"
+    ],
+    "media": [
+      "egyptian-record"
+    ],
+    "status": "source_checked",
+    "last_verified": "2026-12-28"
+  },
+  {
+    "id": "tr808",
+    "name": "Roland TR-808",
+    "type": "instrument",
+    "section": "sound-lab",
+    "region": "International instrument; LA use",
+    "era": "Example documented in 2018 remake",
+    "summary": "The Egyptian Lover explicitly identifies the 808 beat in his account of the warehouse soundcheck. The TR-08 source photo depicts a modern remake, not his own instrument.",
+    "aliases": [],
+    "sources": [
+      "egyptian-story",
+      "tr08-photo",
+      "egyptian-lecture"
+    ],
+    "links": [],
+    "media": [
+      "tr08-reference"
+    ],
+    "status": "source_checked",
+    "last_verified": "2026-12-28"
+  },
+  {
+    "id": "warren-g",
+    "name": "Warren G",
+    "type": "artist",
+    "section": "people",
+    "region": "Long Beach / Southern California",
+    "era": "1990s onward",
+    "summary": "His 1994 Regulate era is a central entry point into G-funk’s representation of Southern California life.",
+    "aliases": [],
+    "sources": [
+      "gfunk"
+    ],
+    "links": [],
+    "media": [],
+    "status": "source_checked",
+    "last_verified": "2026-12-28"
+  },
+  {
+    "id": "regulate",
+    "name": "Regulate (feat. Nate Dogg)",
+    "type": "track",
+    "section": "music",
+    "region": "Southern California",
+    "era": "1994",
+    "summary": "The official music video and Warren G’s retrospective frame the record as a G-funk landmark. Listening lens: smooth forward motion, vocal phrasing and the loop.",
+    "aliases": [],
+    "sources": [
+      "regulate-video",
+      "gfunk"
+    ],
+    "links": [
+      "regulate-video"
+    ],
+    "media": [
+      "regulate-video-media"
+    ],
+    "status": "source_checked",
+    "last_verified": "2026-12-28"
+  },
+  {
+    "id": "world-class-wreckin-cru",
+    "name": "World Class Wreckin’ Cru",
+    "type": "artist",
+    "section": "culture",
+    "region": "Los Angeles",
+    "era": "1980s",
+    "summary": "Alonzo Williams describes bringing Dr. Dre and DJ Yella into a group that combined drum machines, funk and rap.",
+    "aliases": [],
+    "sources": [
+      "wreckin"
+    ],
+    "links": [],
+    "media": [],
+    "status": "source_checked",
+    "last_verified": "2026-12-28"
+  },
+  {
+    "id": "dr-dre",
+    "name": "Dr. Dre",
+    "type": "artist",
+    "section": "people",
+    "region": "Southern California",
+    "era": "1980s–1990s historical focus",
+    "summary": "His early World Class Wreckin’ Cru membership is a documented bridge from LA electro-funk to West Coast hip-hop history.",
+    "aliases": [],
+    "sources": [
+      "wreckin",
+      "gfunk"
+    ],
+    "links": [],
+    "media": [],
+    "status": "source_checked",
+    "last_verified": "2026-12-28"
+  },
+  {
+    "id": "pch",
+    "name": "Pacific Coast House",
+    "type": "label",
+    "section": "people",
+    "region": "Los Angeles",
+    "era": "Historical catalog; 2025 reissue",
+    "summary": "Sam Robson’s Jazz Salad notes describe how a small LA record-shop community shared gear, ideas and productions. The 2025 edition is a reissue, not evidence of new 2025 production.",
+    "aliases": [],
+    "sources": [
+      "pch-jazz",
+      "coastal-rhodes"
+    ],
+    "links": [
+      "pch-jazz"
+    ],
+    "media": [],
+    "status": "source_checked",
+    "last_verified": "2026-12-28"
+  },
+  {
+    "id": "sam-robson",
+    "name": "Sam Robson",
+    "type": "artist",
+    "section": "people",
+    "region": "Los Angeles historical connection",
+    "era": "Around 1999",
+    "summary": "Robson recalls managing Beatnonstop, hiring Lance DeSardi and JT Donaldson, and nurturing a producer community. Further biography and alias resolution remain research tasks.",
+    "aliases": [],
+    "sources": [
+      "pch-jazz",
+      "coastal-rhodes"
+    ],
+    "links": [],
+    "media": [],
+    "status": "source_checked",
+    "last_verified": "2026-12-28"
+  },
+  {
+    "id": "beatnonstop",
+    "name": "Beatnonstop",
+    "type": "record shop",
+    "section": "scenes",
+    "region": "Hollywood, Los Angeles",
+    "era": "Around 1999 (historical)",
+    "summary": "The Melrose record shop was a meeting point for producers who shared equipment and played works in progress, according to Robson.",
+    "aliases": [],
+    "sources": [
+      "pch-jazz"
+    ],
+    "links": [],
+    "media": [],
+    "status": "source_checked",
+    "last_verified": "2026-12-28"
+  },
+  {
+    "id": "lance-desardi",
+    "name": "Lance DeSardi",
+    "type": "artist",
+    "section": "people",
+    "region": "Historical LA connection; current base not assessed",
+    "era": "Around 1999 / 2025 reissue",
+    "summary": "Robson places DeSardi and JT Donaldson in the Beatnonstop circle, after time spent in Chicago. This is historical participation, not current LA residency.",
+    "aliases": [],
+    "sources": [
+      "pch-jazz"
+    ],
+    "links": [],
+    "media": [],
+    "status": "source_checked",
+    "last_verified": "2026-12-28"
+  },
+  {
+    "id": "jazz-salad",
+    "name": "Jazz Salad",
+    "type": "release",
+    "section": "music",
+    "region": "Historical Los Angeles",
+    "era": "2025 reissue of older recording",
+    "summary": "Sam Robson’s liner notes attribute the studio recording to Lance DeSardi and Jaime G. The exact original issue year remains to be verified. The listed Bandcamp tracks are short clips.",
+    "aliases": [],
+    "sources": [
+      "pch-jazz"
+    ],
+    "links": [
+      "pch-jazz"
+    ],
+    "media": [
+      "jazz-record"
+    ],
+    "status": "source_checked",
+    "last_verified": "2026-12-28"
+  },
+  {
+    "id": "hank",
+    "name": "HANK",
+    "type": "artist",
+    "section": "people",
+    "region": "Los Angeles",
+    "era": "2025–2026",
+    "summary": "Kopa’s catalog identifies HANK as its label head. His People Passing By EP includes a Hipp-E remix, a concrete cross-generation connection.",
+    "aliases": [],
+    "sources": [
+      "kopa",
+      "hank-ep",
+      "hippe-ep",
+      "hank-saddle"
+    ],
+    "links": [],
+    "media": [],
+    "status": "source_checked",
+    "last_verified": "2026-12-28"
+  },
+  {
+    "id": "kopa",
+    "name": "Kopa Records",
+    "type": "label",
+    "section": "people",
+    "region": "Los Angeles",
+    "era": "2025–2026",
+    "summary": "HANK’s label has released his own work and Hipp-E’s Strange Daze EP, with reciprocal remix credits.",
+    "aliases": [],
+    "sources": [
+      "kopa",
+      "hank-ep",
+      "hippe-ep"
+    ],
+    "links": [
+      "kopa"
+    ],
+    "media": [],
+    "status": "source_checked",
+    "last_verified": "2026-12-28"
+  },
+  {
+    "id": "hippe",
+    "name": "Hipp-E",
+    "type": "artist",
+    "section": "people",
+    "region": "West Coast historical house network",
+    "era": "Historical / 2025–2026",
+    "summary": "Kopa identifies Hipp-E with H-Foundation and earlier labels Siesta, Tango and NRK. He remixed HANK and later received a HANK remix on Kopa.",
+    "aliases": [],
+    "sources": [
+      "hank-ep",
+      "hippe-ep",
+      "h-foundation-fabric"
+    ],
+    "links": [],
+    "media": [],
+    "status": "source_checked",
+    "last_verified": "2026-12-28"
+  },
+  {
+    "id": "h-foundation",
+    "name": "H-Foundation",
+    "type": "artist",
+    "section": "people",
+    "region": "West Coast house",
+    "era": "Historical",
+    "summary": "Kopa’s Hipp-E release notes connect the producer to this earlier house project. Further history and member documentation remain to be researched.",
+    "aliases": [],
+    "sources": [
+      "hippe-ep",
+      "h-foundation-fabric",
+      "siesta-official"
+    ],
+    "links": [],
+    "media": [],
+    "status": "source_checked",
+    "last_verified": "2026-12-28"
+  },
+  {
+    "id": "hank-people",
+    "name": "The People Passing By EP",
+    "type": "release",
+    "section": "music",
+    "region": "Los Angeles",
+    "era": "2025-09-26",
+    "summary": "Kopa describes swung percussion, prominent bass and dub textures. Anakin’s Curse includes a Hipp-E remix.",
+    "aliases": [],
+    "sources": [
+      "hank-ep"
+    ],
+    "links": [
+      "hank-ep"
+    ],
+    "media": [
+      "hank-record"
+    ],
+    "status": "source_checked",
+    "last_verified": "2026-12-28"
+  },
+  {
+    "id": "strange-daze",
+    "name": "Strange Daze EP",
+    "type": "release",
+    "section": "music",
+    "region": "Los Angeles label / West Coast network",
+    "era": "2026-03-06",
+    "summary": "Hipp-E releases two originals alongside remixes by Kevin Yost and HANK. Kopa’s page heading spells the title Stange Daze; its track listing and release notes use Strange Daze.",
+    "aliases": [],
+    "sources": [
+      "hippe-ep"
+    ],
+    "links": [
+      "hippe-ep"
+    ],
+    "media": [
+      "hippe-record"
+    ],
+    "status": "source_checked",
+    "last_verified": "2026-12-28"
+  },
+  {
+    "id": "adam-rose",
+    "name": "Adam Rose",
+    "type": "artist",
+    "section": "people",
+    "region": "Los Angeles",
+    "era": "2026 interview",
+    "summary": "Rose describes Deep Steppe as a home for music beyond rigid subgenres and YOON as community building. His interview discusses surf, punk, psychedelia and the influence of Halo.",
+    "aliases": [],
+    "sources": [
+      "adam-interview",
+      "glendale"
+    ],
+    "links": [],
+    "media": [],
+    "status": "source_checked",
+    "last_verified": "2026-12-28"
+  },
+  {
+    "id": "deep-steppe",
+    "name": "Deep Steppe",
+    "type": "label",
+    "section": "people",
+    "region": "California",
+    "era": "2026",
+    "summary": "Adam Rose’s imprint; its Glendale Dub release links Rose with Krane and Miro.",
+    "aliases": [],
+    "sources": [
+      "adam-interview",
+      "glendale"
+    ],
+    "links": [
+      "glendale"
+    ],
+    "media": [],
+    "status": "source_checked",
+    "last_verified": "2026-12-28"
+  },
+  {
+    "id": "yoon",
+    "name": "YOON Fest",
+    "type": "festival",
+    "section": "scenes",
+    "region": "California",
+    "era": "2026 interview / Oct 2026 event listing",
+    "summary": "Adam Rose describes co-founding the festival to create a meeting point for California’s house community. A listed MELT collaboration included Satoshi Tomiie.",
+    "aliases": [],
+    "sources": [
+      "adam-interview",
+      "melt-yoon",
+      "yoon-2027"
+    ],
+    "links": [],
+    "media": [],
+    "status": "source_checked",
+    "last_verified": "2026-12-28"
+  },
+  {
+    "id": "krane",
+    "name": "Krane",
+    "type": "artist",
+    "section": "people",
+    "region": "Los Angeles scene",
+    "era": "2026",
+    "summary": "Sunday Sessions co-founder and music director, and a collaborator on Glendale Dub.",
+    "aliases": [],
+    "sources": [
+      "ssla-feature",
+      "glendale",
+      "ssla"
+    ],
+    "links": [],
+    "media": [],
+    "status": "source_checked",
+    "last_verified": "2026-12-28"
+  },
+  {
+    "id": "miro",
+    "name": "Miro",
+    "type": "artist",
+    "section": "people",
+    "region": "Los Angeles scene",
+    "era": "2026",
+    "summary": "Credited on Glendale Dub with Adam Rose and Krane, and named in the December Sunday Sessions listing.",
+    "aliases": [],
+    "sources": [
+      "glendale",
+      "ssla"
+    ],
+    "links": [],
+    "media": [],
+    "status": "source_checked",
+    "last_verified": "2026-12-28"
+  },
+  {
+    "id": "glendale-dub",
+    "name": "Glendale Dub (DS004)",
+    "type": "release",
+    "section": "music",
+    "region": "California",
+    "era": "2026-04-17",
+    "summary": "Three tracks credited to Krane, Miro and Adam Rose, with some tracks available as clips only; a concrete contemporary dub-oriented release.",
+    "aliases": [],
+    "sources": [
+      "glendale"
+    ],
+    "links": [
+      "glendale"
+    ],
+    "media": [
+      "glendale-record"
+    ],
+    "status": "source_checked",
+    "last_verified": "2026-12-28"
+  },
+  {
+    "id": "jeremy-groove",
+    "name": "Jeremy Groove",
+    "type": "artist",
+    "section": "people",
+    "region": "Corona, California (artist’s catalog)",
+    "era": "2023 release",
+    "summary": "The artist explicitly names Kerri Chandler as a major inspiration for The Warehouse EP. Corona is Inland Empire, not Los Angeles proper.",
+    "aliases": [],
+    "sources": [
+      "jeremy-ep",
+      "maestropolis"
+    ],
+    "links": [],
+    "media": [],
+    "status": "source_checked",
+    "last_verified": "2026-12-28"
+  },
+  {
+    "id": "kerri-chandler",
+    "name": "Kerri Chandler",
+    "type": "artist",
+    "section": "people",
+    "region": "New Jersey / international influence",
+    "era": "Reference in 2023",
+    "summary": "A named influence on Jeremy Groove’s Warehouse EP; included as an external connection, not a Californian artist.",
+    "aliases": [],
+    "sources": [
+      "jeremy-ep"
+    ],
+    "links": [],
+    "media": [],
+    "status": "source_checked",
+    "last_verified": "2026-12-28"
+  },
+  {
+    "id": "warehouse-ep",
+    "name": "The Warehouse EP",
+    "type": "release",
+    "section": "music",
+    "region": "Corona, California",
+    "era": "2023-11-19",
+    "summary": "Jeremy Groove’s five-track release provides a documented example of New Jersey house influence in Southern California.",
+    "aliases": [],
+    "sources": [
+      "jeremy-ep"
+    ],
+    "links": [
+      "jeremy-ep"
+    ],
+    "media": [
+      "warehouse-record"
+    ],
+    "status": "source_checked",
+    "last_verified": "2026-12-28"
+  },
+  {
+    "id": "mungo",
+    "name": "Mungo Sound Machine",
+    "type": "artist",
+    "section": "people",
+    "region": "California / LA scene",
+    "era": "2025–2026",
+    "summary": "The duo combines Lubelski and Wyatt Marshall. Limousine Dream released Vamos A La Beach, and Lubelski describes the duo’s Marmalade Jams parties as mostly vinyl.",
+    "aliases": [],
+    "sources": [
+      "mungo-members",
+      "mungo-ep",
+      "lubelski-interview"
+    ],
+    "links": [],
+    "media": [],
+    "status": "source_checked",
+    "last_verified": "2026-12-28"
+  },
+  {
+    "id": "lubelski",
+    "name": "Lubelski",
+    "type": "artist",
+    "section": "people",
+    "region": "LA scene",
+    "era": "2025–2026",
+    "summary": "One half of Mungo Sound Machine; his interview describes the duo’s party series.",
+    "aliases": [],
+    "sources": [
+      "mungo-members",
+      "lubelski-interview"
+    ],
+    "links": [],
+    "media": [],
+    "status": "source_checked",
+    "last_verified": "2026-12-28"
+  },
+  {
+    "id": "wyatt-marshall",
+    "name": "Wyatt Marshall",
+    "type": "artist",
+    "section": "people",
+    "region": "LA scene",
+    "era": "2025–2026",
+    "summary": "One half of Mungo Sound Machine, as identified by a promoter listing and Lubelski’s interview.",
+    "aliases": [],
+    "sources": [
+      "mungo-members",
+      "lubelski-interview"
+    ],
+    "links": [],
+    "media": [],
+    "status": "source_checked",
+    "last_verified": "2026-12-28"
+  },
+  {
+    "id": "marmalade",
+    "name": "Marmalade Jams",
+    "type": "collective",
+    "section": "scenes",
+    "region": "LA scene",
+    "era": "2026 interview",
+    "summary": "Lubelski describes a largely vinyl party series run with Wyatt Marshall, drawing on 2000s tech house.",
+    "aliases": [],
+    "sources": [
+      "lubelski-interview"
+    ],
+    "links": [],
+    "media": [],
+    "status": "source_checked",
+    "last_verified": "2026-12-28"
+  },
+  {
+    "id": "vamos",
+    "name": "Vamos A La Beach",
+    "type": "release",
+    "section": "music",
+    "region": "California duo / Berlin label",
+    "era": "2025-10-24 digital release",
+    "summary": "A four-track digital EP from the California duo released on Gene On Earth’s Limousine Dream. The vinyl edition has a different fourth track.",
+    "aliases": [],
+    "sources": [
+      "mungo-ep"
+    ],
+    "links": [
+      "mungo-ep"
+    ],
+    "media": [
+      "mungo-record"
+    ],
+    "status": "source_checked",
+    "last_verified": "2026-12-28"
+  },
+  {
+    "id": "agora",
+    "name": "Agora Records",
+    "type": "record shop",
+    "section": "scenes",
+    "region": "Arts District, Los Angeles",
+    "era": "Opened August 2024, per interview",
+    "summary": "The shop describes a physical community hub, with domestic arrivals, international imports and curated used records. A December 2026 exhibition brought historical rave flyers into the shop.",
+    "aliases": [],
+    "sources": [
+      "agora-interview",
+      "agora-ra",
+      "relics"
+    ],
+    "links": [
+      "agora-interview",
+      "agora-ra"
+    ],
+    "media": [
+      "agora-article"
+    ],
+    "status": "source_checked",
+    "last_verified": "2026-12-28"
+  },
+  {
+    "id": "melt",
+    "name": "MELT",
+    "type": "collective",
+    "section": "scenes",
+    "region": "Los Angeles",
+    "era": "2026 listings",
+    "summary": "The collective describes itself as a community-led project producing music, art and cultural events. RA lists a joint Halloween event with YOON, including a live billing for Satoshi Tomiie.",
+    "aliases": [],
+    "sources": [
+      "melt-ra",
+      "melt-yoon"
+    ],
+    "links": [
+      "melt-ra"
+    ],
+    "media": [
+      "melt-listing"
+    ],
+    "status": "source_checked",
+    "last_verified": "2026-12-28"
+  },
+  {
+    "id": "satoshi-tomiie",
+    "name": "Satoshi Tomiie",
+    "type": "artist",
+    "section": "people",
+    "region": "International guest in Los Angeles",
+    "era": "2026-10-31 listed",
+    "summary": "Listed for a live appearance at MELT x YOON. The listing establishes the billing, not independent confirmation that the performance occurred.",
+    "aliases": [],
+    "sources": [
+      "melt-yoon"
+    ],
+    "links": [],
+    "media": [],
+    "status": "source_checked",
+    "last_verified": "2026-12-28"
+  },
+  {
+    "id": "sunday-sessions",
+    "name": "Sunday Sessions LA",
+    "type": "collective",
+    "section": "scenes",
+    "region": "Los Angeles",
+    "era": "2025 documentary / 2026 interview",
+    "summary": "A vinyl-focused gathering with a record label and an emphasis on recurring community. The documentary situates it alongside Agora and MELT.",
+    "aliases": [],
+    "sources": [
+      "ssla-feature",
+      "ssla-film",
+      "ssla",
+      "ssla-dec27"
+    ],
+    "links": [
+      "ssla-feature",
+      "ssla"
+    ],
+    "media": [
+      "ssla-documentary"
+    ],
+    "status": "source_checked",
+    "last_verified": "2026-12-28"
+  },
+  {
+    "id": "relics",
+    "name": "Relics: A Los Angeles Retrospective",
+    "type": "event",
+    "section": "culture",
+    "region": "Agora Records, Los Angeles",
+    "era": "2026-12-18 listed",
+    "summary": "An exhibition listing describes Christopher Mohn’s curated historical rave flyers and artifacts, mostly from the 1990s. It is a research lead for future licensed archival imagery.",
+    "aliases": [],
+    "sources": [
+      "relics"
+    ],
+    "links": [
+      "relics"
+    ],
+    "media": [],
+    "status": "source_checked",
+    "last_verified": "2026-12-28"
+  },
+  {
+    "id": "real-scenes",
+    "name": "Real Scenes: Los Angeles",
+    "type": "documentary",
+    "section": "culture",
+    "region": "Los Angeles",
+    "era": "2016",
+    "summary": "Resident Advisor’s film looks at how sprawling geography, record shops, radio, warehouses and social networks shape underground scenes. It is a historical snapshot, not a current survey.",
+    "aliases": [],
+    "sources": [
+      "ra-film",
+      "ra-video"
+    ],
+    "links": [
+      "ra-film"
+    ],
+    "media": [
+      "ra-documentary",
+      "skyline-image"
+    ],
+    "status": "source_checked",
+    "last_verified": "2026-12-28"
+  },
+  {
+    "id": "perfect-circuit",
+    "name": "Perfect Circuit",
+    "type": "instrument shop",
+    "section": "scenes",
+    "region": "Burbank",
+    "era": "Showroom source checked Dec 2026",
+    "summary": "Hands-on modular instruments, drum machines, effects and vintage gear; the showroom video is a direct visual source for LA’s studio culture.",
+    "aliases": [],
+    "sources": [
+      "pc-showroom",
+      "pc-video"
+    ],
+    "links": [
+      "pc-showroom"
+    ],
+    "media": [
+      "pc-tour"
+    ],
+    "status": "source_checked",
+    "last_verified": "2026-12-28"
+  },
+  {
+    "id": "future-music",
+    "name": "Future Music",
+    "type": "instrument shop",
+    "section": "scenes",
+    "region": "Highland Park, Los Angeles",
+    "era": "Local guide checked Dec 2026",
+    "summary": "The Highland Park shop offers used instruments, discontinued synthesizers and repairs. This appears to be the shop referred to as Future Sound.",
+    "aliases": [
+      "Future Sound (user’s tentative name)"
+    ],
+    "sources": [
+      "future-music"
+    ],
+    "links": [
+      "future-music"
+    ],
+    "media": [
+      "future-article"
+    ],
+    "status": "source_checked",
+    "last_verified": "2026-12-28"
+  },
+  {
+    "id": "vsm",
+    "name": "Vintage Synthesizer Museum",
+    "type": "studio / museum",
+    "section": "scenes",
+    "region": "Highland Park, Los Angeles",
+    "era": "2022 recording / current info page",
+    "summary": "An appointment-based interactive collection and recording studio. Highland Park Sleep Collective credits it as the location of sessions used in a 2022 ambient EP.",
+    "aliases": [],
+    "sources": [
+      "vsm",
+      "vsm-record"
+    ],
+    "links": [
+      "vsm",
+      "vsm-record"
+    ],
+    "media": [
+      "vsm-album"
+    ],
+    "status": "source_checked",
+    "last_verified": "2026-12-28"
+  },
+  {
+    "id": "highland-park-sleep",
+    "name": "Highland Park Sleep Collective",
+    "type": "artist",
+    "section": "people",
+    "region": "Los Angeles",
+    "era": "2022",
+    "summary": "Filip Nikolic and Tim Anderson made an ambient EP from sessions at the Vintage Synthesizer Museum.",
+    "aliases": [],
+    "sources": [
+      "vsm-record"
+    ],
+    "links": [],
+    "media": [],
+    "status": "source_checked",
+    "last_verified": "2026-12-28"
+  },
+  {
+    "id": "big-city",
+    "name": "Big City Music",
+    "type": "instrument shop",
+    "section": "scenes",
+    "region": "Studio City",
+    "era": "Established 1996, per shop",
+    "summary": "An independent specialist in rare, vintage and contemporary electronic instruments, with an appointment-only showroom.",
+    "aliases": [],
+    "sources": [
+      "bigcity"
+    ],
+    "links": [
+      "bigcity"
+    ],
+    "media": [],
+    "status": "source_checked",
+    "last_verified": "2026-12-28"
+  },
+  {
+    "id": "64-sound",
+    "name": "64 Sound",
+    "type": "studio / museum",
+    "section": "scenes",
+    "region": "Highland Park, Los Angeles",
+    "era": "Historic studio building / current site",
+    "summary": "A restored studio with analog and digital recording facilities and a vintage equipment collection. Not a record shop.",
+    "aliases": [],
+    "sources": [
+      "64sound"
+    ],
+    "links": [
+      "64sound"
+    ],
+    "media": [],
+    "status": "source_checked",
+    "last_verified": "2026-12-28"
+  },
+  {
+    "id": "buchla",
+    "name": "Buchla Model 100",
+    "type": "instrument",
+    "section": "sound-lab",
+    "region": "San Francisco Bay Area",
+    "era": "1960s",
+    "summary": "Developed in the context of the San Francisco Tape Music Center with Don Buchla and composers exploring electronic music as a studio practice.",
+    "aliases": [],
+    "sources": [
+      "buchla",
+      "buchla-loc"
+    ],
+    "links": [
+      "buchla-loc"
+    ],
+    "media": [],
+    "status": "source_checked",
+    "last_verified": "2026-12-28"
+  },
+  {
+    "id": "sequential",
+    "name": "Sequential / Prophet-5",
+    "type": "instrument",
+    "section": "sound-lab",
+    "region": "California",
+    "era": "1970s–1980s",
+    "summary": "Sequential’s history links Dave Smith’s first analog sequencer, the programmable Prophet-5 and subsequent MIDI work.",
+    "aliases": [],
+    "sources": [
+      "sequential"
+    ],
+    "links": [
+      "sequential"
+    ],
+    "media": [],
+    "status": "source_checked",
+    "last_verified": "2026-12-28"
+  },
+  {
+    "id": "doc-martin",
+    "name": "Doc Martin",
+    "type": "artist",
+    "section": "people",
+    "region": "San Francisco → Los Angeles / California",
+    "era": "1980s onward",
+    "summary": "A veteran DJ who describes his beginnings in San Francisco, his move to LA, vinyl digging, extended DJ sets and the independent Sublevel imprint. His career connects multiple West Coast scenes rather than a single city.",
+    "aliases": [],
+    "sources": [
+      "doc-powertools",
+      "doc-innate",
+      "doc-musictech"
+    ],
+    "links": [
+      "doc-powertools",
+      "doc-musictech"
+    ],
+    "media": [],
+    "status": "source_checked",
+    "last_verified": "2026-12-28"
+  },
+  {
+    "id": "halo-varga",
+    "name": "Halo Varga",
+    "type": "artist",
+    "section": "people",
+    "region": "Chicago roots; San Diego connection",
+    "era": "1990s onward",
+    "summary": "Brian Varga and Hipp-E form H-Foundation. Adam Rose describes Halo as a mentor and recounts receiving records and technical guidance from him in San Diego.",
+    "aliases": [],
+    "sources": [
+      "h-foundation-fabric",
+      "adam-interview"
+    ],
+    "links": [
+      "h-foundation-fabric"
+    ],
+    "media": [],
+    "status": "source_checked",
+    "last_verified": "2026-12-28"
+  },
+  {
+    "id": "wicked",
+    "name": "Wicked Sound System",
+    "type": "collective",
+    "section": "scenes",
+    "region": "San Francisco, California; London roots",
+    "era": "Founded 1991",
+    "summary": "Members describe an early-1990s Bay Area sound-system and party collective growing out of London acid-house, punk and free-festival culture. Distinguish this Bay Area history from LA.",
+    "aliases": [],
+    "sources": [
+      "wicked-interview",
+      "h-foundation-fabric"
+    ],
+    "links": [
+      "wicked-interview"
+    ],
+    "media": [],
+    "status": "source_checked",
+    "last_verified": "2026-12-28"
+  },
+  {
+    "id": "siesta-records",
+    "name": "Siesta Records",
+    "type": "label",
+    "section": "people",
+    "region": "San Diego, California",
+    "era": "Founded 1996",
+    "summary": "A San Diego label with a historic house catalog. Its current official site highlights H-Foundation and a thirtieth-anniversary revival; Kopa cites the label as an influence on HANK.",
+    "aliases": [],
+    "sources": [
+      "siesta-official",
+      "hank-saddle"
+    ],
+    "links": [
+      "siesta-official"
+    ],
+    "media": [],
+    "status": "source_checked",
+    "last_verified": "2026-12-28"
+  },
+  {
+    "id": "coastal-commission",
+    "name": "Coastal Commission",
+    "type": "artist",
+    "section": "people",
+    "region": "Santa Barbara / Los Angeles-area historical network",
+    "era": "1990s; archival releases since 2025",
+    "summary": "The 2025 remaster notes credit Sam Robson, Chris Penny and Nathan Barker. They recount the original Rhodes Through Space sessions and the track’s journey from California to Miami.",
+    "aliases": [],
+    "sources": [
+      "coastal-rhodes",
+      "agora-interview"
+    ],
+    "links": [
+      "coastal-rhodes"
+    ],
+    "media": [],
+    "status": "source_checked",
+    "last_verified": "2026-12-28"
+  },
+  {
+    "id": "marques-wyatt",
+    "name": "Marques Wyatt",
+    "type": "artist",
+    "section": "people",
+    "region": "Santa Monica / Los Angeles",
+    "era": "1990s onward",
+    "summary": "A DJ and founder of DEEP. His official biography describes a childhood surrounded by jazz, funk, soul and Southern California skate culture.",
+    "aliases": [],
+    "sources": [
+      "marques-bio",
+      "deep-history"
+    ],
+    "links": [
+      "marques-bio"
+    ],
+    "media": [],
+    "status": "source_checked",
+    "last_verified": "2026-12-28"
+  },
+  {
+    "id": "deep-la",
+    "name": "DEEP LA",
+    "type": "collective",
+    "section": "scenes",
+    "region": "Los Angeles, California",
+    "era": "Founded 1998",
+    "summary": "The organizer’s history traces a house gathering from the Viper Room into a long-running community, with guests from several US house traditions.",
+    "aliases": [],
+    "sources": [
+      "deep-history",
+      "marques-bio"
+    ],
+    "links": [
+      "deep-history"
+    ],
+    "media": [],
+    "status": "source_checked",
+    "last_verified": "2026-12-28"
+  },
+  {
+    "id": "dam-funk",
+    "name": "Dâm-Funk",
+    "type": "artist",
+    "section": "people",
+    "region": "Los Angeles, California",
+    "era": "2000s onward (lecture in 2010)",
+    "summary": "An artist and selector connecting boogie, synthesizer funk, soul and independent record culture. His 2010 lecture documents his musical upbringing and Funkmosphere.",
+    "aliases": [
+      "Dam-Funk",
+      "Damon Riddick"
+    ],
+    "sources": [
+      "dam-funk-lecture",
+      "dam-funk-video"
+    ],
+    "links": [
+      "dam-funk-video"
+    ],
+    "media": [],
+    "status": "source_checked",
+    "last_verified": "2026-12-28"
+  },
+  {
+    "id": "dublab",
+    "name": "dublab",
+    "type": "collective",
+    "section": "scenes",
+    "region": "Los Angeles, California",
+    "era": "Founded 1999",
+    "summary": "A listener-supported nonprofit radio station and creative hub. Its Deep Routes series investigates regional musical histories, including the San Gabriel Valley and Wilshire corridor.",
+    "aliases": [],
+    "sources": [
+      "dublab-support",
+      "dublab-book",
+      "deep-routes-sgv",
+      "deep-routes-wilshire"
+    ],
+    "links": [
+      "deep-routes-sgv",
+      "deep-routes-wilshire"
+    ],
+    "media": [],
+    "status": "source_checked",
+    "last_verified": "2026-12-28"
+  },
+  {
+    "id": "low-end-theory",
+    "name": "Low End Theory",
+    "type": "collective",
+    "section": "scenes",
+    "region": "Los Angeles, California",
+    "era": "Historical weekly founded 2006",
+    "summary": "Daddy Kev’s 2013 interview describes a weekly party connecting the city’s beat, hip-hop and electronic communities. This is an adjacent cultural lineage, not the same as West Coast house.",
+    "aliases": [],
+    "sources": [
+      "daddy-kev"
+    ],
+    "links": [
+      "daddy-kev"
+    ],
+    "media": [],
+    "status": "source_checked",
+    "last_verified": "2026-12-28"
+  },
+  {
+    "id": "maestropolis-records",
+    "name": "Maestropolis Records",
+    "type": "label",
+    "section": "people",
+    "region": "Paris, France; transatlantic connection",
+    "era": "Contemporary catalog",
+    "summary": "The label’s Bandcamp catalog identifies Paris and releases by Lucas Moinet and Jeremy Groove. It offers a concrete route for exploring record circulation between France and Southern California.",
+    "aliases": [],
+    "sources": [
+      "maestropolis"
+    ],
+    "links": [
+      "maestropolis"
+    ],
+    "media": [],
+    "status": "source_checked",
+    "last_verified": "2026-12-28"
+  },
+  {
+    "id": "lucas-moinet",
+    "name": "Lucas Moinet",
+    "type": "artist",
+    "section": "people",
+    "region": "France / Paris label connection",
+    "era": "Contemporary releases",
+    "summary": "Artist credited on Maestropolis volumes 4 and 7. The label catalog is evidence of the release relationship, not of current residency or specific LA events.",
+    "aliases": [],
+    "sources": [
+      "maestropolis"
+    ],
+    "links": [
+      "maestropolis"
+    ],
+    "media": [],
+    "status": "source_checked",
+    "last_verified": "2026-12-28"
+  },
+  {
+    "id": "thatchers-wine",
+    "name": "Thatcher’s Wine",
+    "type": "venue",
+    "section": "scenes",
+    "region": "Brentwood, Los Angeles",
+    "era": "2024 onward (published design feature)",
+    "summary": "A wine shop whose published design profile describes a hi-fi sound system and listening-oriented environment. It provides an example of music culture outside clubs.",
+    "aliases": [],
+    "sources": [
+      "thatchers-official",
+      "thatchers-design"
+    ],
+    "links": [
+      "thatchers-design"
+    ],
+    "media": [],
+    "status": "source_checked",
+    "last_verified": "2026-12-28"
+  },
+  {
+    "id": "channel-one",
+    "name": "Channel One Sound System",
+    "type": "collective",
+    "section": "people",
+    "region": "UK; guest sessions in Los Angeles",
+    "era": "LA event references: 2024–2025",
+    "summary": "Dub Siren HiFi’s video and event listings document Channel One appearances in LA. These are a point of contact between British sound-system culture, Jamaican dub and the city’s independent gatherings.",
+    "aliases": [],
+    "sources": [
+      "channel-one-video",
+      "channel-one-return"
+    ],
+    "links": [
+      "channel-one-video"
+    ],
+    "media": [],
+    "status": "source_checked",
+    "last_verified": "2026-12-28"
+  }
+]

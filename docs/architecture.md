@@ -1,0 +1,7 @@
+# Architecture
+
+The canonical archive comprises JSON entity, source, media and relationship records. Each entity summary cites one or more reviewed sources; relationships carry a separate evidence list and status. Editorial content is stored in Markdown/JSON under `content/`. Research candidates remain in a separate backlog, including the original intake. The Python standard-library build validates referential integrity, escapes content, and generates one self-contained HTML document (CSS/JS inline). JavaScript enhances search and filters but is not required for reading or navigation. Browser media requests are external; a caption and publisher link remain when assets fail. No downloaded unlicensed artwork, private photo, remote data ingestion, backend, C2PA signing, or database is included.
+
+GitHub Actions runs archive validation, generation and tests on pull requests. After a push to protected `main`, the workflow uploads the regenerated `site/index.html` and the public source index `llms.txt` to the Pages environment.
+
+The Reading Room is a curated JSON index referencing canonical source IDs, rendered in both public and local private editions. `site/` is the only public build directory. The local private photo overlay reads the ignored manifest and derivative files; it is never part of the public artifact. A rights-approved public-photo exporter should be a separate reviewed feature. The historical `scripts/seed_data.py` is not an ongoing build step.

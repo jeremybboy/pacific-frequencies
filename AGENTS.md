@@ -1,0 +1,14 @@
+# Agent contract
+
+- Pacific Frequencies is a personal, content-first cultural research project. Preserve the six editorial sections and canonical JSON archive; do not make the website the main workstream.
+- Read `docs/original-project-brief.md`, `PROJECT_STATE.md`, `docs/research-methodology.md` and `docs/media-policy.md` before new research. Existing source-checked summaries are limited to the claims actually supported; backlog items are not facts.
+- Edit the canonical data or `content/`, then run `python scripts/validate_content.py`, `python scripts/build_site.py`, and `python -m unittest discover -s tests`. Never hand-edit the generated page.
+- Separate historical scene participation, current residence, release date, reissue date, documented influences and aesthetic interpretations. Do not identify people or private warehouse addresses by inference. Do not create AI historical imagery or reproduce unknown-rights media.
+- Source pages and direct media URLs are distinct. Record rights, creator, source and verification limits. No C2PA signing infrastructure or claims in v1. Do not commit private photos or employer data.
+- Before editing an existing repo inspect root, branch, status, remotes, instructions and open PRs. Only a new, empty repository may receive one explicitly agreed scaffold bootstrap on the default branch. Thereafter use dedicated branches, explicit path staging, checks, and a draft PR. No direct default-branch edits, broad staging, auto-merge, agent merge, force-push, hard reset, git clean or destructive filesystem operations. Get permission for deletion of >3 tracked files, >100 lines, top-level directories, governance configs or user work; do not delete unrelated files.
+- Never publish without owner approval of visibility, rights, and personal material. Configure default branch protection and relevant CI if supported, and stop at human review. Report unavailable checks rather than bypassing them.
+
+- The optional local photo overlay is in ignored `private/`; `python scripts/build_site.py --with-field-photos` builds an embedded private preview. Do not stage any photo assets, photo manifest or private preview until explicitly approved for public publication. Default build must exclude all private photos. Preserve original upload and keep date/location/identity unknown rather than infer them.
+
+- `content/reading-room.json` is a curated cross-cutting source index; update it via existing source IDs and meaningful annotations. Do not rerun historical `scripts/seed_data.py` over curated canonical data.
+- The Pages workflow uploads only the generated `site/index.html` and the public source index `llms.txt` after review. Keep the parent handoff, `private/` and raw media ZIPs outside the artifact. For approved photos use a separate allowlist and static optimized assets; no blanket rights assumption. Do not make a live URL claim before verifying deployment.

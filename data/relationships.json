@@ -1,0 +1,497 @@
+[
+  {
+    "from_id": "war",
+    "to_id": "low-rider",
+    "type": "created",
+    "explanation": "Band’s 1975 recording and its studio origins.",
+    "sources": [
+      "war-story"
+    ],
+    "status": "documented",
+    "last_verified": "2026-12-28"
+  },
+  {
+    "from_id": "low-rider",
+    "to_id": "lowrider-culture",
+    "type": "associated_with",
+    "explanation": "Song connected to car club culture in the band’s recollection.",
+    "sources": [
+      "war-cruise"
+    ],
+    "status": "documented",
+    "last_verified": "2026-12-28"
+  },
+  {
+    "from_id": "patrick-cowley",
+    "to_id": "menergy",
+    "type": "created",
+    "explanation": "A 1981 dance single.",
+    "sources": [
+      "cowley-archive"
+    ],
+    "status": "documented",
+    "last_verified": "2026-12-28"
+  },
+  {
+    "from_id": "egyptian-lover",
+    "to_id": "everything-she-wants",
+    "type": "created",
+    "explanation": "Electro remake credited by the artist.",
+    "sources": [
+      "egyptian-track"
+    ],
+    "status": "documented",
+    "last_verified": "2026-12-28"
+  },
+  {
+    "from_id": "everything-she-wants",
+    "to_id": "tr808",
+    "type": "used_instrument",
+    "explanation": "Artist describes 808-based live improvisation that inspired the remake.",
+    "sources": [
+      "egyptian-story"
+    ],
+    "status": "documented",
+    "last_verified": "2026-12-28"
+  },
+  {
+    "from_id": "warren-g",
+    "to_id": "regulate",
+    "type": "created",
+    "explanation": "Official recording credit.",
+    "sources": [
+      "regulate-video"
+    ],
+    "status": "documented",
+    "last_verified": "2026-12-28"
+  },
+  {
+    "from_id": "dr-dre",
+    "to_id": "world-class-wreckin-cru",
+    "type": "member_of",
+    "explanation": "Alonzo Williams recounts recruiting Dr. Dre.",
+    "sources": [
+      "wreckin"
+    ],
+    "status": "documented",
+    "last_verified": "2026-12-28"
+  },
+  {
+    "from_id": "sam-robson",
+    "to_id": "beatnonstop",
+    "type": "associated_with",
+    "explanation": "Robson recalls managing the record shop.",
+    "sources": [
+      "pch-jazz"
+    ],
+    "status": "documented",
+    "last_verified": "2026-12-28"
+  },
+  {
+    "from_id": "lance-desardi",
+    "to_id": "beatnonstop",
+    "type": "associated_with",
+    "explanation": "Robson recalls hiring him.",
+    "sources": [
+      "pch-jazz"
+    ],
+    "status": "documented",
+    "last_verified": "2026-12-28"
+  },
+  {
+    "from_id": "jazz-salad",
+    "to_id": "pch",
+    "type": "released_on",
+    "explanation": "The archival edition appears on Pacific Coast House.",
+    "sources": [
+      "pch-jazz"
+    ],
+    "status": "documented",
+    "last_verified": "2026-12-28"
+  },
+  {
+    "from_id": "lance-desardi",
+    "to_id": "jazz-salad",
+    "type": "created",
+    "explanation": "Liner notes describe recording with Jaime G.",
+    "sources": [
+      "pch-jazz"
+    ],
+    "status": "documented",
+    "last_verified": "2026-12-28"
+  },
+  {
+    "from_id": "hank",
+    "to_id": "kopa",
+    "type": "founded_by_artist",
+    "explanation": "The label identifies HANK as its head.",
+    "sources": [
+      "kopa"
+    ],
+    "status": "documented",
+    "last_verified": "2026-12-28"
+  },
+  {
+    "from_id": "hank-people",
+    "to_id": "kopa",
+    "type": "released_on",
+    "explanation": "KPR002, September 2025.",
+    "sources": [
+      "hank-ep"
+    ],
+    "status": "documented",
+    "last_verified": "2026-12-28"
+  },
+  {
+    "from_id": "hippe",
+    "to_id": "hank-people",
+    "type": "remixed",
+    "explanation": "Hipp-E remix of Anakin’s Curse.",
+    "sources": [
+      "hank-ep"
+    ],
+    "status": "documented",
+    "last_verified": "2026-12-28"
+  },
+  {
+    "from_id": "hippe",
+    "to_id": "h-foundation",
+    "type": "member_of",
+    "explanation": "Label identifies his association with H-Foundation.",
+    "sources": [
+      "hippe-ep"
+    ],
+    "status": "documented",
+    "last_verified": "2026-12-28"
+  },
+  {
+    "from_id": "strange-daze",
+    "to_id": "kopa",
+    "type": "released_on",
+    "explanation": "2026 release on Kopa.",
+    "sources": [
+      "hippe-ep"
+    ],
+    "status": "documented",
+    "last_verified": "2026-12-28"
+  },
+  {
+    "from_id": "hank",
+    "to_id": "strange-daze",
+    "type": "remixed",
+    "explanation": "HANK’s Full House Mix.",
+    "sources": [
+      "hippe-ep"
+    ],
+    "status": "documented",
+    "last_verified": "2026-12-28"
+  },
+  {
+    "from_id": "adam-rose",
+    "to_id": "deep-steppe",
+    "type": "founded_by_artist",
+    "explanation": "Rose discusses founding the label.",
+    "sources": [
+      "adam-interview"
+    ],
+    "status": "documented",
+    "last_verified": "2026-12-28"
+  },
+  {
+    "from_id": "adam-rose",
+    "to_id": "yoon",
+    "type": "co_founded",
+    "explanation": "Interview confirms co-founder role.",
+    "sources": [
+      "adam-interview"
+    ],
+    "status": "documented",
+    "last_verified": "2026-12-28"
+  },
+  {
+    "from_id": "adam-rose",
+    "to_id": "glendale-dub",
+    "type": "created",
+    "explanation": "Release credits.",
+    "sources": [
+      "glendale"
+    ],
+    "status": "documented",
+    "last_verified": "2026-12-28"
+  },
+  {
+    "from_id": "krane",
+    "to_id": "glendale-dub",
+    "type": "created",
+    "explanation": "Release credits.",
+    "sources": [
+      "glendale"
+    ],
+    "status": "documented",
+    "last_verified": "2026-12-28"
+  },
+  {
+    "from_id": "miro",
+    "to_id": "glendale-dub",
+    "type": "created",
+    "explanation": "Release credits.",
+    "sources": [
+      "glendale"
+    ],
+    "status": "documented",
+    "last_verified": "2026-12-28"
+  },
+  {
+    "from_id": "glendale-dub",
+    "to_id": "deep-steppe",
+    "type": "released_on",
+    "explanation": "DS004 label release.",
+    "sources": [
+      "glendale"
+    ],
+    "status": "documented",
+    "last_verified": "2026-12-28"
+  },
+  {
+    "from_id": "krane",
+    "to_id": "sunday-sessions",
+    "type": "co_founded",
+    "explanation": "Interview names Krane co-founder and music director.",
+    "sources": [
+      "ssla-feature"
+    ],
+    "status": "documented",
+    "last_verified": "2026-12-28"
+  },
+  {
+    "from_id": "jeremy-groove",
+    "to_id": "kerri-chandler",
+    "type": "influenced_by",
+    "explanation": "Artist explicitly cites Chandler for The Warehouse EP.",
+    "sources": [
+      "jeremy-ep"
+    ],
+    "status": "documented",
+    "last_verified": "2026-12-28"
+  },
+  {
+    "from_id": "jeremy-groove",
+    "to_id": "warehouse-ep",
+    "type": "created",
+    "explanation": "Artist’s Bandcamp catalog.",
+    "sources": [
+      "jeremy-ep"
+    ],
+    "status": "documented",
+    "last_verified": "2026-12-28"
+  },
+  {
+    "from_id": "lubelski",
+    "to_id": "mungo",
+    "type": "member_of",
+    "explanation": "Duo identity documented in event listing.",
+    "sources": [
+      "mungo-members"
+    ],
+    "status": "documented",
+    "last_verified": "2026-12-28"
+  },
+  {
+    "from_id": "wyatt-marshall",
+    "to_id": "mungo",
+    "type": "member_of",
+    "explanation": "Duo identity documented in event listing.",
+    "sources": [
+      "mungo-members"
+    ],
+    "status": "documented",
+    "last_verified": "2026-12-28"
+  },
+  {
+    "from_id": "mungo",
+    "to_id": "marmalade",
+    "type": "organizes",
+    "explanation": "Lubelski describes running the party with Wyatt.",
+    "sources": [
+      "lubelski-interview"
+    ],
+    "status": "documented",
+    "last_verified": "2026-12-28"
+  },
+  {
+    "from_id": "mungo",
+    "to_id": "vamos",
+    "type": "created",
+    "explanation": "Limousine Dream release credits.",
+    "sources": [
+      "mungo-ep"
+    ],
+    "status": "documented",
+    "last_verified": "2026-12-28"
+  },
+  {
+    "from_id": "melt",
+    "to_id": "yoon",
+    "type": "collaborated_with",
+    "explanation": "Joint Halloween event listed for Oct 31, 2026.",
+    "sources": [
+      "melt-yoon"
+    ],
+    "status": "documented",
+    "last_verified": "2026-12-28"
+  },
+  {
+    "from_id": "satoshi-tomiie",
+    "to_id": "melt",
+    "type": "billed_at",
+    "explanation": "Listed live at MELT x YOON; attendance not independently confirmed.",
+    "sources": [
+      "melt-yoon"
+    ],
+    "status": "documented",
+    "last_verified": "2026-12-28"
+  },
+  {
+    "from_id": "sunday-sessions",
+    "to_id": "agora",
+    "type": "associated_with",
+    "explanation": "Documentary describes community connection.",
+    "sources": [
+      "ssla-film"
+    ],
+    "status": "documented",
+    "last_verified": "2026-12-28"
+  },
+  {
+    "from_id": "sunday-sessions",
+    "to_id": "melt",
+    "type": "associated_with",
+    "explanation": "Documentary describes connection with MELT space.",
+    "sources": [
+      "ssla-film"
+    ],
+    "status": "documented",
+    "last_verified": "2026-12-28"
+  },
+  {
+    "from_id": "relics",
+    "to_id": "agora",
+    "type": "billed_at",
+    "explanation": "Exhibition listed at Agora.",
+    "sources": [
+      "relics"
+    ],
+    "status": "documented",
+    "last_verified": "2026-12-28"
+  },
+  {
+    "from_id": "highland-park-sleep",
+    "to_id": "vsm",
+    "type": "recorded_at",
+    "explanation": "Artist credits sessions at the museum.",
+    "sources": [
+      "vsm-record"
+    ],
+    "status": "documented",
+    "last_verified": "2026-12-28"
+  },
+  {
+    "from_id": "halo-varga",
+    "to_id": "h-foundation",
+    "type": "member_of",
+    "explanation": "The duo’s fabric interview identifies Hipp-E and Halo as its members.",
+    "sources": [
+      "h-foundation-fabric"
+    ],
+    "status": "documented",
+    "last_verified": "2026-12-28"
+  },
+  {
+    "from_id": "hippe",
+    "to_id": "wicked",
+    "type": "influenced_by",
+    "explanation": "Hipp-E names members of the Wicked crew among his influences.",
+    "sources": [
+      "h-foundation-fabric"
+    ],
+    "status": "documented",
+    "last_verified": "2026-12-28"
+  },
+  {
+    "from_id": "hippe",
+    "to_id": "doc-martin",
+    "type": "influenced_by",
+    "explanation": "Hipp-E explicitly describes Doc Martin’s influence.",
+    "sources": [
+      "h-foundation-fabric"
+    ],
+    "status": "documented",
+    "last_verified": "2026-12-28"
+  },
+  {
+    "from_id": "adam-rose",
+    "to_id": "halo-varga",
+    "type": "influenced_by",
+    "explanation": "Rose describes Halo’s mentorship and feedback in his own interview.",
+    "sources": [
+      "adam-interview"
+    ],
+    "status": "documented",
+    "last_verified": "2026-12-28"
+  },
+  {
+    "from_id": "hank",
+    "to_id": "siesta-records",
+    "type": "influenced_by",
+    "explanation": "The label notes explicitly cite Siesta as an inspiration for the inaugural HANK EP.",
+    "sources": [
+      "hank-saddle"
+    ],
+    "status": "documented",
+    "last_verified": "2026-12-28"
+  },
+  {
+    "from_id": "sam-robson",
+    "to_id": "coastal-commission",
+    "type": "member_of",
+    "explanation": "Coastal Commission’s remaster notes credit Robson as a writer and member of the historical project.",
+    "sources": [
+      "coastal-rhodes"
+    ],
+    "status": "documented",
+    "last_verified": "2026-12-28"
+  },
+  {
+    "from_id": "deep-la",
+    "to_id": "marques-wyatt",
+    "type": "founded_by_artist",
+    "explanation": "DEEP’s official history names Wyatt as founder.",
+    "sources": [
+      "deep-history"
+    ],
+    "status": "documented",
+    "last_verified": "2026-12-28"
+  },
+  {
+    "from_id": "lucas-moinet",
+    "to_id": "maestropolis-records",
+    "type": "released_on",
+    "explanation": "The label catalog credits Moinet on volumes 4 and 7.",
+    "sources": [
+      "maestropolis"
+    ],
+    "status": "documented",
+    "last_verified": "2026-12-28"
+  },
+  {
+    "from_id": "jeremy-groove",
+    "to_id": "maestropolis-records",
+    "type": "released_on",
+    "explanation": "The label catalog credits Jeremy Groove on volume 6, Better Feelings EP.",
+    "sources": [
+      "maestropolis"
+    ],
+    "status": "documented",
+    "last_verified": "2026-12-28"
+  }
+]
