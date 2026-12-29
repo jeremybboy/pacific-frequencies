@@ -30,6 +30,8 @@ class TestArchive(unittest.TestCase):
  def test_reading_room(self):
   d=load();self.assertGreaterEqual(sum(len(g['items']) for g in d['reading_room']),60)
   d['reading_room'][0]['items'][0]['source_id']='not-a-real-source';self.assertTrue(validate(d))
+  d=load();d['reading_room'][0]['items'][0]['contexts']=['unknown-subject']
+  self.assertTrue(any('known artist, place or archive section' in message for message in validate(d)))
  def test_editorial_story_requires_public_image_and_known_evidence(self):
   data=load()
   data['stories'][0]['image']='ssla-documentary'
@@ -64,6 +66,8 @@ class TestArchive(unittest.TestCase):
      path=urlsplit(image['src'])
      if not path.scheme:
       self.assertTrue((root/path.path).is_file(),image['src'])
+   self.assertIn('listen.html#compare-scenes',pages[EDITORS_LETTER_PAGE].hrefs)
+   self.assertIn('compare-scenes',pages['listen.html'].ids)
    self.assertIn(EDITORS_LETTER_PAGE,pages['index.html'].hrefs)
    data=load()
    photos={photo['id']:photo['file'] for photo in data['public_photos']}
@@ -72,8 +76,6 @@ class TestArchive(unittest.TestCase):
    self.assertEqual([image['src'] for image in pages[EDITORS_LETTER_PAGE].img],expected)
    self.assertIn('story-los-angeles-on-record.html',pages[EDITORS_LETTER_PAGE].hrefs)
    self.assertIn('archive.html',pages['index.html'].hrefs)
-   self.assertIn('listen.html',pages['index.html'].hrefs)
-   self.assertIn('photos.html',pages['index.html'].hrefs)
    gallery_photos=[image.get('src') for image in pages['photos.html'].img]
    self.assertEqual(set(gallery_photos),{'photos/'+photo['file'] for photo in load()['public_photos']})
    self.assertEqual(len(gallery_photos),len(set(gallery_photos)))
@@ -82,7 +84,18 @@ class TestArchive(unittest.TestCase):
    self.assertNotIn('filters',pages['index.html'].ids)
    self.assertIn('Future Music',html['archive.html'])
    self.assertIn('Perfect Circuit',html['archive.html'])
-   self.assertIn('https://torturetheartist.net/2026/08/30/interview-adam-rose/',html['reading-room.html'])
+   sources={source['id']:source['url'] for source in data['sources']}
+   entities={entity['id']:entity for entity in data['entities']}
+   for artist in data['homepage']['artists']:
+    entity=entities[artist['entity']]
+    self.assertIn(sources[entity['profile']['source']],pages['index.html'].hrefs)
+   for entity in entities.values():
+    if entity['type']=='artist':
+     self.assertIn(sources[entity['profile']['source']],pages['archive.html'].hrefs)
+   self.assertTrue({'photos.html','listen.html'}.issubset(pages['archive.html'].hrefs))
+   for group in data['reading_room']:
+    for item in group['items']:
+     self.assertIn(sources[item['source_id']],pages['archive.html'].hrefs)
    self.assertIn('photos/maestropolis-volume-five.webp',html['listen.html'])
    self.assertIn('https://maestropolisrecords.bandcamp.com/album/maestropolis-various-artists-vol-5',html['listen.html'])
    for story in load()['stories']:

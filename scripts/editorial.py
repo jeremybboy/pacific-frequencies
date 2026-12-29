@@ -46,7 +46,17 @@ def article_photos(story, local_photos, image):
     return "".join(image(photo_id, documentary=True) for photo_id in story.get("article_images", primary))
 
 
-def render_front(homepage, stories, local_photos, image):
+def render_artist_profile(entry, sources):
+    profile = entry.get("profile")
+    if not profile:
+        return ""
+    url = escape(sources[profile["source"]]["url"], quote=True)
+    label = escape(profile["platform"])
+    description = escape(f'{entry["name"]} on {profile["platform"]}', quote=True)
+    return f'<a class="artist-profile-link" href="{url}" aria-label="{description}">{label} ↗</a>'
+
+
+def render_front(homepage, stories, entities, sources, local_photos, image):
     cover = stories[0]
     by_id = {story["id"]: story for story in stories}
     cover_override = local_photos.get(("cover", cover["id"]))
@@ -67,12 +77,19 @@ def render_front(homepage, stories, local_photos, image):
             else image(card["photo"], documentary=True)
         )
         target = story_url(by_id[story_id]) if story_id else "archive.html#" + card["entity"]
+        links = []
+        for key in card.get("related", []):
+            name = entities[key]["name"]
+            label = f'{card["category"]} profile' if card["title"] == name else name
+            links.append(f'<a href="archive.html#{key}">{escape(label)}</a>')
+        related = f'<p class="home-related">{" · ".join(links)}</p>' if links else ""
         return f"""
         <article class="home-card">
           {photograph}
           <div class="teaser-copy">
+            <p class="story-label">{escape(card["category"])}</p>
             <h3><a href="{target}">{escape(card["title"])}</a></h3>
-            <p>{escape(card["text"])}</p>
+            <p>{escape(card["text"])}</p>{related}
           </div>
         </article>"""
 
@@ -81,10 +98,10 @@ def render_front(homepage, stories, local_photos, image):
     atmosphere = "".join(image(photo_id, documentary=True) for photo_id in homepage["atmosphere"])
     artists = []
     for artist in homepage["artists"]:
+        entity = artist["entity"]
         name = escape(artist["name"])
-        if entity := artist.get("entity"):
-            name = f'<a href="archive.html#{entity}">{name}</a>'
-        artists.append(f"<li>{name}</li>")
+        profile = render_artist_profile(entities[entity], sources)
+        artists.append(f'<li><a class="artist-name" href="archive.html#{entity}">{name}</a>{profile}</li>')
 
     return f"""
     <section class="cover-story" id="cover">
@@ -92,19 +109,16 @@ def render_front(homepage, stories, local_photos, image):
       <div class="cover-copy">
         <h2><a href="{story_url(cover)}">{escape(cover["title"])}</a></h2>
         <p>{escape(cover["intro"])}</p>
-        <div class="linkrow">
-          <a class="story-action" href="{EDITORS_LETTER_PAGE}">Read the editor’s letter</a>
-          {listening_link}
-        </div>
+        {listening_link}
       </div>
     </section>
     <div id="featured">
       <section class="home-section" id="shops">
-        <h2>Record &amp; music shops</h2>
+        <h2>Shops</h2>
         <div class="home-grid home-grid-shops">{shops}</div>
       </section>
       <section class="home-section" id="events">
-        <h2>Events</h2>
+        <h2>Events &amp; venues</h2>
         <div class="home-grid">{events}</div>
         <div class="home-atmosphere">
           <h3>Daylight to red light</h3>
@@ -134,6 +148,11 @@ def render_contents(sections, entities, stories):
     return f"""
     <section class="issue-contents" aria-labelledby="issue-contents">
       <h1 id="issue-contents">Explore the archive</h1>
+      <nav class="archive-destinations" aria-label="Archive collections">
+        <a href="photos.html">Photo archive</a>
+        <a href="listen.html">Listening guides</a>
+        <a href="#archive">Source directory</a>
+      </nav>
       <ul>{"".join(items)}</ul>
     </section>"""
 
@@ -234,7 +253,10 @@ def render_editors_letter(letter, sources, image, opening_story):
         {prose}
       </div>
       <footer class="letter-footer">
-        <a class="story-action" href="{story_url(opening_story)}">Continue with the LA listening guide ↗</a>
+        <div class="linkrow">
+          <a class="story-action" href="listen.html#compare-scenes">Compare house scenes</a>
+          <a class="story-action" href="{story_url(opening_story)}">Continue with the LA listening guide ↗</a>
+        </div>
         <details>
           <summary>Records and references</summary>
           <ul>{references}</ul>

@@ -2,6 +2,109 @@
   "title": "From LA Machine Funk to West Coast House",
   "subtitle": "Nine records, four decades of recordings, and a living underground.",
   "intro": "A listening route through different Californian communities and their international connections. This is an editorial comparison, not a proven single line of descent. Start with the groove, then follow what artists and labels actually document.",
+  "comparison": {
+    "title": "Compare house scenes",
+    "intro": "Listen for swing, repetition and space across these records. Each selection is a starting point in a much wider scene.",
+    "rows": [
+      {
+        "place": "New York / New Jersey",
+        "style": "US garage, soulful house and deep house",
+        "cue": "Hear how India’s vocal phrases sit against the steady pulse.",
+        "records": [
+          {
+            "artist": "Masters At Work feat. India",
+            "title": "To Be in Love",
+            "source": "maw-to-be-in-love"
+          }
+        ]
+      },
+      {
+        "place": "France",
+        "style": "French Touch and jazz-inflected house",
+        "cue": "Compare the movement of Stardust’s filtered disco loop with how the jazz parts move over the beat on Boulevard.",
+        "records": [
+          {
+            "artist": "Stardust",
+            "title": "Music Sounds Better With You",
+            "source": "stardust-listen"
+          },
+          {
+            "artist": "St Germain",
+            "title": "Boulevard",
+            "source": "st-germain-boulevard"
+          }
+        ]
+      },
+      {
+        "place": "Italy",
+        "style": "Italo disco and Italian deep house",
+        "cue": "Start with the sequenced synth figure on Dirty Talk. Then listen to the space around the chords on Alone.",
+        "records": [
+          {
+            "artist": "Klein & M.B.O.",
+            "title": "Dirty Talk",
+            "source": "klein-mbo-dejavu"
+          },
+          {
+            "artist": "Don Carlos",
+            "title": "Alone",
+            "source": "don-carlos-alone"
+          }
+        ]
+      },
+      {
+        "place": "Germany",
+        "style": "Dub techno and microhouse",
+        "cue": "Follow the echoes and small shifts in Quadrant Dub, then listen for the short phrases that recur on Beau Mot Plage.",
+        "records": [
+          {
+            "artist": "Basic Channel",
+            "title": "Quadrant Dub",
+            "source": "basic-channel-quadrant-dub"
+          },
+          {
+            "artist": "Isolée",
+            "title": "Beau Mot Plage",
+            "source": "isolee-beau-mot-plage"
+          }
+        ]
+      },
+      {
+        "place": "London / UK",
+        "style": "UK garage and underground tech house",
+        "cue": "Compare the two-step rhythm on Destiny with the steadier pulse on Gobstopper.",
+        "records": [
+          {
+            "artist": "Dem 2",
+            "title": "Destiny",
+            "source": "dem-2-destiny"
+          },
+          {
+            "artist": "Housey Doingz",
+            "title": "Gobstopper",
+            "source": "housey-doingz-gobstopper"
+          }
+        ]
+      },
+      {
+        "place": "Los Angeles / San Diego",
+        "style": "Dub-influenced deep house and tech house",
+        "cue": "Listen for the space around the bass. Hipp-E is on both picks, as part of H-Foundation and as HANK’s remixer.",
+        "records": [
+          {
+            "artist": "H-Foundation",
+            "title": "Hear Dis Sound",
+            "source": "h-foundation-hear-dis-sound"
+          },
+          {
+            "artist": "HANK",
+            "title": "Anakin’s Curse (Hipp-E Remix)",
+            "source": "hank-anakins-curse-hipp-e"
+          }
+        ]
+      }
+    ]
+  },
   "featured_release": {"title":"Maestropolis Various Artists Vol. 5","note":"The 2023 pressing spotted in Agora’s imports. Start with Aline Umber’s “Qu’un Jour Ca Dure”.","source":"maestropolis-vol-5","photo":"maestropolis-volume-five"},
   "steps": [
     {"id":"low-rider","lens":"Funk in motion","note":"Hear how a recurring rhythmic idea can make a track feel like cruising. The band traces its origin to a jam."},

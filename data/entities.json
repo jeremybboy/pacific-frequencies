@@ -10,12 +10,17 @@
     "aliases": [],
     "sources": [
       "war-story",
-      "war-cruise"
+      "war-cruise",
+      "war-spotify"
     ],
     "links": [],
     "media": [],
     "status": "source_checked",
-    "last_verified": "2026-12-28"
+    "last_verified": "2026-12-29",
+    "profile": {
+      "source": "war-spotify",
+      "platform": "Spotify"
+    }
   },
   {
     "id": "low-rider",
@@ -76,7 +81,11 @@
     "links": [],
     "media": [],
     "status": "source_checked",
-    "last_verified": "2026-12-28"
+    "last_verified": "2026-12-29",
+    "profile": {
+      "source": "cowley-archive",
+      "platform": "Dark Entries"
+    }
   },
   {
     "id": "menergy",
@@ -118,7 +127,11 @@
     "links": [],
     "media": [],
     "status": "source_checked",
-    "last_verified": "2026-12-28"
+    "last_verified": "2026-12-29",
+    "profile": {
+      "source": "egyptian-track",
+      "platform": "Bandcamp"
+    }
   },
   {
     "id": "everything-she-wants",
@@ -174,12 +187,17 @@
     "summary": "His 1994 Regulate era is a central entry point into G-funk’s representation of Southern California life.",
     "aliases": [],
     "sources": [
-      "gfunk"
+      "gfunk",
+      "regulate-video"
     ],
     "links": [],
     "media": [],
     "status": "source_checked",
-    "last_verified": "2026-12-28"
+    "last_verified": "2026-12-29",
+    "profile": {
+      "source": "regulate-video",
+      "platform": "YouTube"
+    }
   },
   {
     "id": "regulate",
@@ -213,12 +231,17 @@
     "summary": "Alonzo Williams describes bringing Dr. Dre and DJ Yella into a group that combined drum machines, funk and rap.",
     "aliases": [],
     "sources": [
-      "wreckin"
+      "wreckin",
+      "world-class-wreckin-cru-apple"
     ],
     "links": [],
     "media": [],
     "status": "source_checked",
-    "last_verified": "2026-12-28"
+    "last_verified": "2026-12-29",
+    "profile": {
+      "source": "world-class-wreckin-cru-apple",
+      "platform": "Apple Music"
+    }
   },
   {
     "id": "dr-dre",
@@ -231,12 +254,17 @@
     "aliases": [],
     "sources": [
       "wreckin",
-      "gfunk"
+      "gfunk",
+      "dr-dre-catalog"
     ],
     "links": [],
     "media": [],
     "status": "source_checked",
-    "last_verified": "2026-12-28"
+    "last_verified": "2026-12-29",
+    "profile": {
+      "source": "dr-dre-catalog",
+      "platform": "Official site"
+    }
   },
   {
     "id": "pch",
@@ -260,21 +288,31 @@
   },
   {
     "id": "sam-robson",
-    "name": "Sam Robson",
+    "name": "Big Sam",
     "type": "artist",
     "section": "people",
-    "region": "Los Angeles historical connection",
-    "era": "Around 1999",
-    "summary": "Robson recalls managing Beatnonstop, hiring Lance DeSardi and JT Donaldson, and nurturing a producer community. Further biography and alias resolution remain research tasks.",
-    "aliases": [],
+    "region": "Los Angeles",
+    "era": "Late 1990s onward",
+    "summary": "Sam Robson, who plays as Big Sam and has worked as Sam XL, founded Pacific Coast House. His Jazz Salad liner notes recall how the producers around the Beatnonstop record shop shared gear and played works in progress for each other.",
+    "aliases": [
+      "Sam Robson",
+      "Sam XL"
+    ],
     "sources": [
       "pch-jazz",
-      "coastal-rhodes"
+      "coastal-rhodes",
+      "pch-endless-summer",
+      "big-sam-troi"
     ],
     "links": [],
     "media": [],
     "status": "source_checked",
-    "last_verified": "2026-12-28"
+    "last_verified": "2026-12-29",
+    "profile": {
+      "source": "big-sam-troi",
+      "platform": "YouTube"
+    },
+    "field_note": "I follow Big Sam through Pacific Coast House and through events like the one that brought him and Luke onto the same bill."
   },
   {
     "id": "beatnonstop",
@@ -303,12 +341,17 @@
     "summary": "Robson places DeSardi and JT Donaldson in the Beatnonstop circle, after time spent in Chicago. This is historical participation, not current LA residency.",
     "aliases": [],
     "sources": [
-      "pch-jazz"
+      "pch-jazz",
+      "lance-desardi-bandcamp"
     ],
     "links": [],
     "media": [],
     "status": "source_checked",
-    "last_verified": "2026-12-28"
+    "last_verified": "2026-12-29",
+    "profile": {
+      "source": "lance-desardi-bandcamp",
+      "platform": "Bandcamp"
+    }
   },
   {
     "id": "jazz-salad",
@@ -338,18 +381,25 @@
     "section": "people",
     "region": "Los Angeles",
     "era": "2025–2026",
-    "summary": "Kopa’s catalog identifies HANK as its label head. His People Passing By EP includes a Hipp-E remix, a concrete cross-generation connection.",
+    "summary": "Los Angeles DJ, producer and head of Kopa Records. Hipp-E remixed Anakin’s Curse for HANK’s The People Passing By EP.",
     "aliases": [],
     "sources": [
       "kopa",
       "hank-ep",
       "hippe-ep",
-      "hank-saddle"
+      "hank-saddle",
+      "hank-meanwhile",
+      "ssla-dec27"
     ],
     "links": [],
     "media": [],
     "status": "source_checked",
-    "last_verified": "2026-12-28"
+    "last_verified": "2026-12-29",
+    "profile": {
+      "source": "hank-ep",
+      "platform": "Bandcamp"
+    },
+    "field_note": "HANK’s records are one of my starting points for listening to LA house today. I like the swing on The People Passing By EP."
   },
   {
     "id": "kopa",
@@ -389,7 +439,11 @@
     "links": [],
     "media": [],
     "status": "source_checked",
-    "last_verified": "2026-12-28"
+    "last_verified": "2026-12-29",
+    "profile": {
+      "source": "hippe-ep",
+      "platform": "Bandcamp"
+    }
   },
   {
     "id": "h-foundation",
@@ -403,12 +457,17 @@
     "sources": [
       "hippe-ep",
       "h-foundation-fabric",
-      "siesta-official"
+      "siesta-official",
+      "h-foundation-hear-dis-sound"
     ],
     "links": [],
     "media": [],
     "status": "source_checked",
-    "last_verified": "2026-12-28"
+    "last_verified": "2026-12-29",
+    "profile": {
+      "source": "h-foundation-hear-dis-sound",
+      "platform": "Beatport"
+    }
   },
   {
     "id": "hank-people",
@@ -459,7 +518,7 @@
     "section": "people",
     "region": "Los Angeles",
     "era": "2026 interview",
-    "summary": "Rose describes Deep Steppe as a home for music beyond rigid subgenres and YOON as community building. His interview discusses surf, punk, psychedelia and the influence of Halo.",
+    "summary": "DJ, producer and founder of Deep Steppe. Rose discusses surf, punk, psychedelia and Halo’s mentorship in his interview, along with the community he wanted to build through YOON.",
     "aliases": [],
     "sources": [
       "adam-interview",
@@ -468,7 +527,11 @@
     "links": [],
     "media": [],
     "status": "source_checked",
-    "last_verified": "2026-12-28"
+    "last_verified": "2026-12-29",
+    "profile": {
+      "source": "glendale",
+      "platform": "Bandcamp"
+    }
   },
   {
     "id": "deep-steppe",
@@ -521,12 +584,17 @@
     "sources": [
       "ssla-feature",
       "glendale",
-      "ssla"
+      "ssla",
+      "krane-ra-profile"
     ],
     "links": [],
     "media": [],
     "status": "source_checked",
-    "last_verified": "2026-12-28"
+    "last_verified": "2026-12-29",
+    "profile": {
+      "source": "krane-ra-profile",
+      "platform": "Resident Advisor"
+    }
   },
   {
     "id": "miro",
@@ -539,12 +607,17 @@
     "aliases": [],
     "sources": [
       "glendale",
-      "ssla"
+      "ssla",
+      "miro-ssla-set"
     ],
     "links": [],
     "media": [],
     "status": "source_checked",
-    "last_verified": "2026-12-28"
+    "last_verified": "2026-12-29",
+    "profile": {
+      "source": "miro-ssla-set",
+      "platform": "YouTube"
+    }
   },
   {
     "id": "glendale-dub",
@@ -574,16 +647,25 @@
     "section": "people",
     "region": "Corona, California (artist’s catalog)",
     "era": "2023 release",
-    "summary": "The artist explicitly names Kerri Chandler as a major inspiration for The Warehouse EP. Corona is Inland Empire, not Los Angeles proper.",
+    "summary": "The Warehouse EP names Kerri Chandler as an influence. Maestropolis Records released his Better Feelings EP in 2024.",
     "aliases": [],
     "sources": [
       "jeremy-ep",
-      "maestropolis"
+      "maestropolis",
+      "jeremy-better-feelings",
+      "jeremy-groove-bandcamp"
     ],
-    "links": [],
+    "links": [
+      "jeremy-better-feelings"
+    ],
     "media": [],
     "status": "source_checked",
-    "last_verified": "2026-12-28"
+    "last_verified": "2026-12-29",
+    "profile": {
+      "source": "jeremy-groove-bandcamp",
+      "platform": "Bandcamp"
+    },
+    "field_note": "I hear some UK garage in Jeremy’s music. His Maestropolis release connects back to the Paris scene I knew through Keraw."
   },
   {
     "id": "kerri-chandler",
@@ -595,12 +677,17 @@
     "summary": "A named influence on Jeremy Groove’s Warehouse EP; included as an external connection, not a Californian artist.",
     "aliases": [],
     "sources": [
-      "jeremy-ep"
+      "jeremy-ep",
+      "kerri-chandler-catalog"
     ],
     "links": [],
     "media": [],
     "status": "source_checked",
-    "last_verified": "2026-12-28"
+    "last_verified": "2026-12-29",
+    "profile": {
+      "source": "kerri-chandler-catalog",
+      "platform": "Official site"
+    }
   },
   {
     "id": "warehouse-ep",
@@ -640,25 +727,36 @@
     "links": [],
     "media": [],
     "status": "source_checked",
-    "last_verified": "2026-12-28"
+    "last_verified": "2026-12-29",
+    "profile": {
+      "source": "mungo-ep",
+      "platform": "Bandcamp"
+    },
+    "field_note": "Vamos A La Beach is the record I’d start with. It’s one of the releases that made me pay closer attention to the duo."
   },
   {
     "id": "lubelski",
     "name": "Lubelski",
     "type": "artist",
     "section": "people",
-    "region": "LA scene",
+    "region": "Los Angeles scene / New York (artist catalog)",
     "era": "2025–2026",
-    "summary": "One half of Mungo Sound Machine; his interview describes the duo’s party series.",
+    "summary": "Producer, DJ and one half of Mungo Sound Machine with Wyatt Marshall. He has longstanding ties to LA through Marmalade Jams and currently lists New York on his artist catalog.",
     "aliases": [],
     "sources": [
       "mungo-members",
-      "lubelski-interview"
+      "lubelski-interview",
+      "lubelski-bandcamp"
     ],
     "links": [],
     "media": [],
     "status": "source_checked",
-    "last_verified": "2026-12-28"
+    "last_verified": "2026-12-29",
+    "profile": {
+      "source": "lubelski-bandcamp",
+      "platform": "Bandcamp"
+    },
+    "field_note": "Lubelski put Agora on my radar. I hear a psychedelic side to his house records, and his work with Wyatt Marshall led me into Mungo Sound Machine."
   },
   {
     "id": "wyatt-marshall",
@@ -666,17 +764,22 @@
     "type": "artist",
     "section": "people",
     "region": "LA scene",
-    "era": "2025–2026",
-    "summary": "One half of Mungo Sound Machine, as identified by a promoter listing and Lubelski’s interview.",
+    "era": "2019 solo EP and 2025–2026 duo releases",
+    "summary": "DJ and producer who released This & That EP on Gruuv in 2019 and records with Lubelski as Mungo Sound Machine.",
     "aliases": [],
     "sources": [
       "mungo-members",
-      "lubelski-interview"
+      "lubelski-interview",
+      "wyatt-marshall-bandcamp"
     ],
     "links": [],
     "media": [],
     "status": "source_checked",
-    "last_verified": "2026-12-28"
+    "last_verified": "2026-12-29",
+    "profile": {
+      "source": "wyatt-marshall-bandcamp",
+      "platform": "Bandcamp"
+    }
   },
   {
     "id": "marmalade",
@@ -772,12 +875,17 @@
     "summary": "Listed for a live appearance at MELT x YOON. The listing establishes the billing, not independent confirmation that the performance occurred.",
     "aliases": [],
     "sources": [
-      "melt-yoon"
+      "melt-yoon",
+      "satoshi-tomiie-bandcamp"
     ],
     "links": [],
     "media": [],
     "status": "source_checked",
-    "last_verified": "2026-12-28"
+    "last_verified": "2026-12-29",
+    "profile": {
+      "source": "satoshi-tomiie-bandcamp",
+      "platform": "Bandcamp"
+    }
   },
   {
     "id": "sunday-sessions",
@@ -929,7 +1037,11 @@
     "links": [],
     "media": [],
     "status": "source_checked",
-    "last_verified": "2026-12-28"
+    "last_verified": "2026-12-29",
+    "profile": {
+      "source": "vsm-record",
+      "platform": "Bandcamp"
+    }
   },
   {
     "id": "big-city",
@@ -1020,7 +1132,8 @@
     "sources": [
       "doc-powertools",
       "doc-innate",
-      "doc-musictech"
+      "doc-musictech",
+      "doc-martin-bandcamp"
     ],
     "links": [
       "doc-powertools",
@@ -1028,7 +1141,11 @@
     ],
     "media": [],
     "status": "source_checked",
-    "last_verified": "2026-12-28"
+    "last_verified": "2026-12-29",
+    "profile": {
+      "source": "doc-martin-bandcamp",
+      "platform": "Bandcamp"
+    }
   },
   {
     "id": "halo-varga",
@@ -1041,14 +1158,19 @@
     "aliases": [],
     "sources": [
       "h-foundation-fabric",
-      "adam-interview"
+      "adam-interview",
+      "halo-varga-bandcamp"
     ],
     "links": [
       "h-foundation-fabric"
     ],
     "media": [],
     "status": "source_checked",
-    "last_verified": "2026-12-28"
+    "last_verified": "2026-12-29",
+    "profile": {
+      "source": "halo-varga-bandcamp",
+      "platform": "Bandcamp"
+    }
   },
   {
     "id": "wicked",
@@ -1108,7 +1230,11 @@
     ],
     "media": [],
     "status": "source_checked",
-    "last_verified": "2026-12-28"
+    "last_verified": "2026-12-29",
+    "profile": {
+      "source": "coastal-rhodes",
+      "platform": "Bandcamp"
+    }
   },
   {
     "id": "marques-wyatt",
@@ -1121,14 +1247,19 @@
     "aliases": [],
     "sources": [
       "marques-bio",
-      "deep-history"
+      "deep-history",
+      "marques-wyatt-bandcamp"
     ],
     "links": [
       "marques-bio"
     ],
     "media": [],
     "status": "source_checked",
-    "last_verified": "2026-12-28"
+    "last_verified": "2026-12-29",
+    "profile": {
+      "source": "marques-wyatt-bandcamp",
+      "platform": "Bandcamp"
+    }
   },
   {
     "id": "deep-la",
@@ -1164,14 +1295,19 @@
     ],
     "sources": [
       "dam-funk-lecture",
-      "dam-funk-video"
+      "dam-funk-video",
+      "dam-funk-stones-throw"
     ],
     "links": [
       "dam-funk-video"
     ],
     "media": [],
     "status": "source_checked",
-    "last_verified": "2026-12-28"
+    "last_verified": "2026-12-29",
+    "profile": {
+      "source": "dam-funk-stones-throw",
+      "platform": "Stones Throw"
+    }
   },
   {
     "id": "dublab",
@@ -1244,14 +1380,19 @@
     "summary": "Artist credited on Maestropolis volumes 4 and 7. The label catalog is evidence of the release relationship, not of current residency or specific LA events.",
     "aliases": [],
     "sources": [
-      "maestropolis"
+      "maestropolis",
+      "maestropolis-be-there-for-you"
     ],
     "links": [
       "maestropolis"
     ],
     "media": [],
     "status": "source_checked",
-    "last_verified": "2026-12-28"
+    "last_verified": "2026-12-29",
+    "profile": {
+      "source": "maestropolis-be-there-for-you",
+      "platform": "Bandcamp"
+    }
   },
   {
     "id": "thatchers-wine",
@@ -1292,5 +1433,764 @@
     "media": [],
     "status": "source_checked",
     "last_verified": "2026-12-28"
+  },
+  {
+    "id": "luke",
+    "name": "Luke",
+    "type": "artist",
+    "section": "people",
+    "region": "Los Angeles",
+    "era": "2024–2026",
+    "summary": "Los Angeles DJ Luke Johnson helps run Agora Records and curates its vinyl selection. He talks about sourcing records and the shop’s relationship with MELT in the Tanzform interview. Sunday Sessions billed him under the bridge in December 2026.",
+    "aliases": [
+      "Luke Johnson",
+      "LUKE (3)"
+    ],
+    "sources": [
+      "agora-opening-ra",
+      "agora-interview",
+      "ssla-dec27",
+      "pch-endless-summer",
+      "luke-ra-profile"
+    ],
+    "links": [],
+    "media": [],
+    "status": "source_checked",
+    "last_verified": "2026-12-29",
+    "profile": {
+      "source": "luke-ra-profile",
+      "platform": "Resident Advisor"
+    },
+    "field_note": "Luke is one of the DJs I pay closest attention to in LA. I know his work through Agora and the artistic direction he brings to MELT."
+  },
+  {
+    "id": "under-the-bridge",
+    "name": "Under the Bridge",
+    "type": "venue",
+    "section": "scenes",
+    "region": "Los Angeles",
+    "era": "2026 listings and field notes",
+    "summary": "The name used by Sunday Sessions for its December 2026 open-air party with HANK, Luke, Krane and Miro. That listing paired vinyl sets with a record fair. The field photographs also document other gatherings under the bridge.",
+    "aliases": [
+      "The Bridge"
+    ],
+    "sources": [
+      "ssla-dec27"
+    ],
+    "links": [],
+    "media": [],
+    "status": "source_checked",
+    "last_verified": "2026-12-29"
+  },
+  {
+    "id": "la-warehouse-parties",
+    "name": "LA warehouse parties",
+    "type": "musical tradition",
+    "section": "scenes",
+    "region": "Los Angeles and Southern California",
+    "era": "Late 1980s onward",
+    "summary": "Historical reporting, flyers and photographs trace warehouse raves and the crews who made venues for them. The archive extends from early parties to different generations of DIY nightlife.",
+    "aliases": [
+      "warehouse rave",
+      "warehouse scene"
+    ],
+    "sources": [
+      "ra-la-clubbing",
+      "warehouse-history",
+      "rave-flyers",
+      "rave-photography"
+    ],
+    "links": [],
+    "media": [],
+    "status": "source_checked",
+    "last_verified": "2026-12-29"
+  },
+  {
+    "id": "la-nightlife-communities",
+    "name": "Queer and diasporic nightlife in LA",
+    "type": "musical tradition",
+    "section": "scenes",
+    "region": "Los Angeles",
+    "era": "Historical and contemporary reporting",
+    "summary": "Reporting on Mustache Mondays, queer Latinx parties and Afro-diasporic club sounds offers several routes into the people and spaces that have shaped LA nightlife.",
+    "aliases": [
+      "Mustache Mondays",
+      "queer nightlife"
+    ],
+    "sources": [
+      "mustache-artbound",
+      "latinx-nightlife",
+      "afrodiasporic-ra"
+    ],
+    "links": [],
+    "media": [],
+    "status": "source_checked",
+    "last_verified": "2026-12-29"
+  },
+  {
+    "id": "hood-rave-la",
+    "name": "Hood Rave",
+    "type": "collective",
+    "section": "scenes",
+    "region": "Los Angeles",
+    "era": "2022 profile",
+    "summary": "The Los Angeles Times documents Hood Rave as a Black queer underground party and speaks with DJ BAE BAE about the space and the community it serves.",
+    "aliases": [
+      "BAE BAE"
+    ],
+    "sources": [
+      "hood-rave"
+    ],
+    "links": [],
+    "media": [],
+    "status": "source_checked",
+    "last_verified": "2026-12-29"
+  },
+  {
+    "id": "mochakk-venice-skatepark",
+    "name": "Mochakk at Venice Skatepark",
+    "type": "event",
+    "section": "scenes",
+    "region": "Venice, Los Angeles",
+    "era": "May 2025",
+    "summary": "The Tricks & Tracks pop-up brought DJing and skateboarding together at Venice Skatepark. A photograph from the author’s archive documents the public setting.",
+    "aliases": [
+      "Tricks & Tracks"
+    ],
+    "sources": [
+      "mochakk-venice",
+      "mochakk-recap"
+    ],
+    "links": [],
+    "media": [],
+    "status": "source_checked",
+    "last_verified": "2026-12-29"
+  },
+  {
+    "id": "la-record-fairs",
+    "name": "Los Angeles record fairs",
+    "type": "event",
+    "section": "scenes",
+    "region": "Los Angeles",
+    "era": "Contemporary field notes",
+    "summary": "Record fairs bring local sellers, collectors and DJs into the same space. The guide lists a range of LA fairs, alongside the project’s field photographs of Downtown LA digging.",
+    "aliases": [
+      "vinyl fairs",
+      "record markets"
+    ],
+    "sources": [
+      "record-fairs"
+    ],
+    "links": [],
+    "media": [],
+    "status": "source_checked",
+    "last_verified": "2026-12-29"
+  },
+  {
+    "id": "juliet-mendoza",
+    "name": "Juliet Mendoza",
+    "type": "artist",
+    "section": "people",
+    "region": "Los Angeles",
+    "era": "2025 KCRW mix and Nu Groove release",
+    "summary": "House dancer, DJ and producer from Los Angeles. KCRW traces her move from the dance floor to DJing and introduces her Nu Groove debut, JuJu Love.",
+    "aliases": [],
+    "sources": [
+      "juliet-kcrw",
+      "juliet-spotify"
+    ],
+    "links": [],
+    "media": [],
+    "status": "source_checked",
+    "last_verified": "2026-12-29",
+    "profile": {
+      "source": "juliet-spotify",
+      "platform": "Spotify"
+    },
+    "field_note": "Juliet is one of the artists I look to when I think about the connection between house dance and soulful house in LA."
+  },
+  {
+    "id": "justjoe",
+    "name": "JustJoe",
+    "type": "artist",
+    "section": "people",
+    "region": "Los Angeles",
+    "era": "2025 DJ session and 2026 releases",
+    "summary": "Los Angeles DJ and producer. AM.RADIO published one of his minimal house sets, and Slacker 85 credits him alongside Kaveh on Freak.",
+    "aliases": [
+      "Just Joe"
+    ],
+    "sources": [
+      "justjoe-am-radio",
+      "kaveh-justjoe-freak",
+      "justjoe-beatport"
+    ],
+    "links": [
+      "kaveh-justjoe-freak"
+    ],
+    "media": [],
+    "status": "source_checked",
+    "last_verified": "2026-12-29",
+    "profile": {
+      "source": "justjoe-beatport",
+      "platform": "Beatport"
+    },
+    "field_note": "JustJoe started Wearabouts LA. I played at one of his nights at Bar Franca."
+  },
+  {
+    "id": "hazy",
+    "name": "Hazy",
+    "type": "artist",
+    "section": "people",
+    "region": "Los Angeles",
+    "era": "2025 Chapter One and Park Day listings",
+    "summary": "Los Angeles DJ associated with Chapter One Records and Park Day. He played the shop’s reopening with H.U.D.L, and both are named on the public Park Day listing.",
+    "aliases": [
+      "Hazy Trips",
+      "hazytripz"
+    ],
+    "sources": [
+      "chapter-one-ra",
+      "park-day-ra",
+      "hazy-ra",
+      "hazy-chapter-one-photo-credit"
+    ],
+    "links": [],
+    "media": [],
+    "status": "source_checked",
+    "last_verified": "2026-12-29",
+    "profile": {
+      "source": "hazy-ra",
+      "platform": "Resident Advisor"
+    },
+    "field_note": "Hazy’s work at Chapter One and with Park Day is a good example of how a record shop and an outdoor vinyl session can be part of the same scene."
+  },
+  {
+    "id": "max-coletto",
+    "name": "Max Coletto",
+    "type": "artist",
+    "section": "people",
+    "region": "Southern California",
+    "era": "Recent releases and Chapter One’s reopening",
+    "summary": "DJ and producer with roots in Chicago who lists Los Angeles on Bandcamp. He played Chapter One Records’ reopening.",
+    "aliases": [],
+    "sources": [
+      "max-coletto-interview",
+      "max-coletto-bandcamp",
+      "chapter-one-ra"
+    ],
+    "links": [],
+    "media": [],
+    "status": "source_checked",
+    "last_verified": "2026-12-29",
+    "profile": {
+      "source": "max-coletto-bandcamp",
+      "platform": "Bandcamp"
+    }
+  },
+  {
+    "id": "hudl",
+    "name": "H.U.D.L",
+    "type": "artist",
+    "section": "people",
+    "region": "Los Angeles",
+    "era": "2025 Chapter One and Park Day listings",
+    "summary": "Los Angeles DJ listed with Hazy at Chapter One’s reopening and alongside Hazy as a contact on the public Park Day listing.",
+    "aliases": [
+      "Hudl",
+      "HUdL"
+    ],
+    "sources": [
+      "hudl-ra",
+      "chapter-one-ra",
+      "park-day-ra"
+    ],
+    "links": [],
+    "media": [],
+    "status": "source_checked",
+    "last_verified": "2026-12-29",
+    "profile": {
+      "source": "hudl-ra",
+      "platform": "Resident Advisor"
+    },
+    "field_note": "I’m interested in H.U.D.L’s work with sound-system setups in LA, as well as his DJ sets."
+  },
+  {
+    "id": "harold-al-souk",
+    "name": "Harold Al Souk",
+    "type": "artist",
+    "section": "people",
+    "region": "Paris / Los Angeles",
+    "era": "Artist catalog and Pacific Frequencies field notes",
+    "summary": "DJ and producer from Paris. His catalog describes a mix of house, disco and traditional sounds. He writes Pacific Frequencies from Los Angeles.",
+    "aliases": [
+      "SoukSounds"
+    ],
+    "sources": [
+      "harold-bandcamp"
+    ],
+    "links": [],
+    "media": [],
+    "status": "source_checked",
+    "last_verified": "2026-12-29",
+    "profile": {
+      "source": "harold-bandcamp",
+      "platform": "Bandcamp"
+    }
+  },
+  {
+    "id": "neeko",
+    "name": "nee.ko",
+    "type": "artist",
+    "section": "people",
+    "region": "Brazil / Los Angeles scene",
+    "era": "2024 MELT broadcast and later Los Angeles bills",
+    "summary": "Brazilian-born vinyl DJ Nicolas Pera plays as nee.ko and helped launch Agora Records. He recorded a set for themuddshow with MELT and played an all-vinyl night at The Airliner with Jonny Sum.",
+    "aliases": [
+      "Nee Ko",
+      "Nicolas Pera"
+    ],
+    "sources": [
+      "neeko-ra",
+      "neeko-melt-set",
+      "neeko-jonny-airliner",
+      "neeko-nicolas-pera",
+      "agora-opening-ra"
+    ],
+    "links": [],
+    "media": [],
+    "status": "source_checked",
+    "last_verified": "2026-12-29",
+    "profile": {
+      "source": "neeko-melt-set",
+      "platform": "YouTube"
+    },
+    "field_note": "I associate nee.ko with the early MELT parties. His work is part of how I came to know that side of LA."
+  },
+  {
+    "id": "artur",
+    "name": "artur",
+    "type": "artist",
+    "section": "people",
+    "region": "Los Angeles",
+    "era": "2024 Public Square billing",
+    "summary": "Los Angeles DJ and producer billed with Gee.nu by Public Square. The promoter describes sets that move between desert parties, warehouses and clubs.",
+    "aliases": [
+      "Artur (US)"
+    ],
+    "sources": [
+      "artur-ra",
+      "artur-geenu-public-square"
+    ],
+    "links": [],
+    "media": [],
+    "status": "source_checked",
+    "last_verified": "2026-12-29",
+    "profile": {
+      "source": "artur-ra",
+      "platform": "Resident Advisor"
+    },
+    "field_note": "Artur is one of the local artists I keep seeing on bills as I follow LA house."
+  },
+  {
+    "id": "lanky",
+    "name": "Lanky",
+    "type": "artist",
+    "section": "people",
+    "region": "Los Angeles scene",
+    "era": "2026 releases and Sunday Brunch",
+    "summary": "Los Angeles DJ and producer who co-founded Sunday Brunch, a label, party and guest mix series. He releases as Lanky and uses @itsfriendlydave_ on Instagram.",
+    "aliases": [
+      "@itsfriendlydave_"
+    ],
+    "sources": [
+      "lanky-links",
+      "lanky-ftwnh",
+      "lanky-simmer",
+      "sunday-brunch-pace",
+      "lanky-instagram"
+    ],
+    "links": [
+      "lanky-simmer",
+      "lanky-instagram"
+    ],
+    "media": [],
+    "status": "source_checked",
+    "last_verified": "2026-12-29",
+    "profile": {
+      "source": "lanky-links",
+      "platform": "Linktree"
+    }
+  },
+  {
+    "id": "enzo-muro",
+    "name": "Enzo Muro",
+    "type": "artist",
+    "section": "people",
+    "region": "Los Angeles scene",
+    "era": "2026 Electronic Groove mix",
+    "summary": "Artist with Los Angeles listings and a published session for Electronic Groove’s EG MINML series.",
+    "aliases": [],
+    "sources": [
+      "enzo-eg-mix",
+      "enzo-ra"
+    ],
+    "links": [],
+    "media": [],
+    "status": "source_checked",
+    "last_verified": "2026-12-29",
+    "profile": {
+      "source": "enzo-eg-mix",
+      "platform": "Electronic Groove"
+    }
+  },
+  {
+    "id": "sky-rivers",
+    "name": "Sky Rivers",
+    "type": "artist",
+    "section": "people",
+    "region": "Los Angeles",
+    "era": "2024 Sunday Sessions set",
+    "summary": "Los Angeles vinyl DJ. Sunday Sessions published one of his sets, and he has also played for MELT.",
+    "aliases": [
+      "Ski Rivers"
+    ],
+    "sources": [
+      "sky-rivers-ra",
+      "sky-rivers-ssla"
+    ],
+    "links": [],
+    "media": [],
+    "status": "source_checked",
+    "last_verified": "2026-12-29",
+    "profile": {
+      "source": "sky-rivers-ssla",
+      "platform": "YouTube"
+    }
+  },
+  {
+    "id": "belekboy",
+    "name": "BelekBoy",
+    "type": "artist",
+    "section": "people",
+    "region": "Paris / Montréal / Los Angeles",
+    "era": "2026 Los Angeles billings",
+    "summary": "Jeremy Grau records and plays as BelekBoy. His artist profile traces his route from Paris through Montréal to Los Angeles and describes sets rooted in house, soul and disco.",
+    "aliases": [
+      "Jeremy Grau"
+    ],
+    "sources": [
+      "belekboy-ra",
+      "belekboy-bandcamp"
+    ],
+    "links": [],
+    "media": [],
+    "status": "source_checked",
+    "last_verified": "2026-12-29",
+    "profile": {
+      "source": "belekboy-bandcamp",
+      "platform": "Bandcamp"
+    },
+    "field_note": "I’m interested in the work Jeremy is doing as a DJ and organizer to give people more places to hear house on LA’s Westside."
+  },
+  {
+    "id": "raamy",
+    "name": "Raamy",
+    "type": "artist",
+    "section": "people",
+    "region": "Los Angeles scene",
+    "era": "2025 Bar Franca and Temple billings",
+    "summary": "DJ billed at Bar Franca alongside Tiffany Roth and at Temple’s Local Love event alongside Ray Kash, Artur, Enzo Muro and Sky Rivers.",
+    "aliases": [],
+    "sources": [
+      "raamy-bar-franca",
+      "ray-kash-local-love"
+    ],
+    "links": [],
+    "media": [],
+    "status": "source_checked",
+    "last_verified": "2026-12-29",
+    "profile": {
+      "source": "raamy-bar-franca",
+      "platform": "Shotgun"
+    }
+  },
+  {
+    "id": "coe",
+    "name": "$coe",
+    "type": "artist",
+    "section": "people",
+    "region": "Los Angeles scene",
+    "era": "2025 Agora in-store set",
+    "summary": "DJ whose Agora in-store session is available from the shop’s own channel.",
+    "aliases": [
+      "$COE",
+      "Esco"
+    ],
+    "sources": [
+      "coe-agora-set"
+    ],
+    "links": [],
+    "media": [],
+    "status": "source_checked",
+    "last_verified": "2026-12-29",
+    "profile": {
+      "source": "coe-agora-set",
+      "platform": "YouTube"
+    }
+  },
+  {
+    "id": "huerta",
+    "name": "Huerta",
+    "type": "artist",
+    "section": "people",
+    "region": "Los Angeles roots / Berlin connection",
+    "era": "Artist catalog and 2017 premiere",
+    "summary": "Steve Huerta releases and plays as Huerta. His catalog includes house releases such as LK Tapes, premiered by Mixmag.",
+    "aliases": [
+      "Steve Huerta"
+    ],
+    "sources": [
+      "huerta-ra",
+      "huerta-mixmag"
+    ],
+    "links": [],
+    "media": [],
+    "status": "source_checked",
+    "last_verified": "2026-12-29",
+    "profile": {
+      "source": "huerta-ra",
+      "platform": "Resident Advisor"
+    }
+  },
+  {
+    "id": "dylan-payne",
+    "name": "Dylan Payne",
+    "type": "artist",
+    "section": "people",
+    "region": "San Diego / Los Angeles vinyl circuit",
+    "era": "2023–2026 Sunday Sessions sets",
+    "summary": "Vinyl DJ active in San Diego and Los Angeles. Sunday Sessions has published his Bardot set and billed him for an all-night vinyl session.",
+    "aliases": [],
+    "sources": [
+      "dylan-ssla-set",
+      "dylan-ssla-all-night",
+      "dylan-proper"
+    ],
+    "links": [],
+    "media": [],
+    "status": "source_checked",
+    "last_verified": "2026-12-29",
+    "profile": {
+      "source": "dylan-ssla-set",
+      "platform": "YouTube"
+    },
+    "field_note": "Dylan Payne is one of the DJs I’m following to understand San Diego’s vinyl scene. I’ve also been following his appearances at Sunday Sessions in LA."
+  },
+  {
+    "id": "ray-kash",
+    "name": "Ray Kash",
+    "type": "artist",
+    "section": "people",
+    "region": "Los Angeles",
+    "era": "2025 Temple billing and artist catalog",
+    "summary": "DJ and producer whose catalog includes No More Parties in LA. The Local Love event listing identifies him as the founder of Temple.",
+    "aliases": [],
+    "sources": [
+      "ray-kash-bandcamp",
+      "ray-kash-local-love"
+    ],
+    "links": [],
+    "media": [],
+    "status": "source_checked",
+    "last_verified": "2026-12-29",
+    "profile": {
+      "source": "ray-kash-bandcamp",
+      "platform": "Bandcamp"
+    }
+  },
+  {
+    "id": "deep-house-dad",
+    "name": "Deep House Dad",
+    "type": "artist",
+    "section": "people",
+    "region": "California house scene",
+    "era": "Announced YOON 2027 lineup",
+    "summary": "Billed as deephousedad on the announced YOON Fest roster, which links to the artist’s Resident Advisor profile.",
+    "aliases": [
+      "deephousedad"
+    ],
+    "sources": [
+      "deep-house-dad-ra",
+      "yoon-2027"
+    ],
+    "links": [],
+    "media": [],
+    "status": "source_checked",
+    "last_verified": "2026-12-29",
+    "profile": {
+      "source": "deep-house-dad-ra",
+      "platform": "Resident Advisor"
+    }
+  },
+  {
+    "id": "kaveh",
+    "name": "Kaveh",
+    "type": "artist",
+    "section": "people",
+    "region": "Los Angeles scene",
+    "era": "2026 Slacker 85 compilation",
+    "summary": "Producer credited alongside JustJoe on Freak, released on the Slacker 85 compilation He Ain’t Here.",
+    "aliases": [],
+    "sources": [
+      "kaveh-beatport",
+      "kaveh-justjoe-freak"
+    ],
+    "links": [
+      "kaveh-justjoe-freak"
+    ],
+    "media": [],
+    "status": "source_checked",
+    "last_verified": "2026-12-29",
+    "profile": {
+      "source": "kaveh-beatport",
+      "platform": "Beatport"
+    }
+  },
+  {
+    "id": "geenu",
+    "name": "Gee.nu",
+    "type": "artist",
+    "section": "people",
+    "region": "Los Angeles",
+    "era": "2025 Certified Groovers vinyl set",
+    "summary": "Los Angeles DJ and producer billed by Certified Groovers for an open-to-close vinyl set and by Public Square alongside Artur.",
+    "aliases": [
+      "Gee Nu"
+    ],
+    "sources": [
+      "geenu-vinyl",
+      "artur-geenu-public-square",
+      "geenu-ra"
+    ],
+    "links": [],
+    "media": [],
+    "status": "source_checked",
+    "last_verified": "2026-12-29",
+    "profile": {
+      "source": "geenu-ra",
+      "platform": "Resident Advisor"
+    }
+  },
+  {
+    "id": "puffie",
+    "name": "PUFFIE",
+    "type": "artist",
+    "section": "people",
+    "region": "Los Angeles",
+    "era": "2025 Club Teal and Coat Check set",
+    "summary": "DJ with Los Angeles billings. Club Teal and Coat Check published PUFFIE’s F*NK DISCO set with Garcia Sien.",
+    "aliases": [
+      "Puffie"
+    ],
+    "sources": [
+      "puffie-ra",
+      "puffie-club-teal"
+    ],
+    "links": [],
+    "media": [],
+    "status": "source_checked",
+    "last_verified": "2026-12-29",
+    "profile": {
+      "source": "puffie-club-teal",
+      "platform": "YouTube"
+    },
+    "field_note": "I hear a lot of disco and funk in PUFFIE’s approach to house. He’s part of the wider LA dance scene I want to document."
+  },
+  {
+    "id": "jonny-sum",
+    "name": "Jonny Sum",
+    "type": "artist",
+    "section": "people",
+    "region": "Los Angeles / New York billings",
+    "era": "Recent Club Teal and Airliner events",
+    "summary": "DJ listed on Los Angeles Club Teal events and billed with nee.ko for an all-vinyl Airliner night.",
+    "aliases": [],
+    "sources": [
+      "jonny-sum-ra",
+      "neeko-jonny-airliner"
+    ],
+    "links": [],
+    "media": [],
+    "status": "source_checked",
+    "last_verified": "2026-12-29",
+    "profile": {
+      "source": "jonny-sum-ra",
+      "platform": "Resident Advisor"
+    }
+  },
+  {
+    "id": "chapter-one-records",
+    "name": "Chapter One Records",
+    "type": "record shop",
+    "section": "scenes",
+    "region": "Los Angeles",
+    "era": "2025 reopening and San Diego EXPO programming",
+    "summary": "Los Angeles vinyl shop with a DJ booth and listening stations. It curated daytime sets at the Museum of Contemporary Art San Diego’s EXPO Design Market.",
+    "aliases": [
+      "Chapter One"
+    ],
+    "sources": [
+      "chapter-one-ra",
+      "chapter-one-expo"
+    ],
+    "links": [],
+    "media": [],
+    "status": "source_checked",
+    "last_verified": "2026-12-29"
+  },
+  {
+    "id": "park-day",
+    "name": "Park Day",
+    "type": "event",
+    "section": "scenes",
+    "region": "Los Angeles",
+    "era": "2025 public event listing",
+    "summary": "An outdoor music session in Los Angeles with a hi-fi sound system. The organizers’ public listing names Hazy and H.U.D.L as contacts.",
+    "aliases": [],
+    "sources": [
+      "park-day-ra"
+    ],
+    "links": [
+      "park-day-ra"
+    ],
+    "media": [],
+    "status": "source_checked",
+    "last_verified": "2026-12-29"
+  },
+  {
+    "id": "sunday-brunch",
+    "name": "Sunday Brunch",
+    "type": "collective",
+    "section": "scenes",
+    "region": "Los Angeles",
+    "era": "Mix series, events and releases",
+    "summary": "Los Angeles record label, party and guest mix series co-founded by Lanky and Mr. Blimp. The label publishes records on Bandcamp and shares mixes as SundayBrunchTV.",
+    "aliases": [
+      "SundayBrunchTV"
+    ],
+    "sources": [
+      "lanky-links",
+      "sunday-brunch-pace",
+      "sunday-brunch-recordings",
+      "sunday-brunch-mixes"
+    ],
+    "links": [
+      "sunday-brunch-mixes",
+      "sunday-brunch-recordings"
+    ],
+    "media": [],
+    "status": "source_checked",
+    "last_verified": "2026-12-29"
   }
 ]

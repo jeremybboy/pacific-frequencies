@@ -5,13 +5,18 @@
       "title": "Agora Records",
       "photo": "agora-record-bins",
       "text": "Imports, used vinyl, and a Paris pressing in the downtown bins.",
-      "story": "at-the-agora-bins"
+      "story": "at-the-agora-bins",
+      "category": "Vinyl shop",
+      "related": [
+        "luke"
+      ]
     },
     {
       "title": "Future Music",
       "photo": "future-music-effects",
       "text": "Used instruments, outboard effects, and repairs in Highland Park.",
-      "entity": "future-music"
+      "entity": "future-music",
+      "category": "Instrument shop"
     }
   ],
   "events": [
@@ -19,53 +24,67 @@
       "title": "MELT",
       "photo": "warehouse-load-in",
       "text": "Inside the warehouse before the party. MELT billed Satoshi Tomiie and Ricardo Roessel in October 2025.",
-      "story": "how-melt-builds-a-room"
+      "story": "how-melt-builds-a-room",
+      "category": "Organizer",
+      "related": [
+        "melt",
+        "la-warehouse-parties"
+      ]
     },
     {
       "title": "Under the Bridge",
       "photo": "sunday-sessions-bridge-night",
       "text": "Vinyl and red light at Sunday Sessions, with HANK, Luke, Krane, and Miro on the bill.",
-      "story": "sunday-under-the-bridge"
+      "story": "sunday-under-the-bridge",
+      "category": "Venue",
+      "related": [
+        "under-the-bridge",
+        "sunday-sessions"
+      ]
     },
     {
       "title": "YOON Fest",
       "photo": "yoon-lights-after-dark",
       "text": "After dark at YOON. The announced 2027 edition heads to Sequoia National Forest.",
-      "story": "yoon-away-from-the-city"
+      "story": "yoon-away-from-the-city",
+      "category": "Festival",
+      "related": [
+        "adam-rose"
+      ]
     }
   ],
   "atmosphere": ["gathering-by-the-beach", "coast-at-dusk", "luke-under-bridge-80"],
   "artists": [
-    {"name": "Luke"},
+    {"name": "Luke", "entity": "luke"},
     {"name": "HANK", "entity": "hank"},
     {"name": "Adam Rose", "entity": "adam-rose"},
-    {"name": "Juliet Mendoza"},
+    {"name": "Juliet Mendoza", "entity": "juliet-mendoza"},
     {"name": "Jeremy Groove", "entity": "jeremy-groove"},
-    {"name": "JustJoe"},
+    {"name": "JustJoe", "entity": "justjoe"},
     {"name": "Mungo Sound Machine", "entity": "mungo"},
     {"name": "Lubelski", "entity": "lubelski"},
-    {"name": "Hazy Trips"},
-    {"name": "Max Coletto"},
-    {"name": "Hudl"},
-    {"name": "Harold Al Souk"},
-    {"name": "Nee Ko"},
-    {"name": "artur"},
-    {"name": "Big Sam"},
-    {"name": "Lanky"},
-    {"name": "Enzo Muro"},
-    {"name": "Ski Rivers"},
-    {"name": "Jeremy Grau"},
-    {"name": "Raamy"},
-    {"name": "$coe"},
-    {"name": "Steve Huerta"},
-    {"name": "Dylan Payne"},
-    {"name": "Ray Kash"},
-    {"name": "Deep House Dad"},
-    {"name": "Kaveh"},
-    {"name": "Gee.nu"},
+    {"name": "Hazy", "entity": "hazy"},
+    {"name": "Max Coletto", "entity": "max-coletto"},
+    {"name": "H.U.D.L", "entity": "hudl"},
+    {"name": "Harold Al Souk", "entity": "harold-al-souk"},
+    {"name": "nee.ko", "entity": "neeko"},
+    {"name": "artur", "entity": "artur"},
+    {"name": "Big Sam", "entity": "sam-robson"},
+    {"name": "Lanky", "entity": "lanky"},
+    {"name": "Enzo Muro", "entity": "enzo-muro"},
+    {"name": "Sky Rivers", "entity": "sky-rivers"},
+    {"name": "BelekBoy (Jeremy Grau)", "entity": "belekboy"},
+    {"name": "Raamy", "entity": "raamy"},
+    {"name": "$coe", "entity": "coe"},
+    {"name": "Huerta", "entity": "huerta"},
+    {"name": "Dylan Payne", "entity": "dylan-payne"},
+    {"name": "Ray Kash", "entity": "ray-kash"},
+    {"name": "Deep House Dad", "entity": "deep-house-dad"},
+    {"name": "Kaveh", "entity": "kaveh"},
+    {"name": "Gee.nu", "entity": "geenu"},
     {"name": "Krane", "entity": "krane"},
     {"name": "Miro", "entity": "miro"},
-    {"name": "Puffie"},
-    {"name": "Jonny Sum"}
+    {"name": "PUFFIE", "entity": "puffie"},
+    {"name": "Jonny Sum", "entity": "jonny-sum"}
   ]
 }
