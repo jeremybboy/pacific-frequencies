@@ -1,8 +1,12 @@
 """Render cover, story pages and photograph links from the editorial archive."""
 from html import escape
 import json
+import re
 
 from field_photos import render_photo
+
+
+EDITORS_LETTER_PAGE = "editors-letter.html"
 
 
 def place_local_photos(photos, stories, private_dir):
@@ -87,7 +91,11 @@ def render_front(homepage, stories, local_photos, image):
       {cover_image}
       <div class="cover-copy">
         <h2><a href="{story_url(cover)}">{escape(cover["title"])}</a></h2>
-        <p>{escape(cover["intro"])}</p>{listening_link}
+        <p>{escape(cover["intro"])}</p>
+        <div class="linkrow">
+          <a class="story-action" href="{EDITORS_LETTER_PAGE}">Read the editor’s letter</a>
+          {listening_link}
+        </div>
       </div>
     </section>
     <div id="featured">
@@ -198,6 +206,40 @@ def render_article(story, next_story, sections, entities, sources, photographs, 
         <h2>Sources</h2>
         <ol>{source_links}</ol>
       </div>
+    </article>"""
+
+
+def render_editors_letter(letter, sources, image, opening_story):
+    sections = []
+    for section in letter["sections"]:
+        body = []
+        if heading := section.get("heading"):
+            body.append(f"<h2>{escape(heading)}</h2>")
+        for paragraph in section["paragraphs"]:
+            text = re.sub(r"\*([^*]+)\*", r"<em>\1</em>", escape(paragraph["text"]))
+            body.append(f"<p>{text}</p>")
+            if photo := paragraph.get("photo"):
+                body.append(image(photo, documentary=True))
+        sections.append("\n        ".join(body))
+
+    prose = "\n        ".join(sections)
+    references = "".join(f"<li>{publisher_link(sources[key])}</li>" for key in letter["sources"])
+    return f"""
+    <article class="editorial-article editors-letter" id="editors-letter">
+      <header class="article-head">
+        <h1>{escape(letter["title"])}</h1>
+        <p class="letter-byline">By {escape(letter["byline"])}</p>
+      </header>
+      <div class="article-prose">
+        {prose}
+      </div>
+      <footer class="letter-footer">
+        <a class="story-action" href="{story_url(opening_story)}">Continue with the LA listening guide ↗</a>
+        <details>
+          <summary>Records and references</summary>
+          <ul>{references}</ul>
+        </details>
+      </footer>
     </article>"""
 
 

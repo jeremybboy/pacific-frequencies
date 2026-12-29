@@ -1,8 +1,8 @@
 # Pacific Frequencies
 
-*A French musician’s exploration of California’s electronic soul.*
+*A French musician’s exploration of West Coast house.*
 
-An independent magazine and cultural archive of Los Angeles and California electronic music by Harold Al Souk / SoukSounds. This first research edition connects historical roots, contemporary records, artists, shops, instruments and places through traceable sources.
+Pacific Frequencies is an independent magazine on West Coast house and electronic music by Harold Al Souk / SoukSounds. Its cultural archive is rooted in Los Angeles and California. The [editor’s letter](site/editors-letter.html) introduces the West Coast house project. The research archive connects historical roots, contemporary records, artists, shops, instruments and places through traceable sources.
 
 **[Visit Pacific Frequencies](https://jeremybboy.github.io/pacific-frequencies/)** · [Built homepage](site/index.html) (open from a local checkout). [Reading Room data](content/reading-room.json) · [Source directory](data/sources.json). [Project status](PROJECT_STATE.md) · [Verification](docs/verification.md) · [Editorial guidelines](docs/editorial-guidelines.md) · [Media policy](docs/media-policy.md)
 
