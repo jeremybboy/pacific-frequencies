@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="300" viewBox="0 0 960 300" role="img" aria-labelledby="title desc">
+<title id="title">Pacific Frequencies: from fieldwork to an editorial site</title>
+<desc id="desc">Sources and fieldwork are reviewed for evidence and rights, organized in a canonical archive and rendered as a static website. Private materials remain local. Public Pages publication follows human review.</desc>
+<rect width="960" height="300" fill="#ffffff"/>
+<g font-family="Arial, Helvetica, sans-serif" fill="#242129">
+<text x="24" y="36" font-size="27" font-weight="bold" fill="#5B3990">PACIFIC FREQUENCIES</text>
+<text x="24" y="60" font-size="14" fill="#625d68">From local discoveries to a source-backed cultural archive</text>
+<rect x="24" y="86" width="204" height="38" fill="#5B3990"/>
+<text x="38" y="110" font-size="15" font-weight="bold" fill="#fff">01 / GATHER</text>
+<rect x="24" y="124" width="204" height="86" fill="#F3EFFA"/>
+<text x="38" y="149" font-size="15" font-weight="bold">Records and fieldwork</text>
+<text x="38" y="171" font-size="13">Interviews · photos · films</text><text x="38" y="191" font-size="13">Places · listening notes</text>
+<path d="M228 167H248l-7-6m7 6-7 6" stroke="#625d68" fill="none" stroke-width="1.7"/>
+<rect x="252" y="86" width="204" height="38" fill="#5B3990"/>
+<text x="266" y="110" font-size="15" font-weight="bold" fill="#fff">02 / REVIEW</text>
+<rect x="252" y="124" width="204" height="86" fill="#F3EFFA"/>
+<text x="266" y="149" font-size="15" font-weight="bold">Evidence and rights</text>
+<text x="266" y="171" font-size="13">Dates · identities · links</text><text x="266" y="191" font-size="13">Credits · permissions</text>
+<path d="M456 167H476l-7-6m7 6-7 6" stroke="#625d68" fill="none" stroke-width="1.7"/>
+<rect x="480" y="86" width="204" height="38" fill="#5B3990"/>
+<text x="494" y="110" font-size="15" font-weight="bold" fill="#fff">03 / ORGANIZE</text>
+<rect x="480" y="124" width="204" height="86" fill="#F3EFFA"/>
+<text x="494" y="149" font-size="15" font-weight="bold">Canonical archive</text>
+<text x="494" y="171" font-size="13">Entries · sources · media</text><text x="494" y="191" font-size="13">Reading Room · connections</text>
+<path d="M684 167H704l-7-6m7 6-7 6" stroke="#625d68" fill="none" stroke-width="1.7"/>
+<rect x="708" y="86" width="228" height="38" fill="#242129"/>
+<text x="722" y="110" font-size="15" font-weight="bold" fill="#fff">04 / EXPLORE</text>
+<rect x="708" y="124" width="228" height="86" fill="#FFF0E5"/>
+<text x="722" y="149" font-size="15" font-weight="bold">Six editorial sections</text>
+<text x="722" y="171" font-size="13">Music · culture · people</text><text x="722" y="191" font-size="13">Scenes · sound · field notes</text>
+<path d="M354 210v20h-330" fill="none" stroke="#625d68" stroke-width="1.3" stroke-dasharray="4 4"/>
+<text x="24" y="252" font-size="13" font-weight="bold" fill="#5B3990">Private media stays local; unresolved leads stay in the backlog.</text>
+<text x="24" y="276" font-size="13" fill="#625d68">Current: working local site. Target: GitHub Pages after human review and rights approval.</text>
+</g></svg>
