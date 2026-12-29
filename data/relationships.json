@@ -493,5 +493,47 @@
     ],
     "status": "documented",
     "last_verified": "2026-12-28"
+  },
+  {
+    "from_id": "luke",
+    "to_id": "agora",
+    "type": "associated_with",
+    "sources": [
+      "agora-opening-ra",
+      "agora-interview"
+    ],
+    "explanation": "Resident Advisor identifies Luke as one of the people running Agora. He discusses the shop and its record selection in the Tanzform interview.",
+    "status": "documented"
+  },
+  {
+    "from_id": "luke",
+    "to_id": "melt",
+    "type": "associated_with",
+    "sources": [
+      "agora-opening-ra",
+      "agora-interview"
+    ],
+    "explanation": "Agora’s team is connected to MELT. Luke discusses both projects in the shop interview.",
+    "status": "documented"
+  },
+  {
+    "from_id": "luke",
+    "to_id": "under-the-bridge",
+    "type": "billed_at",
+    "sources": [
+      "ssla-dec27"
+    ],
+    "explanation": "Sunday Sessions listed Luke for the December 27, 2026 vinyl-only gathering under the bridge.",
+    "status": "documented"
+  },
+  {
+    "from_id": "under-the-bridge",
+    "to_id": "sunday-sessions",
+    "type": "associated_with",
+    "sources": [
+      "ssla-dec27"
+    ],
+    "explanation": "Sunday Sessions listed the venue for its December 2026 vinyl sets and record fair.",
+    "status": "documented"
   }
 ]

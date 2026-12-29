@@ -4,7 +4,7 @@
 
 Pacific Frequencies is an independent magazine on West Coast house and electronic music by Harold Al Souk / SoukSounds. Its cultural archive is rooted in Los Angeles and California. The [editor’s letter](site/editors-letter.html) introduces the West Coast house project. The research archive connects historical roots, contemporary records, artists, shops, instruments and places through traceable sources.
 
-**[Visit Pacific Frequencies](https://jeremybboy.github.io/pacific-frequencies/)** · [Built homepage](site/index.html) (open from a local checkout). [Reading Room data](content/reading-room.json) · [Source directory](data/sources.json). [Project status](PROJECT_STATE.md) · [Verification](docs/verification.md) · [Editorial guidelines](docs/editorial-guidelines.md) · [Media policy](docs/media-policy.md)
+**[Visit Pacific Frequencies](https://jeremybboy.github.io/pacific-frequencies/)** · [Built homepage](site/index.html) (open from a local checkout). [Contextual interviews and listening data](content/reading-room.json) · [Source directory](data/sources.json). [Project status](PROJECT_STATE.md) · [Verification](docs/verification.md) · [Editorial guidelines](docs/editorial-guidelines.md) · [Media policy](docs/media-policy.md)
 
 ![Research leads are reviewed, classified and linked into a canonical archive that generates six editorial sections.](docs/assets/repository-overview.svg)
 
@@ -21,7 +21,7 @@ python -m unittest discover -s tests
 python -m http.server 8000 --bind 127.0.0.1 --directory site
 ```
 
-Visit <http://localhost:8000/> or open `site/index.html` directly. The build places the Listening Room, Reading Room, research archive, photo archive, articles and public photographs beside the homepage. Publisher playback and externally hosted media require an internet connection. No login, service credentials or local database are needed.
+Visit <http://localhost:8000/> or open `site/index.html` directly. The build places listening guides, the research archive, the photo archive and articles beside the homepage. The archive puts interviews, recordings and videos alongside their related artists, shops, venues or sections. Publisher playback and externally hosted media require an internet connection. No login, service credentials or local database are needed.
 
 ## Local photo edition (private)
 

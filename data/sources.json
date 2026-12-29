@@ -916,5 +916,104 @@
     "kind": "release credits",
     "last_verified": "2026-12-29",
     "verification": "The release credits Lucas Moinet for making the record at Studio 937 and lists the Bruce Vanderro Underground Mix."
+  },
+  {
+    "id": "maw-to-be-in-love",
+    "title": "Masters At Work feat. India: To Be in Love",
+    "publisher": "Defected Records",
+    "url": "https://www.youtube.com/watch?v=7OSMjaU4Kzg",
+    "kind": "official video",
+    "last_verified": "2026-12-28",
+    "verification": "Defected’s official video credits Masters At Work and India."
+  },
+  {
+    "id": "stardust-listen",
+    "title": "Stardust: Music Sounds Better With You",
+    "publisher": "Stardust / Because Music",
+    "url": "https://stardust.bandcamp.com/album/music-sounds-better-with-you",
+    "kind": "release",
+    "last_verified": "2026-12-28",
+    "verification": "The artist’s release page lists the track and the radio edit."
+  },
+  {
+    "id": "st-germain-boulevard",
+    "title": "St Germain: Boulevard",
+    "publisher": "F Communications / Apple Music",
+    "url": "https://music.apple.com/us/album/boulevard-the-complete-series/541808106",
+    "kind": "release",
+    "last_verified": "2026-12-28",
+    "verification": "The authorized album listing credits St Germain and F Communications."
+  },
+  {
+    "id": "don-carlos-alone",
+    "title": "Don Carlos: Alone",
+    "publisher": "Don Carlos / Apple Music",
+    "url": "https://music.apple.com/us/song/1547982980",
+    "kind": "track",
+    "last_verified": "2026-12-28",
+    "verification": "The authorized track listing identifies Don Carlos and Alone."
+  },
+  {
+    "id": "basic-channel-quadrant-dub",
+    "title": "Basic Channel: Quadrant Dub",
+    "publisher": "Basic Channel / Qobuz",
+    "url": "https://www.qobuz.com/us-en/album/quadrant-dub-basic-channel/l3n8zlo9a0tnb",
+    "kind": "release",
+    "last_verified": "2026-12-28",
+    "verification": "The catalog lists Quadrant Dub I and II. The review discusses the Berlin record’s repetition and filtered sound."
+  },
+  {
+    "id": "isolee-beau-mot-plage",
+    "title": "Isolée: Beau Mot Plage",
+    "publisher": "Classic Music Company",
+    "url": "https://www.youtube.com/watch?v=mQy2V_3LRMQ",
+    "kind": "official publisher video",
+    "last_verified": "2026-12-28",
+    "verification": "The publisher identifies the upload as the original mix of Beau Mot Plage."
+  },
+  {
+    "id": "dem-2-destiny",
+    "title": "Dem 2: Destiny",
+    "publisher": "Dem 2 / Apple Music",
+    "url": "https://music.apple.com/us/album/destiny-single/1544356999",
+    "kind": "release",
+    "last_verified": "2026-12-28",
+    "verification": "The authorized catalog lists the Destiny single by Dem 2."
+  },
+  {
+    "id": "housey-doingz-gobstopper",
+    "title": "Housey Doingz: Gobstopper",
+    "publisher": "Wiggle Classics / Word and Sound",
+    "url": "https://wordandsound.net/release/109360-wc001-housey-doingz-curly-wurly-gobstopper",
+    "kind": "distributor catalog",
+    "last_verified": "2026-12-28",
+    "verification": "The distributor lists Gobstopper on a reissue of the first Wiggle record and describes its connection to the club night."
+  },
+  {
+    "id": "h-foundation-hear-dis-sound",
+    "title": "H-Foundation: Hear Dis Sound (Original)",
+    "publisher": "Siesta Records / Beatport",
+    "url": "https://www.beatport.com/track/hear-dis-sound-original/6341110",
+    "kind": "track",
+    "last_verified": "2026-12-28",
+    "verification": "The Siesta catalog listing names H Foundation, Halo and Hipp-E and identifies the original mix."
+  },
+  {
+    "id": "hank-anakins-curse-hipp-e",
+    "title": "HANK: Anakin’s Curse (Hipp-E Remix)",
+    "publisher": "Kopa Records",
+    "url": "https://koparecords.bandcamp.com/track/anakins-curse-hipp-e-remix",
+    "kind": "track",
+    "last_verified": "2026-12-28",
+    "verification": "Kopa credits Hipp-E’s remix of HANK. The EP notes identify HANK with LA and Hipp-E with H-Foundation."
+  },
+  {
+    "id": "agora-opening-ra",
+    "title": "New record shop, Agora, opens in downtown Los Angeles",
+    "publisher": "Resident Advisor",
+    "url": "https://ra.co/news/81267",
+    "kind": "reported news",
+    "last_verified": "2026-12-29",
+    "verification": "The report names Luke Johnson among the people running Agora and associates the team with MELT."
   }
 ]

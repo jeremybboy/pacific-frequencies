@@ -1292,5 +1292,150 @@
     "media": [],
     "status": "source_checked",
     "last_verified": "2026-12-28"
+  },
+  {
+    "id": "luke",
+    "name": "Luke",
+    "type": "artist",
+    "section": "people",
+    "region": "Los Angeles",
+    "era": "2024–2026",
+    "summary": "Luke Johnson is a DJ and part of the team behind Agora Records. In the Tanzform interview he discusses the shop’s approach to digging and its relationship with MELT. Sunday Sessions billed him under the bridge in December 2026.",
+    "aliases": [
+      "Luke Johnson",
+      "LUKE (3)"
+    ],
+    "sources": [
+      "agora-opening-ra",
+      "agora-interview",
+      "ssla-dec27"
+    ],
+    "links": [],
+    "media": [],
+    "status": "source_checked",
+    "last_verified": "2026-12-29"
+  },
+  {
+    "id": "under-the-bridge",
+    "name": "Under the Bridge",
+    "type": "venue",
+    "section": "scenes",
+    "region": "Los Angeles",
+    "era": "2026 listings and field notes",
+    "summary": "The name used by Sunday Sessions for its December 2026 open-air party with HANK, Luke, Krane and Miro. That listing paired vinyl sets with a record fair. The field photographs also document other gatherings under the bridge.",
+    "aliases": [
+      "The Bridge"
+    ],
+    "sources": [
+      "ssla-dec27"
+    ],
+    "links": [],
+    "media": [],
+    "status": "source_checked",
+    "last_verified": "2026-12-29"
+  },
+  {
+    "id": "la-warehouse-parties",
+    "name": "LA warehouse parties",
+    "type": "musical tradition",
+    "section": "scenes",
+    "region": "Los Angeles and Southern California",
+    "era": "Late 1980s onward",
+    "summary": "Historical reporting, flyers and photographs trace warehouse raves and the crews who made venues for them. The archive extends from early parties to different generations of DIY nightlife.",
+    "aliases": [
+      "warehouse rave",
+      "warehouse scene"
+    ],
+    "sources": [
+      "ra-la-clubbing",
+      "warehouse-history",
+      "rave-flyers",
+      "rave-photography"
+    ],
+    "links": [],
+    "media": [],
+    "status": "source_checked",
+    "last_verified": "2026-12-29"
+  },
+  {
+    "id": "la-nightlife-communities",
+    "name": "Queer and diasporic nightlife in LA",
+    "type": "musical tradition",
+    "section": "scenes",
+    "region": "Los Angeles",
+    "era": "Historical and contemporary reporting",
+    "summary": "Reporting on Mustache Mondays, queer Latinx parties and Afro-diasporic club sounds offers several routes into the people and spaces that have shaped LA nightlife.",
+    "aliases": [
+      "Mustache Mondays",
+      "queer nightlife"
+    ],
+    "sources": [
+      "mustache-artbound",
+      "latinx-nightlife",
+      "afrodiasporic-ra"
+    ],
+    "links": [],
+    "media": [],
+    "status": "source_checked",
+    "last_verified": "2026-12-29"
+  },
+  {
+    "id": "hood-rave-la",
+    "name": "Hood Rave",
+    "type": "collective",
+    "section": "scenes",
+    "region": "Los Angeles",
+    "era": "2022 profile",
+    "summary": "The Los Angeles Times documents Hood Rave as a Black queer underground party and speaks with DJ BAE BAE about the space and the community it serves.",
+    "aliases": [
+      "BAE BAE"
+    ],
+    "sources": [
+      "hood-rave"
+    ],
+    "links": [],
+    "media": [],
+    "status": "source_checked",
+    "last_verified": "2026-12-29"
+  },
+  {
+    "id": "mochakk-venice-skatepark",
+    "name": "Mochakk at Venice Skatepark",
+    "type": "event",
+    "section": "scenes",
+    "region": "Venice, Los Angeles",
+    "era": "May 2025",
+    "summary": "The Tricks & Tracks pop-up brought DJing and skateboarding together at Venice Skatepark. A photograph from the author’s archive documents the public setting.",
+    "aliases": [
+      "Tricks & Tracks"
+    ],
+    "sources": [
+      "mochakk-venice",
+      "mochakk-recap"
+    ],
+    "links": [],
+    "media": [],
+    "status": "source_checked",
+    "last_verified": "2026-12-29"
+  },
+  {
+    "id": "la-record-fairs",
+    "name": "Los Angeles record fairs",
+    "type": "event",
+    "section": "scenes",
+    "region": "Los Angeles",
+    "era": "Contemporary field notes",
+    "summary": "Record fairs bring local sellers, collectors and DJs into the same space. The guide lists a range of LA fairs, alongside the project’s field photographs of Downtown LA digging.",
+    "aliases": [
+      "vinyl fairs",
+      "record markets"
+    ],
+    "sources": [
+      "record-fairs"
+    ],
+    "links": [],
+    "media": [],
+    "status": "source_checked",
+    "last_verified": "2026-12-29"
   }
 ]

@@ -210,6 +210,7 @@ details ul { padding-left: 1.2em; }
   row-gap: 2px;
 }
 .magazine-header nav a { padding-block: 3px; }
+.magazine-header nav .story-action { color: var(--accent); text-decoration: underline; }
 .masthead {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(140px, 19ch);
@@ -536,12 +537,28 @@ details ul { padding-left: 1.2em; }
 @media (max-width: 420px) {
   .photograph-grid { columns: 1; }
 }
+
+.archive-destinations { margin: 0 0 1.1rem; font-weight: 600; }
+.context-links {
+  list-style: none;
+  padding: 0;
+  margin: .9rem 0;
+}
+.context-links li { margin-block: .7rem; line-height: 1.45; }
+.context-links li > .meta { margin-inline-end: .32rem; }
+.context-links p {
+  margin: .2rem 0 0;
+  font-size: .875rem;
+  color: var(--muted);
+}
+.entry .entry-related { margin-top: .8rem; font-size: .875rem; }
+.teaser-copy .home-related { font-size: .875rem; }
 </style>
 </head>
 <body>
  <a class="skip" href="#main">Skip to content</a>
  <header class="magazine-header" id="top"><div class="mast">
-  <div class="masthead masthead-compact"><a href="index.html">Pacific Frequencies</a></div><nav aria-label="Editorial sections"><a href="index.html">Home</a><a href="listen.html">Listen</a><a href="listen.html#watch">Watch</a><a href="photos.html">Photos</a><a href="reading-room.html">Reading Room</a><a href="archive.html">Archive</a></nav>
+  <div class="masthead masthead-compact"><a href="index.html">Pacific Frequencies</a></div><nav aria-label="Editorial sections"><a href="editors-letter.html" class=story-action>About</a><a href="index.html#shops">Shops</a><a href="index.html#events">Events</a><a href="index.html#artists">Artists</a><a href="archive.html">Archive</a></nav>
  </div></header>
  <main id="main">
     <article class="editorial-article" id="story-yoon-away-from-the-city">

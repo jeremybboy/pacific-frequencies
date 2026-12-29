@@ -48,13 +48,23 @@ def validate(data):
    check(m['display']=='remote_image' and preview.scheme=='https' and bool(preview.netloc),f'{m["id"]}: invalid photo rendition')
  for j in data['journey']['steps']:check(j['id'] in es and bool(j['lens']) and bool(j['note']),f'Invalid listening step {j}')
  check(len(data['journey']['steps'])>=5,'Listening journey must contain at least five records')
+ comparison=data['journey'].get('comparison',{})
+ check(all(comparison.get(key) for key in ('title','intro','rows')),'Listening comparison is incomplete')
+ for row in comparison.get('rows',[]):
+  check(all(row.get(key) for key in ('place','style','cue','records')),'Listening comparison row is incomplete')
+  for record in row.get('records',[]):
+   check(all(record.get(key) for key in ('artist','title')) and record.get('source') in ss,
+         'Listening comparison record needs a title, artist and known source')
  seen_reading=set()
  for group in data['reading_room']:
   check(bool(group.get('title')) and bool(group.get('items')),'Reading room group missing title/items')
   for item in group.get('items',[]):
    sid=item.get('source_id');check(sid in ss,f'Reading room: unknown source {sid}')
    check(sid not in seen_reading,f'Reading room: duplicate source {sid}');seen_reading.add(sid)
-   check(item.get('format') in {'Read','Watch','Listen','Explore'} and bool(item.get('why')) and bool(item.get('label')),f'Reading room: incomplete annotation {sid}')
+   check(item.get('format') in {'Read','Watch','Listen','Explore'} and bool(item.get('why')) and bool(item.get('label')),f'Source notes: incomplete annotation {sid}')
+   contexts=item.get('contexts',[])
+   check(bool(contexts) and len(contexts)==len(set(contexts)) and all(target in es or target in sec for target in contexts),
+         f'Source notes: {sid} needs a known artist, place or archive section')
  photos=index(data['public_photos'],'public photos')
  photo_files=set()
  photo_numbers=set()
@@ -111,7 +121,9 @@ def validate(data):
  for section in ('shops','events'):
   check(bool(homepage.get(section)),f'Homepage {section} is empty')
   for card in homepage.get(section,[]):
-   check(bool(card.get('title') and card.get('text')) and card.get('photo') in photos,f'Incomplete homepage {section} card')
+   check(all(card.get(key) for key in ('title','text','category')) and card.get('photo') in photos,
+         f'Incomplete homepage {section} card')
+   check(all(target in es for target in card.get('related',[])),f'Unknown homepage {section} context')
    targets=('story' in card,'entity' in card)
    check(sum(targets)==1 and (card.get('story') in stories or card.get('entity') in es),f'Invalid homepage {section} link')
  check(bool(homepage.get('atmosphere')) and all(photo in photos for photo in homepage['atmosphere']),'Invalid homepage atmosphere photos')

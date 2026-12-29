@@ -5,13 +5,18 @@
       "title": "Agora Records",
       "photo": "agora-record-bins",
       "text": "Imports, used vinyl, and a Paris pressing in the downtown bins.",
-      "story": "at-the-agora-bins"
+      "story": "at-the-agora-bins",
+      "category": "Vinyl shop",
+      "related": [
+        "luke"
+      ]
     },
     {
       "title": "Future Music",
       "photo": "future-music-effects",
       "text": "Used instruments, outboard effects, and repairs in Highland Park.",
-      "entity": "future-music"
+      "entity": "future-music",
+      "category": "Instrument shop"
     }
   ],
   "events": [
@@ -19,24 +24,38 @@
       "title": "MELT",
       "photo": "warehouse-load-in",
       "text": "Inside the warehouse before the party. MELT billed Satoshi Tomiie and Ricardo Roessel in October 2025.",
-      "story": "how-melt-builds-a-room"
+      "story": "how-melt-builds-a-room",
+      "category": "Organizer",
+      "related": [
+        "melt",
+        "la-warehouse-parties"
+      ]
     },
     {
       "title": "Under the Bridge",
       "photo": "sunday-sessions-bridge-night",
       "text": "Vinyl and red light at Sunday Sessions, with HANK, Luke, Krane, and Miro on the bill.",
-      "story": "sunday-under-the-bridge"
+      "story": "sunday-under-the-bridge",
+      "category": "Venue",
+      "related": [
+        "under-the-bridge",
+        "sunday-sessions"
+      ]
     },
     {
       "title": "YOON Fest",
       "photo": "yoon-lights-after-dark",
       "text": "After dark at YOON. The announced 2027 edition heads to Sequoia National Forest.",
-      "story": "yoon-away-from-the-city"
+      "story": "yoon-away-from-the-city",
+      "category": "Festival",
+      "related": [
+        "adam-rose"
+      ]
     }
   ],
   "atmosphere": ["gathering-by-the-beach", "coast-at-dusk", "luke-under-bridge-80"],
   "artists": [
-    {"name": "Luke"},
+    {"name": "Luke", "entity": "luke"},
     {"name": "HANK", "entity": "hank"},
     {"name": "Adam Rose", "entity": "adam-rose"},
     {"name": "Juliet Mendoza"},

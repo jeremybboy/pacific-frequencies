@@ -18,7 +18,8 @@
         "entity": "hank"
       },
       {
-        "label": "Luke"
+        "label": "Luke",
+        "entity": "luke"
       },
       {
         "label": "Krane",
@@ -27,6 +28,10 @@
       {
         "label": "Sunday Sessions LA",
         "entity": "sunday-sessions"
+      },
+      {
+        "label": "Under the Bridge",
+        "entity": "under-the-bridge"
       }
     ],
     "date": "2026-12-27"
@@ -50,7 +55,8 @@
         "entity": "agora"
       },
       {
-        "label": "Under the Bridge"
+        "label": "Under the Bridge",
+        "entity": "under-the-bridge"
       }
     ]
   },
@@ -119,6 +125,10 @@
       },
       {
         "label": "Venice Skatepark"
+      },
+      {
+        "label": "Tricks & Tracks",
+        "entity": "mochakk-venice-skatepark"
       }
     ]
   },
@@ -138,6 +148,10 @@
     "tags": [
       {
         "label": "Downtown Los Angeles"
+      },
+      {
+        "label": "Los Angeles record fairs",
+        "entity": "la-record-fairs"
       }
     ]
   },
@@ -293,6 +307,10 @@
       {
         "label": "Lubelski",
         "entity": "lubelski"
+      },
+      {
+        "label": "Under the Bridge",
+        "entity": "under-the-bridge"
       }
     ]
   },
@@ -315,7 +333,8 @@
         "entity": "hank"
       },
       {
-        "label": "Luke"
+        "label": "Luke",
+        "entity": "luke"
       },
       {
         "label": "Krane",
@@ -324,6 +343,10 @@
       {
         "label": "Sunday Sessions LA",
         "entity": "sunday-sessions"
+      },
+      {
+        "label": "Under the Bridge",
+        "entity": "under-the-bridge"
       }
     ],
     "date": "2026-12-27"
@@ -371,7 +394,12 @@
     "section": "music",
     "photo_number": 11,
     "caption_basis": "supplied_context",
-    "tags": []
+    "tags": [
+      {
+        "label": "Los Angeles record fairs",
+        "entity": "la-record-fairs"
+      }
+    ]
   },
   {
     "id": "sunset-over-the-sand",
@@ -442,10 +470,12 @@
         "entity": "agora"
       },
       {
-        "label": "Luke"
+        "label": "Luke",
+        "entity": "luke"
       },
       {
-        "label": "Under the Bridge"
+        "label": "Under the Bridge",
+        "entity": "under-the-bridge"
       }
     ]
   },
@@ -468,10 +498,12 @@
         "entity": "agora"
       },
       {
-        "label": "Luke"
+        "label": "Luke",
+        "entity": "luke"
       },
       {
-        "label": "Under the Bridge"
+        "label": "Under the Bridge",
+        "entity": "under-the-bridge"
       }
     ]
   },
@@ -494,7 +526,8 @@
         "entity": "agora"
       },
       {
-        "label": "Under the Bridge"
+        "label": "Under the Bridge",
+        "entity": "under-the-bridge"
       }
     ]
   },
@@ -511,7 +544,12 @@
     "section": "music",
     "photo_number": 30,
     "caption_basis": "supplied_context",
-    "tags": [],
+    "tags": [
+      {
+        "label": "Los Angeles record fairs",
+        "entity": "la-record-fairs"
+      }
+    ],
     "year": 2026
   },
   {
@@ -527,7 +565,12 @@
     "section": "music",
     "photo_number": 31,
     "caption_basis": "supplied_context",
-    "tags": [],
+    "tags": [
+      {
+        "label": "Los Angeles record fairs",
+        "entity": "la-record-fairs"
+      }
+    ],
     "year": 2026
   },
   {
@@ -834,7 +877,12 @@
     "caption_basis": "supplied_context",
     "tags": [
       {
-        "label": "Luke"
+        "label": "Luke",
+        "entity": "luke"
+      },
+      {
+        "label": "Under the Bridge",
+        "entity": "under-the-bridge"
       }
     ]
   },
@@ -853,10 +901,12 @@
     "caption_basis": "supplied_context",
     "tags": [
       {
-        "label": "Luke"
+        "label": "Luke",
+        "entity": "luke"
       },
       {
-        "label": "Under the Bridge"
+        "label": "Under the Bridge",
+        "entity": "under-the-bridge"
       }
     ]
   },
@@ -875,7 +925,12 @@
     "caption_basis": "supplied_context",
     "tags": [
       {
-        "label": "Luke"
+        "label": "Luke",
+        "entity": "luke"
+      },
+      {
+        "label": "Under the Bridge",
+        "entity": "under-the-bridge"
       }
     ]
   },
@@ -894,7 +949,12 @@
     "caption_basis": "supplied_context",
     "tags": [
       {
-        "label": "Luke"
+        "label": "Luke",
+        "entity": "luke"
+      },
+      {
+        "label": "Under the Bridge",
+        "entity": "under-the-bridge"
       }
     ]
   },

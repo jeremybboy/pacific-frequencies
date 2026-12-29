@@ -210,6 +210,7 @@ details ul { padding-left: 1.2em; }
   row-gap: 2px;
 }
 .magazine-header nav a { padding-block: 3px; }
+.magazine-header nav .story-action { color: var(--accent); text-decoration: underline; }
 .masthead {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(140px, 19ch);
@@ -536,15 +537,69 @@ details ul { padding-left: 1.2em; }
 @media (max-width: 420px) {
   .photograph-grid { columns: 1; }
 }
+
+.archive-destinations { margin: 0 0 1.1rem; font-weight: 600; }
+.context-links {
+  list-style: none;
+  padding: 0;
+  margin: .9rem 0;
+}
+.context-links li { margin-block: .7rem; line-height: 1.45; }
+.context-links li > .meta { margin-inline-end: .32rem; }
+.context-links p {
+  margin: .2rem 0 0;
+  font-size: .875rem;
+  color: var(--muted);
+}
+.entry .entry-related { margin-top: .8rem; font-size: .875rem; }
+.teaser-copy .home-related { font-size: .875rem; }
+.comparison-section {
+  scroll-margin-top: 1rem;
+}
+.scene-comparison {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  text-align: left;
+}
+.scene-comparison tr { border-block-start: 1px solid var(--line); }
+.scene-comparison th, .scene-comparison td {
+  padding: .95rem 1.25rem .95rem 0;
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+.scene-comparison th:first-child { width: 24%; }
+.scene-comparison th:last-child { width: 35%; }
+.scene-comparison :is(th, td):last-child { padding-inline-end: 0; }
+.scene-comparison p { margin: .28rem 0 0; color: var(--muted); }
+.scene-comparison ul { margin: 0; padding: 0; list-style: none; }
+.scene-comparison li + li { margin-top: .35rem; }
+
+@media (max-width: 700px) {
+  .scene-comparison, .scene-comparison :is(tbody, tr, th, td) { display: block; }
+  .scene-comparison thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    clip-path: inset(50%);
+    overflow: hidden;
+  }
+  .scene-comparison tr { padding-block: .95rem; }
+  .scene-comparison :is(th, td) { padding: 0; }
+  .scene-comparison th:first-child { width: auto; font-size: 1.12rem; }
+  .scene-comparison td { margin-top: .45rem; }
+  .scene-comparison td:last-child { margin-top: .65rem; }
+}
 </style>
 </head>
 <body>
  <a class="skip" href="#main">Skip to content</a>
  <header class="magazine-header" id="top"><div class="mast">
-  <div class="masthead masthead-compact"><a href="index.html">Pacific Frequencies</a></div><nav aria-label="Editorial sections"><a href="index.html">Home</a><a href="listen.html" aria-current=page>Listen</a><a href="listen.html#watch">Watch</a><a href="photos.html">Photos</a><a href="reading-room.html">Reading Room</a><a href="archive.html">Archive</a></nav>
+  <div class="masthead masthead-compact"><a href="index.html">Pacific Frequencies</a></div><nav aria-label="Editorial sections"><a href="editors-letter.html" class=story-action>About</a><a href="index.html#shops">Shops</a><a href="index.html#events">Events</a><a href="index.html#artists">Artists</a><a href="archive.html">Archive</a></nav>
  </div></header>
  <main id="main"><div class="destination">
-      <h1>Listening Room</h1><p class="listen-opening"><a href="story-los-angeles-on-record.html#start-listening">Start with what I hear in LA house ↗</a></p>
+      <h1>Listening Room</h1>
+      <div class="linkrow listen-opening"><a href="#compare-scenes">Compare house scenes</a><a href="story-los-angeles-on-record.html#start-listening">Start with what I hear in LA house ↗</a></div>
       <section class="record-feature" id="featured-record">
       <figure class="documentary-photo" data-photo-number="14" data-caption-basis="supplied_context">
       <div class="photo-frame"><img src="photos/maestropolis-volume-five.webp" alt="A Maestropolis record sleeve in the New Arrivals / Imports bin."
@@ -555,6 +610,51 @@ details ul { padding-left: 1.2em; }
         <h2>Maestropolis Various Artists Vol. 5</h2><p>The 2023 pressing spotted in Agora’s imports. Start with Aline Umber’s “Qu’un Jour Ca Dure”.</p>
         <div class="record-actions"><a href="https://maestropolisrecords.bandcamp.com/album/maestropolis-various-artists-vol-5">▶ Listen on Bandcamp ↗</a></div>
       </div></section>
+      <section class="section comparison-section" id="compare-scenes">
+        <h2 id="comparison-heading">Compare house scenes</h2>
+        <p class="journey-intro">Listen for swing, repetition and space across these records. Each selection is a starting point in a much wider scene.</p>
+        <table class="scene-comparison" role="table" aria-labelledby="comparison-heading">
+          <thead role="rowgroup">
+            <tr role="row">
+              <th scope="col" role="columnheader">Place</th>
+              <th scope="col" role="columnheader">Scene &amp; technique</th>
+              <th scope="col" role="columnheader">Start listening</th>
+            </tr>
+          </thead>
+          <tbody role="rowgroup">
+        <tr role="row">
+          <th scope="row" role="rowheader">New York / New Jersey</th>
+          <td role="cell"><strong>US garage, soulful house and deep house</strong><p>Hear how India’s vocal phrases sit against the steady pulse.</p></td>
+          <td role="cell"><ul role="list"><li><a href="https://www.youtube.com/watch?v=7OSMjaU4Kzg">Masters At Work feat. India · <cite>To Be in Love</cite></a></li></ul></td>
+        </tr>
+        <tr role="row">
+          <th scope="row" role="rowheader">France</th>
+          <td role="cell"><strong>French Touch and jazz-inflected house</strong><p>Compare the movement of Stardust’s filtered disco loop with how the jazz parts move over the beat on Boulevard.</p></td>
+          <td role="cell"><ul role="list"><li><a href="https://stardust.bandcamp.com/album/music-sounds-better-with-you">Stardust · <cite>Music Sounds Better With You</cite></a></li><li><a href="https://music.apple.com/us/album/boulevard-the-complete-series/541808106">St Germain · <cite>Boulevard</cite></a></li></ul></td>
+        </tr>
+        <tr role="row">
+          <th scope="row" role="rowheader">Italy</th>
+          <td role="cell"><strong>Italo disco and Italian deep house</strong><p>Start with the sequenced synth figure on Dirty Talk. Then listen to the space around the chords on Alone.</p></td>
+          <td role="cell"><ul role="list"><li><a href="https://www.kleinandmbo.com/nang238.html">Klein &amp; M.B.O. · <cite>Dirty Talk</cite></a></li><li><a href="https://music.apple.com/us/song/1547982980">Don Carlos · <cite>Alone</cite></a></li></ul></td>
+        </tr>
+        <tr role="row">
+          <th scope="row" role="rowheader">Germany</th>
+          <td role="cell"><strong>Dub techno and microhouse</strong><p>Follow the echoes and small shifts in Quadrant Dub, then listen for the short phrases that recur on Beau Mot Plage.</p></td>
+          <td role="cell"><ul role="list"><li><a href="https://www.qobuz.com/us-en/album/quadrant-dub-basic-channel/l3n8zlo9a0tnb">Basic Channel · <cite>Quadrant Dub</cite></a></li><li><a href="https://www.youtube.com/watch?v=mQy2V_3LRMQ">Isolée · <cite>Beau Mot Plage</cite></a></li></ul></td>
+        </tr>
+        <tr role="row">
+          <th scope="row" role="rowheader">London / UK</th>
+          <td role="cell"><strong>UK garage and underground tech house</strong><p>Compare the two-step rhythm on Destiny with the steadier pulse on Gobstopper.</p></td>
+          <td role="cell"><ul role="list"><li><a href="https://music.apple.com/us/album/destiny-single/1544356999">Dem 2 · <cite>Destiny</cite></a></li><li><a href="https://wordandsound.net/release/109360-wc001-housey-doingz-curly-wurly-gobstopper">Housey Doingz · <cite>Gobstopper</cite></a></li></ul></td>
+        </tr>
+        <tr role="row">
+          <th scope="row" role="rowheader">Los Angeles / San Diego</th>
+          <td role="cell"><strong>Dub-influenced deep house and tech house</strong><p>Listen for the space around the bass. Hipp-E is on both picks, as part of H-Foundation and as HANK’s remixer.</p></td>
+          <td role="cell"><ul role="list"><li><a href="https://www.beatport.com/track/hear-dis-sound-original/6341110">H-Foundation · <cite>Hear Dis Sound</cite></a></li><li><a href="https://koparecords.bandcamp.com/track/anakins-curse-hipp-e-remix">HANK · <cite>Anakin’s Curse (Hipp-E Remix)</cite></a></li></ul></td>
+        </tr>
+          </tbody>
+        </table>
+      </section>
       <section class="journey" id="journey"><h2>From LA Machine Funk to West Coast House</h2>
         <p class="journey-intro">A listening route through different Californian communities and their international connections. This is an editorial comparison, not a proven single line of descent. Start with the groove, then follow what artists and labels actually document.</p><div class="track-list"><article class="track-row" id="listen-low-rider">
           <div><p class="story-label">Funk in motion</p><h3>Low Rider</h3></div>

@@ -1,5 +1,6 @@
 """Generate the static magazine and its reviewed assets without build dependencies."""
 import argparse
+from collections import defaultdict
 from base64 import b64encode
 from html import escape
 import json
@@ -45,6 +46,8 @@ def notes_md(path):
 
 def render_image(photo, documentary=False, eager=False, full_link=False):
     attributes = ['class="documentary-photo"'] if documentary else []
+    if full_link:
+        attributes.append(f'id="photo-{escape(photo["id"], quote=True)}"')
     if "photo_number" in photo:
         attributes.append(f'data-photo-number="{photo["photo_number"]}"')
     if reference_id := photo.get("reference_id"):
@@ -85,28 +88,52 @@ def media_view(item, sources):
     </article>'''
 
 
-def archive_entry(entry, data, entities, sources, media):
+def contextual_links(items, sources):
+    if not items:
+        return ""
+    links = "".join(
+        f'<li><span class="meta">{escape(item["format"])}</span> {source_link(sources[item["source_id"]])}'
+        f'<p>{escape(item["why"])}</p></li>' for item in items
+    )
+    return f'<ul class="context-links" role="list">{links}</ul>'
+
+
+def archive_entry(entry, data, entities, sources, media, items, photo):
     relations = [r for r in data["relationships"] if entry["id"] in (r["from_id"], r["to_id"])]
     evidence = "".join(f'<li>{source_link(sources[key])} <span class="meta">{escape(sources[key]["publisher"])}</span></li>'
                        for key in entry["sources"])
     related_items = []
+    related_names = {}
     for relation in relations:
         target = relation["to_id"] if relation["from_id"] == entry["id"] else relation["from_id"]
+        if relation["status"] == "documented":
+            related_names[target] = entities[target]["name"]
         evidence_links = ", ".join(source_link(sources[key], "source") for key in relation["sources"])
         related_items.append(
             f'<li>{link("#" + target, entities[target]["name"])} · {escape(relation["type"].replace("_", " "))}'
             f'<br>{escape(relation["explanation"])} ({evidence_links})</li>'
         )
     related = f'<h4>Connections</h4><ul>{"".join(related_items)}</ul>' if related_items else ""
-    links = " ".join(source_link(sources[key]) for key in entry["links"])
-    media_links = " ".join(link(("listen.html" if media[key]["display"] == "video" else "") + "#media-" + key,
-                                media[key]["title"]) for key in entry["media"])
+    contextual_sources = {item["source_id"] for item in items}
+    actions = [source_link(sources[key]) for key in entry["links"] if key not in contextual_sources]
+    actions.extend(
+        link(("listen.html" if media[key]["display"] == "video" else "") + "#media-" + key, media[key]["title"])
+        for key in entry["media"] if media[key]["source_id"] not in contextual_sources
+    )
+    if photo:
+        actions.append(link("photos.html#photo-" + photo["id"], "Photo · " + photo["title"]))
+    action_row = f'<div class="linkrow">{" ".join(actions)}</div>' if actions else ""
+    related_row = ""
+    if related_names:
+        related_links = " · ".join(link("#" + key, name) for key, name in related_names.items())
+        related_row = f'<p class="entry-related"><span class="meta">Related</span> {related_links}</p>'
+    material = contextual_links(items, sources)
     search = " ".join(entry[key] for key in ("name", "type", "section", "region", "era", "summary"))
     search += " " + " ".join(entry["aliases"])
     return f'''<article class="entry" id="{entry["id"]}" data-search="{escape(search, quote=True)}" data-section="{entry["section"]}">
       <p class="kicker">{escape(entry["type"])}</p><h3>{escape(entry["name"])}</h3>
       <div class="meta">{escape(entry["region"])}<br>{escape(entry["era"])}</div>
-      <p>{escape(entry["summary"])}</p><div class="linkrow">{links} {media_links}</div>
+      <p>{escape(entry["summary"])}</p>{material}{action_row}{related_row}
       <details><summary>Sources ({len(entry["sources"])}) · Connections ({len(relations)})</summary>
       <ul>{evidence}</ul>{related}<p class="meta">Source reviewed {escape(entry["last_verified"])}.</p></details>
     </article>'''
@@ -114,6 +141,16 @@ def archive_entry(entry, data, entities, sources, media):
 
 def render_archive(data, entities, sources, media, photos):
     parts = [render_contents(data["sections"], entities, data["stories"])]
+    context = defaultdict(list)
+    for group in data["reading_room"]:
+        for item in group["items"]:
+            for subject in item["contexts"]:
+                context[subject].append(item)
+    photo_by_subject = {}
+    for photo in data["public_photos"]:
+        for tag in photo.get("tags", []):
+            if subject := tag.get("entity"):
+                photo_by_subject.setdefault(subject, photo)
     options = "".join(f'<option value="{section["id"]}">{escape(section["title"])}</option>' for section in data["sections"])
     parts.append(f'''<div class="filter" hidden id="filters"><label for="q">Find an entry</label>
       <input type="search" id="q" placeholder="Artist, shop, location, record…">
@@ -122,12 +159,17 @@ def render_archive(data, entities, sources, media, photos):
     for section in data["sections"]:
         section_id = section["id"]
         parts.append(f'<section id="{section_id}" class="section editorial"><div class="sectionhead"><h2>{escape(section["title"])}</h2><p>{escape(section["intro"])}</p></div>')
+        if context[section_id]:
+            parts.append(contextual_links(context[section_id], sources))
         if photos:
             parts.append(render_reference_stories(photos, section_id) + render_gallery(photos, section_id))
         if section_id in {"sound-lab", "field-notes"}:
             parts.append('<div class="feature">' + notes_md(f'content/{section_id}.md') + '</div>')
-        parts.append('<div class="entries">' + "".join(archive_entry(row, data, entities, sources, media)
-                      for row in data["entities"] if row["section"] == section_id) + '</div></section>')
+        entries = "".join(
+            archive_entry(row, data, entities, sources, media, context[row["id"]], photo_by_subject.get(row["id"]))
+            for row in data["entities"] if row["section"] == section_id
+        )
+        parts.append('<div class="entries">' + entries + '</div></section>')
     media_rows = "".join(f'<div id="media-{item["id"]}">{media_view(item, sources)}</div>'
                          for item in media.values() if item["display"] != "video")
     parts.append(f'<section id="visual-library" class="section"><h2>Media library</h2><div class="watch-grid">{media_rows}</div></section>')
@@ -143,17 +185,17 @@ def render_archive(data, entities, sources, media, photos):
     return "".join(parts)
 
 
-def render_reading_room(groups, sources):
-    out = ['<section id="reading-room" class="destination"><h1>Reading Room</h1>']
-    for group in groups:
-        out.append(f'<div class="reading-group"><h2>{escape(group["title"])}</h2><div class="reading-grid">')
-        for item in group["items"]:
-            source = sources[item["source_id"]]
-            out.append(f'''<article class="reading-item"><p class="kicker">{escape(item["format"])} · {escape(item["label"])}</p>
-              <h3>{source_link(source)}</h3><div class="meta">{escape(source["publisher"])}</div>
-              <p>{escape(item["why"])}</p></article>''')
-        out.append('</div></div>')
-    return "".join(out) + '</section>'
+def render_source_index():
+    return """
+    <section id="reading-room" class="destination">
+      <h1>Source notes</h1>
+      <p>Find interviews, records and films alongside the artists, shops and events they cover.</p>
+      <div class="linkrow">
+        <a href="archive.html#people">Artists</a>
+        <a href="archive.html#scenes">Shops, venues and organizers</a>
+        <a href="archive.html#archive">Source directory</a>
+      </div>
+    </section>"""
 
 
 def render_photo_archive(photos):
@@ -197,6 +239,39 @@ def featured_record(release, sources, image):
       </div></section>'''
 
 
+def render_scene_comparison(comparison, sources):
+    rows = []
+    for row in comparison["rows"]:
+        records = []
+        for record in row["records"]:
+            url = escape(sources[record["source"]]["url"], quote=True)
+            artist = escape(record["artist"])
+            title = escape(record["title"])
+            records.append(f'<li><a href="{url}">{artist} · <cite>{title}</cite></a></li>')
+        rows.append(f"""
+        <tr role="row">
+          <th scope="row" role="rowheader">{escape(row["place"])}</th>
+          <td role="cell"><strong>{escape(row["style"])}</strong><p>{escape(row["cue"])}</p></td>
+          <td role="cell"><ul role="list">{"".join(records)}</ul></td>
+        </tr>""")
+    return f"""
+      <section class="section comparison-section" id="compare-scenes">
+        <h2 id="comparison-heading">{escape(comparison["title"])}</h2>
+        <p class="journey-intro">{escape(comparison["intro"])}</p>
+        <table class="scene-comparison" role="table" aria-labelledby="comparison-heading">
+          <thead role="rowgroup">
+            <tr role="row">
+              <th scope="col" role="columnheader">Place</th>
+              <th scope="col" role="columnheader">Scene &amp; technique</th>
+              <th scope="col" role="columnheader">Start listening</th>
+            </tr>
+          </thead>
+          <tbody role="rowgroup">{"".join(rows)}
+          </tbody>
+        </table>
+      </section>"""
+
+
 def render_listen(data, entities, sources, media, image, opening_story):
     journey = data["journey"]
     tracks = []
@@ -220,13 +295,14 @@ def render_listen(data, entities, sources, media, image, opening_story):
           <p>{link("archive.html#" + entry["id"], "Archive entry ↗")}</p></details></div></article>''')
     videos = "".join(f'<div id="media-{item["id"]}">{media_view(item, sources)}</div>'
                      for item in media.values() if item["display"] == "video")
-    start_link = ""
+    routes = [link("#compare-scenes", "Compare house scenes")]
     if opening_story.get("listening"):
         start_url = story_url(opening_story) + "#start-listening"
-        start_link = f'<p class="listen-opening">{link(start_url, "Start with what I hear in LA house ↗")}</p>'
+        routes.append(link(start_url, "Start with what I hear in LA house ↗"))
     return f'''<div class="destination">
-      <h1>Listening Room</h1>{start_link}
-      {featured_record(journey.get("featured_release"), sources, image)}
+      <h1>Listening Room</h1>
+      <div class="linkrow listen-opening">{"".join(routes)}</div>
+      {featured_record(journey.get("featured_release"), sources, image)}{render_scene_comparison(journey["comparison"], sources)}
       <section class="journey" id="journey"><h2>{escape(journey["title"])}</h2>
         <p class="journey-intro">{escape(journey["intro"])}</p><div class="track-list">{"".join(tracks)}</div></section>
       <section class="section" id="watch"><h2>Watch</h2><div class="watch-grid">{videos}</div></section>
@@ -234,15 +310,19 @@ def render_listen(data, entities, sources, media, image, opening_story):
 
 
 def render_page(title, body, css, font_license, page_name, private, script="", home_url="index.html"):
-    choices = ((home_url, "Home"), ("listen.html", "Listen"), ("listen.html#watch", "Watch"), ("photos.html", "Photos"),
-               ("reading-room.html", "Reading Room"), ("archive.html", "Archive"))
-    if page_name == "index.html":
-        choices = (("#shops", "Shops"), ("#events", "Events"), ("#artists", "Artists")) + tuple(
-            (url, label) for url, label in choices if label not in {"Home", "Watch"}
-        )
+    home_anchor = "" if page_name == "index.html" else home_url
+    choices = (
+        (EDITORS_LETTER_PAGE, "About"),
+        (home_anchor + "#shops", "Shops"),
+        (home_anchor + "#events", "Events"),
+        (home_anchor + "#artists", "Artists"),
+        ("archive.html", "Archive"),
+    )
     nav = "".join(
-        f'<a href="{escape(url, quote=True)}"{" aria-current=page" if url == page_name else ""}>{label}</a>'
-        for url, label in choices if not (page_name == "index.html" and url == home_url)
+        f'<a href="{escape(url, quote=True)}"'
+        f'{" class=story-action" if url == EDITORS_LETTER_PAGE else ""}'
+        f'{" aria-current=page" if url == page_name else ""}>{label}</a>'
+        for url, label in choices
     )
     if page_name == "index.html":
         name = '<h1>Pacific Frequencies</h1><p>A French musician’s exploration of West Coast house.</p>'
@@ -309,7 +389,7 @@ def build(output, field_photos=False):
         page = render_page(title, body, css + extra_css, font_license, name, field_photos, script, output.name)
         path.write_text(page, encoding="utf-8")
 
-    home = render_front(data["homepage"], stories, local_photos, image)
+    home = render_front(data["homepage"], stories, entities, local_photos, image)
     legacy = {section_id: f"archive.html#{section_id}" for section_id in sections}
     legacy.update({entry_id: f"archive.html#{entry_id}" for entry_id in entities})
     legacy.update({"home-listening":"listen.html","archive":"archive.html#archive","visual-library":"archive.html#visual-library",
@@ -328,8 +408,10 @@ def build(output, field_photos=False):
     letter_css = (ROOT / "frontend/editors-letter.css").read_text()
     write(EDITORS_LETTER_PAGE, letter["title"], render_editors_letter(letter, sources, image, stories[0]), extra_css=letter_css)
     write("photos.html", "Photo archive", render_photo_archive(data["public_photos"]))
-    write("listen.html", "Listening Room", render_listen(data, entities, sources, media, image, stories[0]))
-    write("reading-room.html", "Reading Room", render_reading_room(data["reading_room"], sources))
+    comparison_css = (ROOT / "frontend/listening-comparison.css").read_text()
+    write("listen.html", "Listening Room", render_listen(data, entities, sources, media, image, stories[0]),
+          extra_css=comparison_css)
+    write("reading-room.html", "Source notes", render_source_index())
     write("archive.html", "Archive", render_archive(data, entities, sources, media, remaining), (ROOT / "frontend/main.js").read_text())
     for position, story in enumerate(stories):
         next_story = stories[position + 1] if position + 1 < len(stories) else None

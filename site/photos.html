@@ -210,6 +210,7 @@ details ul { padding-left: 1.2em; }
   row-gap: 2px;
 }
 .magazine-header nav a { padding-block: 3px; }
+.magazine-header nav .story-action { color: var(--accent); text-decoration: underline; }
 .masthead {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(140px, 19ch);
@@ -536,223 +537,239 @@ details ul { padding-left: 1.2em; }
 @media (max-width: 420px) {
   .photograph-grid { columns: 1; }
 }
+
+.archive-destinations { margin: 0 0 1.1rem; font-weight: 600; }
+.context-links {
+  list-style: none;
+  padding: 0;
+  margin: .9rem 0;
+}
+.context-links li { margin-block: .7rem; line-height: 1.45; }
+.context-links li > .meta { margin-inline-end: .32rem; }
+.context-links p {
+  margin: .2rem 0 0;
+  font-size: .875rem;
+  color: var(--muted);
+}
+.entry .entry-related { margin-top: .8rem; font-size: .875rem; }
+.teaser-copy .home-related { font-size: .875rem; }
 </style>
 </head>
 <body>
  <a class="skip" href="#main">Skip to content</a>
  <header class="magazine-header" id="top"><div class="mast">
-  <div class="masthead masthead-compact"><a href="index.html">Pacific Frequencies</a></div><nav aria-label="Editorial sections"><a href="index.html">Home</a><a href="listen.html">Listen</a><a href="listen.html#watch">Watch</a><a href="photos.html" aria-current=page>Photos</a><a href="reading-room.html">Reading Room</a><a href="archive.html">Archive</a></nav>
+  <div class="masthead masthead-compact"><a href="index.html">Pacific Frequencies</a></div><nav aria-label="Editorial sections"><a href="editors-letter.html" class=story-action>About</a><a href="index.html#shops">Shops</a><a href="index.html#events">Events</a><a href="index.html#artists">Artists</a><a href="archive.html">Archive</a></nav>
  </div></header>
  <main id="main"><div class="destination photo-archive">
       <h1>Photo archive</h1>
       <nav class="photograph-index" aria-label="Photo subjects"><a href="#photos-music">Record bins and shops</a><a href="#photos-scenes">Parties and spaces</a><a href="#photos-people">Behind the decks</a><a href="#photos-sound-lab">Sound systems and instruments</a><a href="#photos-culture">City and coast</a><a href="#photos-field-notes">Field notes</a></nav>
       <section id="photos-music" class="photograph-group">
-          <h2>Record bins and shops</h2><div class="photograph-grid"><figure class="documentary-photo" data-photo-number="28" data-caption-basis="supplied_context">
+          <h2>Record bins and shops</h2><div class="photograph-grid"><figure class="documentary-photo" id="photo-record-fair" data-photo-number="28" data-caption-basis="supplied_context">
       <div class="photo-frame"><a class="full-photograph" href="photos/record-fair.webp"><img src="photos/record-fair.webp" alt="Visitors browsing vinyl records in a bright indoor space."
         width="1300" height="975" loading="lazy" referrerpolicy="no-referrer" onerror="this.hidden=true"></a></div>
-      <figcaption>Visitors browsing records at the Agora pop-up during Under the Bridge; part of the same series as photographs 26, 27 and 29.<small class="photo-tags"><a href="archive.html#agora">Agora Records</a> · Under the Bridge</small></figcaption>
-    </figure><figure class="documentary-photo" data-photo-number="10" data-caption-basis="supplied_context">
+      <figcaption>Visitors browsing records at the Agora pop-up during Under the Bridge; part of the same series as photographs 26, 27 and 29.<small class="photo-tags"><a href="archive.html#agora">Agora Records</a> · <a href="archive.html#under-the-bridge">Under the Bridge</a></small></figcaption>
+    </figure><figure class="documentary-photo" id="photo-outdoor-decks" data-photo-number="10" data-caption-basis="supplied_context">
       <div class="photo-frame"><a class="full-photograph" href="photos/outdoor-decks.webp"><img src="photos/outdoor-decks.webp" alt="A DJ using two turntables at an outdoor booth."
         width="975" height="1300" loading="lazy" referrerpolicy="no-referrer" onerror="this.hidden=true"></a></div>
-      <figcaption>A Downtown Los Angeles vinyl fair featuring DJ sets, scratching and record digging.<small class="photo-tags">Downtown Los Angeles</small></figcaption>
-    </figure><figure class="documentary-photo" data-photo-number="13" data-caption-basis="supplied_context">
+      <figcaption>A Downtown Los Angeles vinyl fair featuring DJ sets, scratching and record digging.<small class="photo-tags">Downtown Los Angeles · <a href="archive.html#la-record-fairs">Los Angeles record fairs</a></small></figcaption>
+    </figure><figure class="documentary-photo" id="photo-agora-record-bins" data-photo-number="13" data-caption-basis="supplied_context">
       <div class="photo-frame"><a class="full-photograph" href="photos/agora-record-bins.webp"><img src="photos/agora-record-bins.webp" alt="Records in a shop bin labeled Local Labels."
         width="975" height="1300" loading="lazy" referrerpolicy="no-referrer" onerror="this.hidden=true"></a></div>
       <figcaption>The record bins at Agora Records, where Harold Al Souk came across releases from Paris label Maestropolis.<small class="photo-tags"><a href="archive.html#agora">Agora Records</a> · <a href="archive.html#maestropolis-records">Maestropolis Records</a> · Harold Al Souk · <a href="archive.html#lucas-moinet">Lucas Moinet</a></small></figcaption>
-    </figure><figure class="documentary-photo" data-photo-number="14" data-caption-basis="supplied_context">
+    </figure><figure class="documentary-photo" id="photo-maestropolis-volume-five" data-photo-number="14" data-caption-basis="supplied_context">
       <div class="photo-frame"><a class="full-photograph" href="photos/maestropolis-volume-five.webp"><img src="photos/maestropolis-volume-five.webp" alt="A Maestropolis record sleeve in the New Arrivals / Imports bin."
         width="975" height="1300" loading="lazy" referrerpolicy="no-referrer" onerror="this.hidden=true"></a></div>
       <figcaption>Maestropolis Various Artists Vol. 5 in the new arrivals at Agora Records.<small class="photo-tags"><a href="archive.html#agora">Agora Records</a> · <a href="archive.html#maestropolis-records">Maestropolis Records</a> · <a href="archive.html#lucas-moinet">Lucas Moinet</a> · <a href="archive.html#jeremy-groove">Jeremy Groove</a></small></figcaption>
-    </figure><figure class="documentary-photo" data-photo-number="7" data-caption-basis="supplied_context">
+    </figure><figure class="documentary-photo" id="photo-paper-sleeves" data-photo-number="7" data-caption-basis="supplied_context">
       <div class="photo-frame"><a class="full-photograph" href="photos/paper-sleeves.webp"><img src="photos/paper-sleeves.webp" alt="A case of well-worn record sleeves with handwritten notes."
         width="975" height="1300" loading="lazy" referrerpolicy="no-referrer" onerror="this.hidden=true"></a></div>
       <figcaption>Harold Al Souk’s great-aunt’s vinyl collection, consisting mainly of older rock records. A personal entry point into record collecting.</figcaption>
-    </figure><figure class="documentary-photo" data-photo-number="11" data-caption-basis="supplied_context">
+    </figure><figure class="documentary-photo" id="photo-dtla-vinyl-fair-stalls" data-photo-number="11" data-caption-basis="supplied_context">
       <div class="photo-frame"><a class="full-photograph" href="photos/dtla-vinyl-fair-stalls.webp"><img src="photos/dtla-vinyl-fair-stalls.webp" alt="People browsing crates of vinyl records under a covered market stall."
         width="975" height="1300" loading="lazy" referrerpolicy="no-referrer" onerror="this.hidden=true"></a></div>
-      <figcaption>Record stalls at the same Downtown LA vinyl fair, alongside DJ sets and scratching demonstrations.</figcaption>
-    </figure><figure class="documentary-photo" data-photo-number="22" data-caption-basis="supplied_context">
+      <figcaption>Record stalls at the same Downtown LA vinyl fair, alongside DJ sets and scratching demonstrations.<small class="photo-tags"><a href="archive.html#la-record-fairs">Los Angeles record fairs</a></small></figcaption>
+    </figure><figure class="documentary-photo" id="photo-highland-park-record-shop" data-photo-number="22" data-caption-basis="supplied_context">
       <div class="photo-frame"><a class="full-photograph" href="photos/highland-park-record-shop.webp"><img src="photos/highland-park-record-shop.webp" alt="Wooden bins of vinyl and records displayed on the walls of a shop."
         width="975" height="1300" loading="lazy" referrerpolicy="no-referrer" onerror="this.hidden=true"></a></div>
       <figcaption>A vinyl shop in Highland Park, Los Angeles. The exact shop name has not yet been confirmed.</figcaption>
-    </figure><figure class="documentary-photo" data-photo-number="26" data-caption-basis="supplied_context">
+    </figure><figure class="documentary-photo" id="photo-agora-under-bridge-26" data-photo-number="26" data-caption-basis="supplied_context">
       <div class="photo-frame"><a class="full-photograph" href="photos/agora-under-bridge-26.webp"><img src="photos/agora-under-bridge-26.webp" alt="Two people beside record crates and a turntable at a pop-up stall."
         width="1300" height="975" loading="lazy" referrerpolicy="no-referrer" onerror="this.hidden=true"></a></div>
-      <figcaption>Luke of Agora Records selling vinyl at an Under the Bridge event. The specific party and date are not yet confirmed.<small class="photo-tags"><a href="archive.html#agora">Agora Records</a> · Luke · Under the Bridge</small></figcaption>
-    </figure><figure class="documentary-photo" data-photo-number="27" data-caption-basis="supplied_context">
+      <figcaption>Luke of Agora Records selling vinyl at an Under the Bridge event. The specific party and date are not yet confirmed.<small class="photo-tags"><a href="archive.html#agora">Agora Records</a> · <a href="archive.html#luke">Luke</a> · <a href="archive.html#under-the-bridge">Under the Bridge</a></small></figcaption>
+    </figure><figure class="documentary-photo" id="photo-agora-under-bridge-27" data-photo-number="27" data-caption-basis="supplied_context">
       <div class="photo-frame"><a class="full-photograph" href="photos/agora-under-bridge-27.webp"><img src="photos/agora-under-bridge-27.webp" alt="A person standing behind a turntable and vinyl records at a pop-up stall."
         width="975" height="1300" loading="lazy" referrerpolicy="no-referrer" onerror="this.hidden=true"></a></div>
-      <figcaption>Luke at the Agora Records pop-up during Under the Bridge, with a turntable and records on display.<small class="photo-tags"><a href="archive.html#agora">Agora Records</a> · Luke · Under the Bridge</small></figcaption>
-    </figure><figure class="documentary-photo" data-photo-number="29" data-caption-basis="supplied_context">
+      <figcaption>Luke at the Agora Records pop-up during Under the Bridge, with a turntable and records on display.<small class="photo-tags"><a href="archive.html#agora">Agora Records</a> · <a href="archive.html#luke">Luke</a> · <a href="archive.html#under-the-bridge">Under the Bridge</a></small></figcaption>
+    </figure><figure class="documentary-photo" id="photo-agora-under-bridge-29" data-photo-number="29" data-caption-basis="supplied_context">
       <div class="photo-frame"><a class="full-photograph" href="photos/agora-under-bridge-29.webp"><img src="photos/agora-under-bridge-29.webp" alt="Record shoppers beside crates and turntables in a bright room."
         width="975" height="1300" loading="lazy" referrerpolicy="no-referrer" onerror="this.hidden=true"></a></div>
-      <figcaption>Another view of Agora Records selling vinyl during Under the Bridge. The specific event date remains unconfirmed.<small class="photo-tags"><a href="archive.html#agora">Agora Records</a> · Under the Bridge</small></figcaption>
-    </figure><figure class="documentary-photo" data-photo-number="30" data-caption-basis="supplied_context">
+      <figcaption>Another view of Agora Records selling vinyl during Under the Bridge. The specific event date remains unconfirmed.<small class="photo-tags"><a href="archive.html#agora">Agora Records</a> · <a href="archive.html#under-the-bridge">Under the Bridge</a></small></figcaption>
+    </figure><figure class="documentary-photo" id="photo-dtla-record-fair-2026-30" data-photo-number="30" data-caption-basis="supplied_context">
       <div class="photo-frame"><a class="full-photograph" href="photos/dtla-record-fair-2026-30.webp"><img src="photos/dtla-record-fair-2026-30.webp" alt="A large indoor hall with record vendors and people browsing."
         width="1300" height="975" loading="lazy" referrerpolicy="no-referrer" onerror="this.hidden=true"></a></div>
-      <figcaption>A Downtown Los Angeles vinyl fair in 2026, with independent sellers and collectors browsing together.</figcaption>
-    </figure><figure class="documentary-photo" data-photo-number="31" data-caption-basis="supplied_context">
+      <figcaption>A Downtown Los Angeles vinyl fair in 2026, with independent sellers and collectors browsing together.<small class="photo-tags"><a href="archive.html#la-record-fairs">Los Angeles record fairs</a></small></figcaption>
+    </figure><figure class="documentary-photo" id="photo-dtla-record-fair-2026-31" data-photo-number="31" data-caption-basis="supplied_context">
       <div class="photo-frame"><a class="full-photograph" href="photos/dtla-record-fair-2026-31.webp"><img src="photos/dtla-record-fair-2026-31.webp" alt="Visitors inspecting crates of records beside vendors in a bright market hall."
         width="1300" height="975" loading="lazy" referrerpolicy="no-referrer" onerror="this.hidden=true"></a></div>
-      <figcaption>Another view of the Downtown LA vinyl fair photographed in 2026.</figcaption>
-    </figure><figure class="documentary-photo" data-photo-reference="agora-vinyl-car" data-caption-basis="supplied_context">
+      <figcaption>Another view of the Downtown LA vinyl fair photographed in 2026.<small class="photo-tags"><a href="archive.html#la-record-fairs">Los Angeles record fairs</a></small></figcaption>
+    </figure><figure class="documentary-photo" id="photo-records-on-the-road" data-photo-reference="agora-vinyl-car" data-caption-basis="supplied_context">
       <div class="photo-frame"><a class="full-photograph" href="photos/records-on-the-road.webp"><img src="photos/records-on-the-road.webp" alt="White Chevrolet carrying crates of vinyl records in a sunlit alley beside a mural and red flowers."
         width="1180" height="1600" loading="lazy" referrerpolicy="no-referrer" onerror="this.hidden=true"></a></div>
       <figcaption>A Chevrolet loaded with vinyl, from the supplied Agora collection.<small class="photo-tags"><a href="archive.html#agora">Agora Records</a> · Vinyl</small></figcaption>
     </figure></div></section><section id="photos-scenes" class="photograph-group">
-          <h2>Parties and spaces</h2><div class="photograph-grid"><figure class="documentary-photo" data-photo-number="42" data-caption-basis="supplied_context" data-capture-date="2026-12-27">
+          <h2>Parties and spaces</h2><div class="photograph-grid"><figure class="documentary-photo" id="photo-bridge-at-twilight" data-photo-number="42" data-caption-basis="supplied_context" data-capture-date="2026-12-27">
       <div class="photo-frame"><a class="full-photograph" href="photos/bridge-at-twilight.webp"><img src="photos/bridge-at-twilight.webp" alt="An outdoor crowd beneath illuminated bridge arches at twilight."
         width="975" height="1300" loading="lazy" referrerpolicy="no-referrer" onerror="this.hidden=true"></a></div>
-      <figcaption>Under the Bridge, Sunday Sessions LA on December 27, 2026, with HANK, Luke, Krane and others on the lineup.<small class="photo-tags"><a href="archive.html#hank">HANK</a> · Luke · <a href="archive.html#krane">Krane</a> · <a href="archive.html#sunday-sessions">Sunday Sessions LA</a></small></figcaption>
-    </figure><figure class="documentary-photo" data-photo-number="12" data-caption-basis="supplied_context">
+      <figcaption>Under the Bridge, Sunday Sessions LA on December 27, 2026, with HANK, Luke, Krane and others on the lineup.<small class="photo-tags"><a href="archive.html#hank">HANK</a> · <a href="archive.html#luke">Luke</a> · <a href="archive.html#krane">Krane</a> · <a href="archive.html#sunday-sessions">Sunday Sessions LA</a> · <a href="archive.html#under-the-bridge">Under the Bridge</a></small></figcaption>
+    </figure><figure class="documentary-photo" id="photo-warehouse-load-in" data-photo-number="12" data-caption-basis="supplied_context">
       <div class="photo-frame"><a class="full-photograph" href="photos/warehouse-load-in.webp"><img src="photos/warehouse-load-in.webp" alt="Equipment cases and trusses inside a brick warehouse."
         width="1300" height="975" loading="lazy" referrerpolicy="no-referrer" onerror="this.hidden=true"></a></div>
       <figcaption>MELT organizers preparing the warehouse venue before the event, with sound and lighting equipment being assembled.<small class="photo-tags"><a href="archive.html#melt">MELT</a></small></figcaption>
-    </figure><figure class="documentary-photo" data-photo-number="1" data-caption-basis="visual_description">
+    </figure><figure class="documentary-photo" id="photo-golden-light-in-the-room" data-photo-number="1" data-caption-basis="visual_description">
       <div class="photo-frame"><a class="full-photograph" href="photos/golden-light-in-the-room.webp"><img src="photos/golden-light-in-the-room.webp" alt="A mirror ball hangs above the crowd near the DJ booth."
         width="900" height="1350" loading="lazy" referrerpolicy="no-referrer" onerror="this.hidden=true"></a></div>
       <figcaption>A mirror ball hangs above the crowd near the DJ booth.</figcaption>
-    </figure><figure class="documentary-photo" data-photo-number="2" data-caption-basis="supplied_context">
+    </figure><figure class="documentary-photo" id="photo-shonky-under-bridge" data-photo-number="2" data-caption-basis="supplied_context">
       <div class="photo-frame"><a class="full-photograph" href="photos/shonky-under-bridge.webp"><img src="photos/shonky-under-bridge.webp" alt="A daytime dancefloor beneath the bridge."
         width="731" height="1300" loading="lazy" referrerpolicy="no-referrer" onerror="this.hidden=true"></a></div>
-      <figcaption>A sunset party welcoming Shonky from France, with Lubelski on warm-up duties. Harold Al Souk recalls the atmosphere as especially memorable.<small class="photo-tags">Shonky · <a href="archive.html#lubelski">Lubelski</a></small></figcaption>
-    </figure><figure class="documentary-photo" data-photo-number="4" data-caption-basis="supplied_context" data-capture-date="2026-12-27">
+      <figcaption>A sunset party welcoming Shonky from France, with Lubelski on warm-up duties. Harold Al Souk recalls the atmosphere as especially memorable.<small class="photo-tags">Shonky · <a href="archive.html#lubelski">Lubelski</a> · <a href="archive.html#under-the-bridge">Under the Bridge</a></small></figcaption>
+    </figure><figure class="documentary-photo" id="photo-sunday-sessions-bridge-night" data-photo-number="4" data-caption-basis="supplied_context" data-capture-date="2026-12-27">
       <div class="photo-frame"><a class="full-photograph" href="photos/sunday-sessions-bridge-night.webp"><img src="photos/sunday-sessions-bridge-night.webp" alt="Red-lit crowd and stage."
         width="731" height="1300" loading="lazy" referrerpolicy="no-referrer" onerror="this.hidden=true"></a></div>
-      <figcaption>Sunday Sessions LA at Under the Bridge, with HANK, Luke, Krane and others on the lineup, December 27, 2026.<small class="photo-tags"><a href="archive.html#hank">HANK</a> · Luke · <a href="archive.html#krane">Krane</a> · <a href="archive.html#sunday-sessions">Sunday Sessions LA</a></small></figcaption>
-    </figure><figure class="documentary-photo" data-photo-number="32" data-caption-basis="supplied_context">
+      <figcaption>Sunday Sessions LA at Under the Bridge, with HANK, Luke, Krane and others on the lineup, December 27, 2026.<small class="photo-tags"><a href="archive.html#hank">HANK</a> · <a href="archive.html#luke">Luke</a> · <a href="archive.html#krane">Krane</a> · <a href="archive.html#sunday-sessions">Sunday Sessions LA</a> · <a href="archive.html#under-the-bridge">Under the Bridge</a></small></figcaption>
+    </figure><figure class="documentary-photo" id="photo-listening-space" data-photo-number="32" data-caption-basis="supplied_context">
       <div class="photo-frame"><a class="full-photograph" href="photos/listening-space.webp"><img src="photos/listening-space.webp" alt="Records displayed against a brick wall in a wood-furnished listening space."
         width="975" height="1300" loading="lazy" referrerpolicy="no-referrer" onerror="this.hidden=true"></a></div>
       <figcaption>A record shop and café on Melrose, recalled by Harold Al Souk as Dialogue LA. The exact name and reported closure remain to be confirmed.</figcaption>
-    </figure><figure class="documentary-photo" data-photo-number="33" data-caption-basis="supplied_context">
+    </figure><figure class="documentary-photo" id="photo-listening-architecture" data-photo-number="33" data-caption-basis="supplied_context">
       <div class="photo-frame"><a class="full-photograph" href="photos/listening-architecture.webp"><img src="photos/listening-architecture.webp" alt="A tall brick-and-wood interior with distinctive mounted loudspeakers."
         width="975" height="1300" loading="lazy" referrerpolicy="no-referrer" onerror="this.hidden=true"></a></div>
       <figcaption>The same Melrose vinyl shop and café, with dedicated loudspeakers and a listening area. Its exact name and current status remain unconfirmed.</figcaption>
-    </figure><figure class="documentary-photo" data-photo-number="36" data-caption-basis="supplied_context">
+    </figure><figure class="documentary-photo" id="photo-hudl-hazy-capes-afterhours" data-photo-number="36" data-caption-basis="supplied_context">
       <div class="photo-frame"><a class="full-photograph" href="photos/hudl-hazy-capes-afterhours.webp"><img src="photos/hudl-hazy-capes-afterhours.webp" alt="Crowd beneath large white fabric drapes."
         width="975" height="1300" loading="lazy" referrerpolicy="no-referrer" onerror="this.hidden=true"></a></div>
       <figcaption>An afterparty featuring HUdL, Hazy Trip and Capes, recalled by Harold Al Souk as taking place in November or December 2026.<small class="photo-tags">HUdL · Hazy Trip · Capes</small></figcaption>
-    </figure><figure class="documentary-photo" data-photo-number="37" data-caption-basis="visual_description">
+    </figure><figure class="documentary-photo" id="photo-temporary-room" data-photo-number="37" data-caption-basis="visual_description">
       <div class="photo-frame"><a class="full-photograph" href="photos/temporary-room.webp"><img src="photos/temporary-room.webp" alt="Gathering beneath white fabric draped across the ceiling."
         width="975" height="1300" loading="lazy" referrerpolicy="no-referrer" onerror="this.hidden=true"></a></div>
       <figcaption>White drapery suspended above a crowd creates a temporary interior.</figcaption>
-    </figure><figure class="documentary-photo" data-photo-number="46" data-caption-basis="supplied_context">
+    </figure><figure class="documentary-photo" id="photo-magenta-room" data-photo-number="46" data-caption-basis="supplied_context">
       <div class="photo-frame"><a class="full-photograph" href="photos/magenta-room.webp"><img src="photos/magenta-room.webp" alt="A purple-lit gathering in an industrial interior."
         width="975" height="1300" loading="lazy" referrerpolicy="no-referrer" onerror="this.hidden=true"></a></div>
       <figcaption>A small DIY party at the Hangar at Venice Airport, as described by Harold Al Souk.</figcaption>
-    </figure><figure class="documentary-photo" data-photo-number="62" data-caption-basis="visual_description">
+    </figure><figure class="documentary-photo" id="photo-blue-light-over-the-crowd" data-photo-number="62" data-caption-basis="visual_description">
       <div class="photo-frame"><a class="full-photograph" href="photos/blue-light-over-the-crowd.webp"><img src="photos/blue-light-over-the-crowd.webp" alt="Blue spotlights sweep over an audience facing the stage."
         width="1012" height="1350" loading="lazy" referrerpolicy="no-referrer" onerror="this.hidden=true"></a></div>
       <figcaption>Blue spotlights sweep over an audience facing the stage.</figcaption>
-    </figure><figure class="documentary-photo" data-photo-number="78" data-caption-basis="supplied_context">
+    </figure><figure class="documentary-photo" id="photo-luke-under-bridge-78" data-photo-number="78" data-caption-basis="supplied_context">
       <div class="photo-frame"><a class="full-photograph" href="photos/luke-under-bridge-78.webp"><img src="photos/luke-under-bridge-78.webp" alt="A red-lit stage beneath a bridge."
         width="975" height="1300" loading="lazy" referrerpolicy="no-referrer" onerror="this.hidden=true"></a></div>
-      <figcaption>Luke playing at Under the Bridge. The specific party and date are not recalled.<small class="photo-tags">Luke</small></figcaption>
-    </figure><figure class="documentary-photo" data-photo-number="79" data-caption-basis="supplied_context">
+      <figcaption>Luke playing at Under the Bridge. The specific party and date are not recalled.<small class="photo-tags"><a href="archive.html#luke">Luke</a> · <a href="archive.html#under-the-bridge">Under the Bridge</a></small></figcaption>
+    </figure><figure class="documentary-photo" id="photo-bridge-after-dark" data-photo-number="79" data-caption-basis="supplied_context">
       <div class="photo-frame"><a class="full-photograph" href="photos/bridge-after-dark.webp"><img src="photos/bridge-after-dark.webp" alt="Silhouettes in a red-lit gathering beneath a bridge."
         width="1275" height="1700" loading="lazy" referrerpolicy="no-referrer" onerror="this.hidden=true"></a></div>
-      <figcaption>Luke playing at Under the Bridge; the specific party and date are not recalled.<small class="photo-tags">Luke · Under the Bridge</small></figcaption>
-    </figure><figure class="documentary-photo" data-photo-number="80" data-caption-basis="supplied_context">
+      <figcaption>Luke playing at Under the Bridge; the specific party and date are not recalled.<small class="photo-tags"><a href="archive.html#luke">Luke</a> · <a href="archive.html#under-the-bridge">Under the Bridge</a></small></figcaption>
+    </figure><figure class="documentary-photo" id="photo-luke-under-bridge-80" data-photo-number="80" data-caption-basis="supplied_context">
       <div class="photo-frame"><a class="full-photograph" href="photos/luke-under-bridge-80.webp"><img src="photos/luke-under-bridge-80.webp" alt="A crowd facing a red-lit stage beneath bridge arches."
         width="975" height="1300" loading="lazy" referrerpolicy="no-referrer" onerror="this.hidden=true"></a></div>
-      <figcaption>The dancefloor during Luke’s set at Under the Bridge; the specific party and date are unconfirmed.<small class="photo-tags">Luke</small></figcaption>
-    </figure><figure class="documentary-photo" data-photo-reference="yoon-after-dark" data-caption-basis="supplied_context">
+      <figcaption>The dancefloor during Luke’s set at Under the Bridge; the specific party and date are unconfirmed.<small class="photo-tags"><a href="archive.html#luke">Luke</a> · <a href="archive.html#under-the-bridge">Under the Bridge</a></small></figcaption>
+    </figure><figure class="documentary-photo" id="photo-yoon-lights-after-dark" data-photo-reference="yoon-after-dark" data-caption-basis="supplied_context">
       <div class="photo-frame"><a class="full-photograph" href="photos/yoon-lights-after-dark.webp"><img src="photos/yoon-lights-after-dark.webp" alt="Nighttime dancefloor with red hexagonal light panels and speakers."
         width="1600" height="1067" loading="lazy" referrerpolicy="no-referrer" onerror="this.hidden=true"></a></div>
       <figcaption>YOON after dark, in a reference image supplied by Harold Al Souk. The edition and photographer are unconfirmed.<small class="photo-tags"><a href="archive.html#yoon">YOON Fest</a></small></figcaption>
     </figure></div></section><section id="photos-people" class="photograph-group">
-          <h2>Behind the decks</h2><div class="photograph-grid"><figure class="documentary-photo" data-photo-number="70" data-caption-basis="supplied_context">
+          <h2>Behind the decks</h2><div class="photograph-grid"><figure class="documentary-photo" id="photo-warm-room" data-photo-number="70" data-caption-basis="supplied_context">
       <div class="photo-frame"><a class="full-photograph" href="photos/warm-room.webp"><img src="photos/warm-room.webp" alt="A DJ booth beneath warm globe lights."
         width="975" height="1300" loading="lazy" referrerpolicy="no-referrer" onerror="this.hidden=true"></a></div>
       <figcaption>Kapote radio show at We Are on Air, outdoors on Sunset Boulevard.<small class="photo-tags">Kapote</small></figcaption>
-    </figure><figure class="documentary-photo" data-photo-number="81" data-caption-basis="supplied_context">
+    </figure><figure class="documentary-photo" id="photo-luke-under-bridge-81" data-photo-number="81" data-caption-basis="supplied_context">
       <div class="photo-frame"><a class="full-photograph" href="photos/luke-under-bridge-81.webp"><img src="photos/luke-under-bridge-81.webp" alt="A DJ booth and lighting trusses at night."
         width="975" height="1300" loading="lazy" referrerpolicy="no-referrer" onerror="this.hidden=true"></a></div>
-      <figcaption>A booth-side view from Luke’s appearance at Under the Bridge; the specific party and date are unconfirmed.<small class="photo-tags">Luke</small></figcaption>
+      <figcaption>A booth-side view from Luke’s appearance at Under the Bridge; the specific party and date are unconfirmed.<small class="photo-tags"><a href="archive.html#luke">Luke</a> · <a href="archive.html#under-the-bridge">Under the Bridge</a></small></figcaption>
     </figure></div></section><section id="photos-sound-lab" class="photograph-group">
-          <h2>Sound systems and instruments</h2><div class="photograph-grid"><figure class="documentary-photo" data-photo-number="75" data-caption-basis="supplied_context">
+          <h2>Sound systems and instruments</h2><div class="photograph-grid"><figure class="documentary-photo" id="photo-sound-system-selector" data-photo-number="75" data-caption-basis="supplied_context">
       <div class="photo-frame"><a class="full-photograph" href="photos/sound-system-selector.webp"><img src="photos/sound-system-selector.webp" alt="A selector beside a turntable and stacked audio hardware."
         width="975" height="1300" loading="lazy" referrerpolicy="no-referrer" onerror="this.hidden=true"></a></div>
       <figcaption>Channel One Dub Siren at MELT / Agora Warehouse: reggae and dub sound-system culture, a point of interest in Harold Al Souk’s exploration of the LA scene.<small class="photo-tags">Channel One Dub Siren · <a href="archive.html#melt">MELT</a></small></figcaption>
-    </figure><figure class="documentary-photo" data-photo-number="21" data-caption-basis="supplied_context">
+    </figure><figure class="documentary-photo" id="photo-future-music-effects" data-photo-number="21" data-caption-basis="supplied_context">
       <div class="photo-frame"><a class="full-photograph" href="photos/future-music-effects.webp"><img src="photos/future-music-effects.webp" alt="Stacked rack-mounted audio processors with knobs and displays."
         width="1300" height="975" loading="lazy" referrerpolicy="no-referrer" onerror="this.hidden=true"></a></div>
       <figcaption>A rack of audio effects at Future Music in Highland Park.<small class="photo-tags"><a href="archive.html#future-music">Future Music</a></small></figcaption>
-    </figure><figure class="documentary-photo" data-photo-number="57" data-caption-basis="supplied_context">
+    </figure><figure class="documentary-photo" id="photo-namm-modular" data-photo-number="57" data-caption-basis="supplied_context">
       <div class="photo-frame"><a class="full-photograph" href="photos/namm-modular.webp"><img src="photos/namm-modular.webp" alt="Rows of modular synthesizer panels and patch points above a keyboard."
         width="1300" height="975" loading="lazy" referrerpolicy="no-referrer" onerror="this.hidden=true"></a></div>
       <figcaption>A modular synthesizer display at the NAMM Show in Anaheim.<small class="photo-tags">NAMM Show</small></figcaption>
-    </figure><figure class="documentary-photo" data-photo-number="20" data-caption-basis="supplied_context">
+    </figure><figure class="documentary-photo" id="photo-rotary-controls" data-photo-number="20" data-caption-basis="supplied_context">
       <div class="photo-frame"><a class="full-photograph" href="photos/rotary-controls.webp"><img src="photos/rotary-controls.webp" alt="A dark rotary mixer with round meters and knobs next to a turntable."
         width="975" height="1300" loading="lazy" referrerpolicy="no-referrer" onerror="this.hidden=true"></a></div>
       <figcaption>A classic hi-fi rotary mixer at Thatcher’s Wine in Brentwood. The exact mixer make and model remain unconfirmed.<small class="photo-tags"><a href="archive.html#thatchers-wine">Thatcher’s Wine</a></small></figcaption>
-    </figure><figure class="documentary-photo" data-photo-number="35" data-caption-basis="visual_description">
+    </figure><figure class="documentary-photo" id="photo-quadraverb-front-panel" data-photo-number="35" data-caption-basis="visual_description">
       <div class="photo-frame"><a class="full-photograph" href="photos/quadraverb-front-panel.webp"><img src="photos/quadraverb-front-panel.webp" alt="The front controls of an Alesis QuadraVerb rack effects unit."
         width="1012" height="1350" loading="lazy" referrerpolicy="no-referrer" onerror="this.hidden=true"></a></div>
       <figcaption>The front controls of an Alesis QuadraVerb rack effects unit.</figcaption>
-    </figure><figure class="documentary-photo" data-photo-number="40" data-caption-basis="supplied_context">
+    </figure><figure class="documentary-photo" id="photo-silver-lake-speaker-installation" data-photo-number="40" data-caption-basis="supplied_context">
       <div class="photo-frame"><a class="full-photograph" href="photos/silver-lake-speaker-installation.webp"><img src="photos/silver-lake-speaker-installation.webp" alt="An open wooden audio cabinet containing electronics and cables."
         width="975" height="1300" loading="lazy" referrerpolicy="no-referrer" onerror="this.hidden=true"></a></div>
       <figcaption>A sound-system installation inside a clothing store in Silver Lake. The store name has not yet been confirmed.</figcaption>
-    </figure><figure class="documentary-photo" data-photo-number="41" data-caption-basis="supplied_context">
+    </figure><figure class="documentary-photo" id="photo-speaker-cabinet" data-photo-number="41" data-caption-basis="supplied_context">
       <div class="photo-frame"><a class="full-photograph" href="photos/speaker-cabinet.webp"><img src="photos/speaker-cabinet.webp" alt="A wooden loudspeaker enclosure with a visible horn and large driver."
         width="975" height="1300" loading="lazy" referrerpolicy="no-referrer" onerror="this.hidden=true"></a></div>
       <figcaption>Another view of the same sound-system installation in a Silver Lake clothing store, showing the horn and driver within a wooden enclosure.</figcaption>
-    </figure><figure class="documentary-photo" data-photo-number="43" data-caption-basis="visual_description">
+    </figure><figure class="documentary-photo" id="photo-red-keyboard-controls" data-photo-number="43" data-caption-basis="visual_description">
       <div class="photo-frame"><a class="full-photograph" href="photos/red-keyboard-controls.webp"><img src="photos/red-keyboard-controls.webp" alt="A close view of switches and displays on a red keyboard."
         width="1012" height="1350" loading="lazy" referrerpolicy="no-referrer" onerror="this.hidden=true"></a></div>
       <figcaption>A close view of switches and displays on a red keyboard.</figcaption>
-    </figure><figure class="documentary-photo" data-photo-number="50" data-caption-basis="supplied_context">
+    </figure><figure class="documentary-photo" id="photo-thatchers-sound-system" data-photo-number="50" data-caption-basis="supplied_context">
       <div class="photo-frame"><a class="full-photograph" href="photos/thatchers-sound-system.webp"><img src="photos/thatchers-sound-system.webp" alt="Two turntables, a mixer with illuminated controls and wooden audio furniture."
         width="975" height="1300" loading="lazy" referrerpolicy="no-referrer" onerror="this.hidden=true"></a></div>
       <figcaption>The audiophile setup at Thatcher’s Wine in Brentwood. Harold Al Souk helps with the sound-system and mixer setup, connecting his engineering practice with local listening culture.<small class="photo-tags"><a href="archive.html#thatchers-wine">Thatcher’s Wine</a> · Harold Al Souk</small></figcaption>
-    </figure><figure class="documentary-photo" data-photo-number="58" data-caption-basis="visual_description">
+    </figure><figure class="documentary-photo" id="photo-circular-light-in-the-studio" data-photo-number="58" data-caption-basis="visual_description">
       <div class="photo-frame"><a class="full-photograph" href="photos/circular-light-in-the-studio.webp"><img src="photos/circular-light-in-the-studio.webp" alt="A circular ceiling light glows above an audio setup."
         width="1012" height="1350" loading="lazy" referrerpolicy="no-referrer" onerror="this.hidden=true"></a></div>
       <figcaption>A circular ceiling light glows above an audio setup.</figcaption>
-    </figure><figure class="documentary-photo" data-photo-number="59" data-caption-basis="visual_description">
+    </figure><figure class="documentary-photo" id="photo-instruments-on-the-table" data-photo-number="59" data-caption-basis="visual_description">
       <div class="photo-frame"><a class="full-photograph" href="photos/instruments-on-the-table.webp"><img src="photos/instruments-on-the-table.webp" alt="Electronic instruments and their controls laid out on a table."
         width="1012" height="1350" loading="lazy" referrerpolicy="no-referrer" onerror="this.hidden=true"></a></div>
       <figcaption>Electronic instruments and their controls laid out on a table.</figcaption>
-    </figure><figure class="documentary-photo" data-photo-number="77" data-caption-basis="supplied_context">
+    </figure><figure class="documentary-photo" id="photo-sound-system-details" data-photo-number="77" data-caption-basis="supplied_context">
       <div class="photo-frame"><a class="full-photograph" href="photos/sound-system-details.webp"><img src="photos/sound-system-details.webp" alt="Audio equipment in a blue and green-lit brick interior."
         width="975" height="1300" loading="lazy" referrerpolicy="no-referrer" onerror="this.hidden=true"></a></div>
       <figcaption>Another view of the Channel One Dub Siren event at MELT / Agora Warehouse.<small class="photo-tags">Channel One Dub Siren · <a href="archive.html#melt">MELT</a></small></figcaption>
     </figure></div></section><section id="photos-culture" class="photograph-group">
-          <h2>City and coast</h2><div class="photograph-grid"><figure class="documentary-photo" data-photo-number="17" data-caption-basis="supplied_context">
+          <h2>City and coast</h2><div class="photograph-grid"><figure class="documentary-photo" id="photo-palms-and-public-space" data-photo-number="17" data-caption-basis="supplied_context">
       <div class="photo-frame"><a class="full-photograph" href="photos/palms-and-public-space.webp"><img src="photos/palms-and-public-space.webp" alt="A sandy beach, palms and people gathered near Venice Skatepark."
         width="975" height="1300" loading="lazy" referrerpolicy="no-referrer" onerror="this.hidden=true"></a></div>
-      <figcaption>The beachside setting of Mochakk’s free Tricks &amp; Tracks event at Venice Skatepark in May 2025, attended by Harold Al Souk. Skateboarding and electronic music shared the same public space.<small class="photo-tags">Mochakk · Harold Al Souk · Venice Skatepark</small></figcaption>
-    </figure><figure class="documentary-photo" data-photo-number="49" data-caption-basis="supplied_context">
+      <figcaption>The beachside setting of Mochakk’s free Tricks &amp; Tracks event at Venice Skatepark in May 2025, attended by Harold Al Souk. Skateboarding and electronic music shared the same public space.<small class="photo-tags">Mochakk · Harold Al Souk · Venice Skatepark · <a href="archive.html#mochakk-venice-skatepark">Tricks &amp; Tracks</a></small></figcaption>
+    </figure><figure class="documentary-photo" id="photo-san-vicente-sunset" data-photo-number="49" data-caption-basis="supplied_context">
       <div class="photo-frame"><a class="full-photograph" href="photos/san-vicente-sunset.webp"><img src="photos/san-vicente-sunset.webp" alt="An orange sunset over the ocean beyond a dark coastal bluff."
         width="1700" height="1275" loading="lazy" referrerpolicy="no-referrer" onerror="this.hidden=true"></a></div>
       <figcaption>The Pacific at sunset from San Vicente in the Los Angeles coastal area.</figcaption>
-    </figure><figure class="documentary-photo" data-photo-number="9" data-caption-basis="supplied_context">
+    </figure><figure class="documentary-photo" id="photo-mountains-meet-sea" data-photo-number="9" data-caption-basis="supplied_context">
       <div class="photo-frame"><a class="full-photograph" href="photos/mountains-meet-sea.webp"><img src="photos/mountains-meet-sea.webp" alt="Beach and coastal mountains viewed from above in clear daylight."
         width="1300" height="975" loading="lazy" referrerpolicy="no-referrer" onerror="this.hidden=true"></a></div>
       <figcaption>The Pacific coast viewed from Palisades Park in Santa Monica, looking toward the mountains and the shoreline.</figcaption>
-    </figure><figure class="documentary-photo" data-photo-number="16" data-caption-basis="visual_description">
+    </figure><figure class="documentary-photo" id="photo-sunset-over-the-sand" data-photo-number="16" data-caption-basis="visual_description">
       <div class="photo-frame"><a class="full-photograph" href="photos/sunset-over-the-sand.webp"><img src="photos/sunset-over-the-sand.webp" alt="The sun drops toward the horizon beyond the beach."
         width="1012" height="1350" loading="lazy" referrerpolicy="no-referrer" onerror="this.hidden=true"></a></div>
       <figcaption>The sun drops toward the horizon beyond the beach.</figcaption>
-    </figure><figure class="documentary-photo" data-photo-number="64" data-caption-basis="supplied_context">
+    </figure><figure class="documentary-photo" id="photo-coastal-road" data-photo-number="64" data-caption-basis="supplied_context">
       <div class="photo-frame"><a class="full-photograph" href="photos/coastal-road.webp"><img src="photos/coastal-road.webp" alt="Sunlight reflecting off the ocean next to the coastal highway."
         width="1300" height="975" loading="lazy" referrerpolicy="no-referrer" onerror="this.hidden=true"></a></div>
       <figcaption>The Pacific Ocean seen along Pacific Coast Highway, a personal field observation of California’s coastal landscape.</figcaption>
-    </figure><figure class="documentary-photo" data-photo-number="15" data-caption-basis="visual_description">
+    </figure><figure class="documentary-photo" id="photo-gathering-by-the-beach" data-photo-number="15" data-caption-basis="visual_description">
       <div class="photo-frame"><a class="full-photograph" href="photos/gathering-by-the-beach.webp"><img src="photos/gathering-by-the-beach.webp" alt="People on a sandy beach with palm trees and a clear blue sky."
         width="1200" height="1600" loading="lazy" referrerpolicy="no-referrer" onerror="this.hidden=true"></a></div>
       <figcaption>A crowd gathers on the sand in late sunlight.<small class="photo-tags">Daylight</small></figcaption>
-    </figure><figure class="documentary-photo" data-photo-number="48" data-caption-basis="visual_description">
+    </figure><figure class="documentary-photo" id="photo-coast-at-dusk" data-photo-number="48" data-caption-basis="visual_description">
       <div class="photo-frame"><a class="full-photograph" href="photos/coast-at-dusk.webp"><img src="photos/coast-at-dusk.webp" alt="Dark shoreline and ocean below a narrow orange horizon."
         width="1200" height="1600" loading="lazy" referrerpolicy="no-referrer" onerror="this.hidden=true"></a></div>
       <figcaption>A band of orange light hangs over the ocean at dusk.<small class="photo-tags">Dusk</small></figcaption>
     </figure></div></section><section id="photos-field-notes" class="photograph-group">
-          <h2>Field notes</h2><div class="photograph-grid"><figure class="documentary-photo" data-photo-number="51" data-caption-basis="supplied_context">
+          <h2>Field notes</h2><div class="photograph-grid"><figure class="documentary-photo" id="photo-prophet-studio-visit" data-photo-number="51" data-caption-basis="supplied_context">
       <div class="photo-frame"><a class="full-photograph" href="photos/prophet-studio-visit.webp"><img src="photos/prophet-studio-visit.webp" alt="A musician seated at a keyboard synthesizer in a home studio."
         width="975" height="1300" loading="lazy" referrerpolicy="no-referrer" onerror="this.hidden=true"></a></div>
       <figcaption>Harold Al Souk testing a Prophet synthesizer at a friend’s home. The exact model has not yet been confirmed.<small class="photo-tags">Harold Al Souk</small></figcaption>
-    </figure><figure class="documentary-photo" data-photo-number="85" data-caption-basis="supplied_context">
+    </figure><figure class="documentary-photo" id="photo-wearabouts-justjoe" data-photo-number="85" data-caption-basis="supplied_context">
       <div class="photo-frame"><a class="full-photograph" href="photos/wearabouts-justjoe.webp"><img src="photos/wearabouts-justjoe.webp" alt="Black-and-white photograph of a DJ booth beneath disco balls."
         width="1040" height="1300" loading="lazy" referrerpolicy="no-referrer" onerror="this.hidden=true"></a></div>
       <figcaption>JustJoe at Wearabouts LA, Bar Franca. Harold Al Souk also played at the party and identifies himself behind JustJoe in this photograph.<small class="photo-tags">JustJoe · Harold Al Souk</small></figcaption>
