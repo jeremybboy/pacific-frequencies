@@ -240,12 +240,13 @@ details ul { padding-left: 1.2em; }
 }
 .cover-story {
   display: grid;
-  grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: clamp(20px, 4vw, 58px);
   align-items: start;
   padding-block: clamp(25px, 4.6vw, 64px);
   border-bottom: 1px solid var(--line);
 }
+.cover-story > figure { width: min(100%, 465px); }
 .cover-copy { align-self: center; }
 .cover-copy h2 {
   font-size: clamp(2.55rem, 4.9vw, 4.25rem);
@@ -276,18 +277,45 @@ details ul { padding-left: 1.2em; }
 .documentary-photo .photo-fallback:focus-within { z-index: 2; }
 .documentary-photo figcaption { max-width: 72ch; }
 
-.featured-stories {
-  padding-block: clamp(31px, 5vw, 70px);
+.home-section {
+  padding-block: clamp(28px, 5vw, 64px);
   border-bottom: 1px solid var(--line);
 }
-.featured-stories h2 { margin-bottom: .7em; }
-.featured-grid {
+.home-section h2 { margin-bottom: .55em; }
+.home-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.2fr) minmax(0, .85fr);
-  gap: clamp(25px, 5vw, 74px);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(17px, 3vw, 42px);
   align-items: start;
 }
-.feature-teaser:nth-child(2) { margin-top: clamp(14px, 4vw, 52px); }
+.home-grid-shops { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.home-card > figure figcaption { display: none; }
+.home-card .photo-frame, .home-card > .field-photo img { aspect-ratio: 4 / 3; }
+.home-card .photo-frame { display: block; }
+.home-card .photo-frame img { position: absolute; inset: 0; }
+.home-card .photo-frame img, .home-card > .field-photo img {
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+}
+.home-card [data-photo-number="4"] img { object-position: 50% 76%; }
+.home-atmosphere { margin-top: clamp(1.8rem, 4vw, 3.5rem); }
+.home-atmosphere h3 { margin-bottom: .75em; }
+.home-atmosphere img { aspect-ratio: 3 / 4; object-fit: cover; }
+.home-atmosphere .photo-tags { display: none; }
+.artist-index {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0 clamp(14px, 3vw, 40px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.artist-index li {
+  padding-block: .6rem;
+  border-top: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
 .teaser-copy { margin-top: 1rem; }
 .teaser-copy h3 {
   font-size: clamp(1.55rem, 3vw, 2.6rem);
@@ -368,9 +396,20 @@ details ul { padding-left: 1.2em; }
 }
 @media (max-width: 700px) {
   .masthead h1 { font-size: clamp(2.55rem, 10.4vw, 4.55rem); }
-  .cover-story, .featured-grid, .article-layout, .story-listen li { grid-template-columns: 1fr; }
+  .cover-story, .home-grid, .article-layout, .story-listen li { grid-template-columns: 1fr; }
+  .home-grid { row-gap: 1.5rem; }
+  .home-card {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+    gap: .8rem;
+  }
+  .home-card .teaser-copy { margin-top: 0; }
+  .home-card .teaser-copy h3 { font-size: 1.2rem; }
+  .home-card .teaser-copy p { font-size: .9rem; line-height: 1.35; }
+  .home-atmosphere .home-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .5rem; }
+  .home-atmosphere figcaption { font-size: .75rem; overflow-wrap: anywhere; }
+  .artist-index { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .cover-copy h2 { font-size: clamp(2.35rem, 8.5vw, 3.8rem); }
-  .feature-teaser:nth-child(2) { margin-top: 0; }
   .article-aside { padding: 1rem 0 0; border-left: 0; border-top: 1px solid var(--line); }
   .article-layout { gap: .75rem; }
 }
@@ -425,20 +464,6 @@ details ul { padding-left: 1.2em; }
   text-wrap: balance;
 }
 .issue-contents h1 { margin-bottom: .6em; }
-.cover-copy h2 { font-size: clamp(2.4rem, 5vw, 4.35rem); }
-.feature-teaser > figure .photo-frame,
-.feature-teaser > figure.field-photo img {
-  aspect-ratio: 4 / 3;
-}
-.feature-teaser > figure .photo-frame img,
-.feature-teaser > figure.field-photo img {
-  height: 100%;
-  width: 100%;
-  object-fit: cover;
-}
-.home-listening {
-  padding-block: clamp(32px, 5vw, 68px);
-}
 .record-feature {
   display: grid;
   grid-template-columns: minmax(0, .9fr) minmax(0, 1fr);
@@ -483,10 +508,6 @@ details ul { padding-left: 1.2em; }
   .record-feature .documentary-photo { max-width: 100%; }
 }
 
-.photo-archive-entry {
-  margin: 1.15rem 0 0;
-  font-weight: 600;
-}
 .photograph-index {
   border-bottom: 1px solid var(--line);
   margin-top: 1.3rem;
@@ -532,7 +553,7 @@ details ul { padding-left: 1.2em; }
     </figure>
       <div><p class="story-label">On vinyl · Maestropolis Records</p>
         <h2>Maestropolis Various Artists Vol. 5</h2><p>The 2023 pressing spotted in Agora’s imports. Start with Aline Umber’s “Qu’un Jour Ca Dure”.</p>
-        <div class="record-actions"><a href="https://maestropolisrecords.bandcamp.com/album/maestropolis-various-artists-vol-5">▶ Listen on Bandcamp ↗</a> </div>
+        <div class="record-actions"><a href="https://maestropolisrecords.bandcamp.com/album/maestropolis-various-artists-vol-5">▶ Listen on Bandcamp ↗</a></div>
       </div></section>
       <section class="journey" id="journey"><h2>From LA Machine Funk to West Coast House</h2>
         <p class="journey-intro">A listening route through different Californian communities and their international connections. This is an editorial comparison, not a proven single line of descent. Start with the groove, then follow what artists and labels actually document.</p><div class="track-list"><article class="track-row" id="listen-low-rider">

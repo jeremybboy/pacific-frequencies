@@ -8,7 +8,7 @@ import re
 from shutil import copyfile
 from urllib.parse import urlsplit
 
-from editorial import editorial_photos, place_local_photos, render_article, render_contents, render_front, story_url
+from editorial import article_photos, place_local_photos, render_article, render_contents, render_front, story_url
 from field_photos import load_field_photos, render_gallery, render_photo, render_reference_stories, render_tags
 from validate_content import ROOT, load, validate
 
@@ -175,18 +175,16 @@ def render_photo_archive(photos):
     </div>'''
 
 
-def featured_record(release, sources, image, home=False):
+def featured_record(release, sources, image):
     if not release:
         return ""
     source = sources[release["source"]]
     title = escape(release["title"])
-    heading = "h3" if home else "h2"
-    extra = link("listen.html", "Explore the listening room ↗") if home else ""
     return f'''<section class="record-feature" id="featured-record">
       {image(release["photo"], documentary=True)}
       <div><p class="story-label">On vinyl · {escape(source["publisher"])}</p>
-        <{heading}>{title}</{heading}><p>{escape(release["note"])}</p>
-        <div class="record-actions">{source_link(source, "▶ Listen on Bandcamp ↗")} {extra}</div>
+        <h2>{title}</h2><p>{escape(release["note"])}</p>
+        <div class="record-actions">{source_link(source, "▶ Listen on Bandcamp ↗")}</div>
       </div></section>'''
 
 
@@ -229,6 +227,10 @@ def render_listen(data, entities, sources, media, image, opening_story):
 def render_page(title, body, css, font_license, page_name, private, script="", home_url="index.html"):
     choices = ((home_url, "Home"), ("listen.html", "Listen"), ("listen.html#watch", "Watch"), ("photos.html", "Photos"),
                ("reading-room.html", "Reading Room"), ("archive.html", "Archive"))
+    if page_name == "index.html":
+        choices = (("#shops", "Shops"), ("#events", "Events"), ("#artists", "Artists")) + tuple(
+            (url, label) for url, label in choices if label not in {"Home", "Watch"}
+        )
     nav = "".join(
         f'<a href="{escape(url, quote=True)}"{" aria-current=page" if url == page_name else ""}>{label}</a>'
         for url, label in choices if not (page_name == "index.html" and url == home_url)
@@ -297,19 +299,15 @@ def build(output, field_photos=False):
         path = output if name == "index.html" else output.with_name(name)
         path.write_text(render_page(title, body, css, font_license, name, field_photos, script, output.name), encoding="utf-8")
 
-    album = data["journey"].get("featured_release")
-    home = render_front(stories, sections, local_photos, image)
-    home += '<p class="photo-archive-entry">' + link("photos.html", "Explore the photo archive ↗") + "</p>"
-    home += '<section class="home-listening" aria-labelledby="home-listening"><h2 id="home-listening">Listening Room</h2>'
-    home += featured_record(album, sources, image, home=True) + '</section>'
+    home = render_front(data["homepage"], stories, local_photos, image)
     legacy = {section_id: f"archive.html#{section_id}" for section_id in sections}
     legacy.update({entry_id: f"archive.html#{entry_id}" for entry_id in entities})
-    legacy.update({"archive":"archive.html#archive","visual-library":"archive.html#visual-library",
+    legacy.update({"home-listening":"listen.html","archive":"archive.html#archive","visual-library":"archive.html#visual-library",
                    "reading-room":"reading-room.html","journey":"listen.html#journey","watch":"listen.html#watch"})
     legacy.update({"story-" + story["id"]: story_url(story) for story in stories})
     legacy.update({"media-" + key: ("listen.html" if item["display"] == "video" else "archive.html") + "#media-" + key
                    for key, item in media.items()})
-    redirects = f'const routes={json.dumps(legacy)};const previous=location.hash.slice(1);if(Object.hasOwn(routes,previous))location.replace(routes[previous]);'
+    redirects = f'const routes={json.dumps(legacy)};const previous=location.hash.slice(1);if(!document.getElementById(previous)&&Object.hasOwn(routes,previous))location.replace(routes[previous]);'
     output.parent.mkdir(parents=True, exist_ok=True)
     assets = output.parent / "photos"
     assets.mkdir(exist_ok=True)
@@ -322,7 +320,7 @@ def build(output, field_photos=False):
     write("archive.html", "Archive", render_archive(data, entities, sources, media, remaining), (ROOT / "frontend/main.js").read_text())
     for position, story in enumerate(stories):
         next_story = stories[position + 1] if position + 1 < len(stories) else None
-        photographs = editorial_photos(story, "articles", local_photos, image)
+        photographs = article_photos(story, local_photos, image)
         if position == 0:
             photographs += "".join(render_photo(photo, editorial=True) for photo in remaining if photo["section"] == "hero")
         body = render_article(story, next_story, sections, entities, sources, photographs, output.name, image)

@@ -25,7 +25,7 @@ Visit <http://localhost:8000/> or open `site/index.html` directly. The build pla
 
 ## Local photo edition (private)
 
-If the owner-supplied `private/field-photos.json` and `private/photos/` assets are available, run `python scripts/build_site.py --with-field-photos` and open `private/preview/index.html` or serve `private/preview/` on loopback port 8001. This standalone edition embeds the selected photographs for offline review. An optional `private/editorial-photos.json` can place supplied photos in the cover, features, and articles. The public build copies the 47 original stills and one supplied YOON reference listed in `content/public-photos.json` into the [photo archive](site/photos.html). Keep the entire `private/` directory out of Git and public hosting until the owner approves rights and captions.
+If the owner-supplied `private/field-photos.json` and `private/photos/` assets are available, run `python scripts/build_site.py --with-field-photos` and open `private/preview/index.html` or serve `private/preview/` on loopback port 8001. This standalone edition embeds the selected photographs for offline review. An optional `private/editorial-photos.json` can place supplied photos in the cover, features, and articles. The public build copies the 49 original stills and two supplied references listed in `content/public-photos.json` into the [photo archive](site/photos.html). Keep the entire `private/` directory out of Git and public hosting until the owner approves rights and captions.
 
 ## Content map
 
