@@ -212,10 +212,6 @@ details ul { padding-left: 1.2em; }
 .magazine-header nav a { padding-block: 3px; }
 .magazine-header nav .story-action { color: var(--accent); text-decoration: underline; }
 .masthead {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(140px, 19ch);
-  align-items: end;
-  gap: 1rem 2rem;
   padding-block: clamp(26px, 5vw, 58px) clamp(18px, 3vw, 33px);
 }
 .masthead h1 {
@@ -224,13 +220,6 @@ details ul { padding-left: 1.2em; }
   line-height: .92;
   letter-spacing: -.035em;
   word-spacing: .035em;
-}
-.masthead p {
-  margin: 0;
-  padding-left: .9rem;
-  border-left: 2px solid var(--accent);
-  color: var(--muted);
-  line-height: 1.35;
 }
 .story-label {
   margin: 0 0 .65em;
@@ -289,7 +278,21 @@ details ul { padding-left: 1.2em; }
   gap: clamp(17px, 3vw, 42px);
   align-items: start;
 }
-.home-grid-shops { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.home-shop-grid, .home-grid-venues {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(17px, 3vw, 42px);
+}
+.home-event-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  gap: clamp(17px, 3vw, 42px);
+}
+.home-section > h2 > a, .home-event-grid h2 > a { color: var(--ink); text-decoration: none; }
+.home-section > h2 > a:is(:hover, :focus-visible), .home-event-grid h2 > a:is(:hover, :focus-visible) {
+  color: var(--accent);
+  text-decoration: underline;
+}
 .home-card > figure figcaption { display: none; }
 .home-card .photo-frame, .home-card > .field-photo img { aspect-ratio: 4 / 3; }
 .home-card .photo-frame { display: block; }
@@ -376,6 +379,7 @@ details ul { padding-left: 1.2em; }
   margin-top: clamp(24px, 4vw, 50px);
 }
 .article-prose { max-width: 64ch; font-size: clamp(1.04rem, 1.65vw, 1.2rem); line-height: 1.68; }
+.article-prose > h2 { margin-top: 1.65em; }
 .article-prose > figure { margin: 1.2rem 0 1.65rem; }
 .article-prose sup { font-size: .72em; line-height: 0; }
 .article-aside { padding-left: 1.3rem; border-left: 1px solid var(--line); overflow-wrap: anywhere; }
@@ -391,13 +395,13 @@ details ul { padding-left: 1.2em; }
 }
 .article-sources ol { padding-left: 1.4rem; margin-top: .5em; }
 
-@media (max-width: 960px) {
-  .masthead { grid-template-columns: 1fr; gap: .75rem; }
-  .masthead p { max-width: 42ch; }
+@media (max-width: 900px) {
+  .home-event-grid { grid-template-columns: 1fr; }
 }
 @media (max-width: 700px) {
   .masthead h1 { font-size: clamp(2.55rem, 10.4vw, 4.55rem); }
-  .cover-story, .home-grid, .article-layout, .story-listen li { grid-template-columns: 1fr; }
+  .cover-story, .home-shop-grid, .home-grid, .article-layout, .story-listen li { grid-template-columns: 1fr; }
+  .home-shop-grid { gap: 0; }
   .home-grid { row-gap: 1.5rem; }
   .home-card {
     display: grid;
@@ -579,12 +583,68 @@ details ul { padding-left: 1.2em; }
 }
 .artist-note h4 { font-size: .875rem; }
 .entry .artist-note p { margin-block: .3rem 0; }
+
+.history-feature {
+  padding-block: 1.25rem;
+  margin-bottom: 1.6rem;
+  border-block: 1px solid var(--line);
+}
+.history-feature h2, .history-feature h3 {
+  max-width: 22ch;
+  font-size: clamp(1.5rem, 3.4vw, 2.65rem);
+  text-wrap: balance;
+}
+.history-feature .story-label { margin-bottom: .35rem; }
+.history-feature h2 + p, .history-feature h3 + p {
+  max-width: 56ch;
+  margin: .6rem 0 0;
+}
+.history-with-photo {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, .65fr);
+  align-items: center;
+  gap: clamp(18px, 4vw, 50px);
+}
+.history-with-photo > figure { max-width: 20rem; }
+.artist-features, .production-notes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0 clamp(12px, 3vw, 36px);
+  margin: 0 0 1.5rem;
+  padding: 0;
+  list-style: none;
+}
+.artist-features li, .production-notes li { padding-block: .65rem; border-top: 1px solid var(--line); }
+.artist-features a { font-weight: 600; }
+.artist-features p { margin: .2rem 0 0; color: var(--muted); }
+.home-artist-index[open] summary { margin-bottom: .65rem; }
+.production-notes { margin-top: .85rem; }
+.production-notes p { margin-block: .5rem 0; }
+.subject-collection > h1 { margin-bottom: .55em; }
+.subject-collection .entry { scroll-margin-top: 15px; }
+.collection-opening { margin-block: 1.25rem 2rem; }
+.collection-opening ul { margin-block: .6rem 0; }
+.collection-group + .collection-group { margin-top: 2.4rem; }
+.collection-group h2 { margin-bottom: .55em; }
+.related-stories {
+  display: block;
+  margin-top: 1.25rem;
+  padding-block: .8rem;
+  border-top: 1px solid var(--line);
+}
+.related-stories h2 { font-size: .875rem; }
+.related-stories ul { display: flex; flex-wrap: wrap; gap: .25rem 1rem; list-style: none; margin: .45rem 0 0; padding: 0; }
+
+@media (max-width: 700px) {
+  .artist-features, .production-notes, .history-with-photo { grid-template-columns: 1fr; }
+  .history-with-photo > figure { max-width: min(100%, 15rem); }
+}
 </style>
 </head>
 <body>
  <a class="skip" href="#main">Skip to content</a>
  <header class="magazine-header" id="top"><div class="mast">
-  <div class="masthead masthead-compact"><a href="index.html">Pacific Frequencies</a></div><nav aria-label="Editorial sections"><a href="editors-letter.html" class=story-action>About</a><a href="index.html#shops">Shops</a><a href="index.html#events">Events</a><a href="index.html#artists">Artists</a><a href="archive.html">Archive</a></nav>
+  <div class="masthead masthead-compact"><a href="index.html">Pacific Frequencies</a></div><nav aria-label="Editorial sections"><a href="editors-letter.html" class=story-action>About</a><a href="artists.html">Artists</a><a href="vinyl-shops.html">Vinyl Shops</a><a href="synth-shops.html">Synth Shops</a><a href="collectives.html">Collectives</a><a href="venues.html">Venues</a><a href="listen.html">West Coast DNA</a><a href="archive.html">Archive</a></nav>
  </div></header>
  <main id="main">
     <article class="editorial-article" id="story-how-melt-builds-a-room">
@@ -592,23 +652,23 @@ details ul { padding-left: 1.2em; }
         <a href="index.html#featured" class="article-return">← In this edition</a>
         <p class="story-label">Scenes · Field story · Harold Al Souk</p>
         <h1>MELT before the first record</h1>
-        <p class="article-deck">Start with the room before the crowd arrives. The work of building the party is part of what I like about MELT.</p>
+        <p class="article-deck">Start with the room before the crowd arrives. The work of building the party is part of what I like about MELT.</p><nav class="related-stories" aria-label="Related stories"><h2>Related stories</h2><ul><li><a href="story-la-warehouse-desert-history.html">From LA warehouses to desert parties</a></li><li><a href="story-sunday-under-the-bridge.html">Sunday, Under the Bridge</a></li></ul></nav>
       </header><div class="article-photographs"><figure class="documentary-photo" data-photo-number="12" data-caption-basis="supplied_context">
       <div class="photo-frame"><img src="photos/warehouse-load-in.webp" alt="Equipment cases and trusses inside a brick warehouse."
         width="1300" height="975" loading="lazy" referrerpolicy="no-referrer" onerror="this.hidden=true"></div>
-      <figcaption>MELT organizers preparing the warehouse venue before the event, with sound and lighting equipment being assembled.<small class="photo-tags"><a href="archive.html#melt">MELT</a></small></figcaption>
+      <figcaption>MELT organizers preparing the warehouse venue before the event, with sound and lighting equipment being assembled.<small class="photo-tags"><a href="collectives.html#melt">MELT</a></small></figcaption>
     </figure></div>
       <div class="article-layout">
         <div class="article-prose"><p>My photograph catches the room before the party. There are cases, trusses and lighting equipment where people will later dance. Looking at the setup helped me see an organizer’s choices in the room itself, from where the sound goes to how close everyone gathers. <sup><a href="#story-how-melt-builds-a-room-source-1" aria-label="Source 1: MELT collective">1</a></sup></p><p>Warehouse parties have a longer history here. Resident Advisor traces early LA warehouse raves back to the end of the 1980s, and LA Weekly documents later crews looking for alternatives to conventional nightlife. California generally bars licensed alcohol sales from 2 to 6 a.m. That’s one piece of the context for a city where crews have long built rooms around their own ideas about music and sound. <sup><a href="#story-how-melt-builds-a-room-source-2" aria-label="Source 2: Clubbing in Los Angeles">2</a>, <a href="#story-how-melt-builds-a-room-source-3" aria-label="Source 3: What is the Los Angeles warehouse scene?">3</a>, <a href="#story-how-melt-builds-a-room-source-4" aria-label="Source 4: California ABC: hours of alcohol sales">4</a></sup></p><p>MELT billed Satoshi Tomiie and Ricardo Roessel for its October 11, 2025 warehouse event. My Channel One Dub Siren photo comes from a different gathering associated with MELT and Agora. That setup is one place I’ve encountered Jamaican dub sound-system culture in the LA scene. <sup><a href="#story-how-melt-builds-a-room-source-5" aria-label="Source 5: MELT: Satoshi Tomiie and Ricardo Roessel">5</a></sup></p><figure class="documentary-photo" data-photo-number="75" data-caption-basis="supplied_context">
       <div class="photo-frame"><img src="photos/sound-system-selector.webp" alt="A selector beside a turntable and stacked audio hardware."
         width="975" height="1300" loading="lazy" referrerpolicy="no-referrer" onerror="this.hidden=true"></div>
-      <figcaption>Channel One Dub Siren at MELT / Agora Warehouse: reggae and dub sound-system culture, a point of interest in Harold Al Souk’s exploration of the LA scene.<small class="photo-tags">Channel One Dub Siren · <a href="archive.html#melt">MELT</a></small></figcaption>
+      <figcaption>Channel One Dub Siren at MELT / Agora Warehouse: reggae and dub sound-system culture, a point of interest in Harold Al Souk’s exploration of the LA scene.<small class="photo-tags">Channel One Dub Siren · <a href="collectives.html#melt">MELT</a></small></figcaption>
     </figure><p>Certified Groovers has billed vinyl-only nights, and In Between has brought selectors such as Call Super and Yu Su onto an LA bill. At Sunday Sessions the record fair sits beside the party. That’s the next room I want to take you into. <sup><a href="#story-how-melt-builds-a-room-source-6" aria-label="Source 6: Certified Groovers: IAN, YUM &amp; GIL, vinyl only">6</a>, <a href="#story-how-melt-builds-a-room-source-7" aria-label="Source 7: In Between: Call Super &amp; Yu Su">7</a></sup></p><p class="next-story"><span class="story-label">Next story</span> <a href="story-sunday-under-the-bridge.html">Sunday, Under the Bridge</a></p></div>
         <aside class="article-aside" aria-label="Sources and related material">
           <h2>Read, listen and watch</h2>
           <ul><li><span class="story-label">Read</span> <a href="https://ra.co/features/1647">Clubbing in Los Angeles</a></li><li><span class="story-label">Read</span> <a href="https://ra.co/events/2253556">MELT: Satoshi Tomiie and Ricardo Roessel</a></li><li><span class="story-label">Visit</span> <a href="https://ra.co/events/2399671">Certified Groovers: IAN, YUM &amp; GIL, vinyl only</a></li><li><span class="story-label">Visit</span> <a href="https://ra.co/events/2330213">In Between: Call Super &amp; Yu Su</a></li></ul>
-          <h2>Related in the archive</h2>
-          <ul><li><a href="archive.html#melt">MELT</a></li><li><a href="archive.html#agora">Agora Records</a></li><li><a href="archive.html#satoshi-tomiie">Satoshi Tomiie</a></li><li><a href="archive.html#sunday-sessions">Sunday Sessions LA</a></li><li><a href="archive.html#la-warehouse-parties">LA warehouse parties</a></li><li><a href="archive.html#under-the-bridge">Under the Bridge</a></li></ul>
+          <h2>People and places</h2>
+          <ul><li><a href="collectives.html#melt">MELT</a></li><li><a href="vinyl-shops.html#agora">Agora Records</a></li><li><a href="artists.html#satoshi-tomiie">Satoshi Tomiie</a></li><li><a href="collectives.html#sunday-sessions">Sunday Sessions LA</a></li><li><a href="archive.html#la-warehouse-parties">LA warehouse parties</a></li><li><a href="venues.html#under-the-bridge">Under the Bridge</a></li></ul>
         </aside>
       </div>
       <div class="article-sources">

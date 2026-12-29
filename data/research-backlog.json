@@ -531,9 +531,10 @@
   {
     "name": "Desert Hearts",
     "category": "Event collectives and festivals",
-    "status": "candidate",
-    "note": "Original brief; not a factual assertion.",
-    "id": "lead-073"
+    "status": "partially_researched",
+    "note": "The 2012 origin and connection to earlier desert parties are documented in the Desert Hearts entry. Later editions remain outside this account.",
+    "id": "lead-073",
+    "entity_id": "desert-hearts"
   },
   {
     "name": "Pure Filth",

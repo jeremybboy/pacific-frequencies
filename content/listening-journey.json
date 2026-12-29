@@ -4,8 +4,25 @@
   "intro": "A listening route through different Californian communities and their international connections. This is an editorial comparison, not a proven single line of descent. Start with the groove, then follow what artists and labels actually document.",
   "comparison": {
     "title": "Compare house scenes",
-    "intro": "Listen for swing, repetition and space across these records. Each selection is a starting point in a much wider scene.",
+    "intro": "Start with LA and San Diego, then listen for swing, repetition and space across the other records. Each selection is one example from a wider scene.",
     "rows": [
+      {
+        "place": "Los Angeles / San Diego",
+        "style": "Dub-influenced deep house and tech house",
+        "cue": "Listen for the space around the bass. Hipp-E is on both picks, as part of H-Foundation and as HANK’s remixer.",
+        "records": [
+          {
+            "artist": "H-Foundation",
+            "title": "Hear Dis Sound",
+            "source": "h-foundation-hear-dis-sound"
+          },
+          {
+            "artist": "HANK",
+            "title": "Anakin’s Curse (Hipp-E Remix)",
+            "source": "hank-anakins-curse-hipp-e"
+          }
+        ]
+      },
       {
         "place": "New York / New Jersey",
         "style": "US garage, soulful house and deep house",
@@ -85,26 +102,26 @@
             "source": "housey-doingz-gobstopper"
           }
         ]
-      },
-      {
-        "place": "Los Angeles / San Diego",
-        "style": "Dub-influenced deep house and tech house",
-        "cue": "Listen for the space around the bass. Hipp-E is on both picks, as part of H-Foundation and as HANK’s remixer.",
-        "records": [
-          {
-            "artist": "H-Foundation",
-            "title": "Hear Dis Sound",
-            "source": "h-foundation-hear-dis-sound"
-          },
-          {
-            "artist": "HANK",
-            "title": "Anakin’s Curse (Hipp-E Remix)",
-            "source": "hank-anakins-curse-hipp-e"
-          }
-        ]
       }
     ]
   },
+  "production_notes": [
+    {
+      "title": "Swing and bass",
+      "text": "Play HANK’s “Anakin’s Curse,” then Hipp-E’s remix. Follow the hi-hats and bass through each version and notice which parts give the beat its swing.",
+      "sources": ["hank-ep", "hank-anakins-curse-hipp-e"]
+    },
+    {
+      "title": "Space and delay",
+      "text": "On “Glendale Dub,” follow the sounds that hang around the beat. Compare how the chord echoes take up space in Basic Channel’s “Quadrant Dub.”",
+      "sources": ["glendale", "basic-channel-quadrant-dub"]
+    },
+    {
+      "title": "Drum-machine programming",
+      "text": "Start with the Egyptian Lover’s “Egypt, Egypt.” Listen to how the 808 kick and claps leave space for the bass and the voice.",
+      "sources": ["egypt-egypt-bandcamp"]
+    }
+  ],
   "featured_release": {"title":"Maestropolis Various Artists Vol. 5","note":"The 2023 pressing spotted in Agora’s imports. Start with Aline Umber’s “Qu’un Jour Ca Dure”.","source":"maestropolis-vol-5","photo":"maestropolis-volume-five"},
   "steps": [
     {"id":"low-rider","lens":"Funk in motion","note":"Hear how a recurring rhythmic idea can make a track feel like cruising. The band traces its origin to a jam."},

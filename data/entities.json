@@ -122,9 +122,12 @@
       "egyptian-track",
       "egyptian-story",
       "egyptian-lecture",
-      "egyptian-lecture-video"
+      "egyptian-lecture-video",
+      "egyptian-anthology"
     ],
-    "links": [],
+    "links": [
+      "egyptian-anthology"
+    ],
     "media": [],
     "status": "source_checked",
     "last_verified": "2026-12-29",
@@ -1133,11 +1136,13 @@
       "doc-powertools",
       "doc-innate",
       "doc-musictech",
-      "doc-martin-bandcamp"
+      "doc-martin-bandcamp",
+      "doc-martin-1997"
     ],
     "links": [
       "doc-powertools",
-      "doc-musictech"
+      "doc-musictech",
+      "doc-martin-1997"
     ],
     "media": [],
     "status": "source_checked",
@@ -1498,9 +1503,14 @@
       "ra-la-clubbing",
       "warehouse-history",
       "rave-flyers",
-      "rave-photography"
+      "rave-photography",
+      "abc-sale-hours",
+      "ra-video",
+      "doc-martin-1997"
     ],
-    "links": [],
+    "links": [
+      "ra-film"
+    ],
     "media": [],
     "status": "source_checked",
     "last_verified": "2026-12-29"
@@ -2192,5 +2202,91 @@
     "media": [],
     "status": "source_checked",
     "last_verified": "2026-12-29"
+  },
+  {
+    "id": "uncle-jamms-army",
+    "name": "Uncle Jamm’s Army",
+    "type": "collective",
+    "section": "scenes",
+    "region": "Los Angeles",
+    "era": "1980s",
+    "summary": "Rodger Clayton’s mobile DJ crew organized large LA dances, including parties at the Sports Arena. The Egyptian Lover’s work with the crew is part of the city’s electro history.",
+    "aliases": [],
+    "sources": [
+      "uncle-jamms-clayton",
+      "egyptian-anthology"
+    ],
+    "links": [
+      "uncle-jamms-clayton"
+    ],
+    "media": [],
+    "status": "source_checked",
+    "last_verified": "2026-12-29"
+  },
+  {
+    "id": "moontribe",
+    "name": "Moontribe",
+    "type": "collective",
+    "section": "scenes",
+    "region": "Los Angeles / Southern California desert",
+    "era": "Full Moon Gatherings from 1993",
+    "summary": "A Los Angeles collective that began hosting Full Moon Gatherings in the Southern California desert in 1993. Treavor Moontribe was a co-founder.",
+    "aliases": [],
+    "sources": [
+      "moontribe-ade",
+      "moontribe-collective"
+    ],
+    "links": [
+      "moontribe-collective",
+      "moontribe-ade"
+    ],
+    "media": [],
+    "status": "source_checked",
+    "last_verified": "2026-12-29"
+  },
+  {
+    "id": "desert-hearts",
+    "name": "Desert Hearts",
+    "type": "festival",
+    "section": "scenes",
+    "region": "San Diego origins / Mojave Desert debut",
+    "era": "First gathering in November 2012",
+    "summary": "The crew began throwing parties in North County San Diego. Its first Desert Hearts took place in the Mojave Desert. The founders’ account links their early desert experience to the circle around Moontribe and Moonshake.",
+    "aliases": [],
+    "sources": [
+      "desert-hearts-founders",
+      "desert-hearts-origins",
+      "lee-reynolds-desert-hearts"
+    ],
+    "links": [
+      "desert-hearts-founders",
+      "desert-hearts-origins"
+    ],
+    "media": [],
+    "status": "source_checked",
+    "last_verified": "2026-12-29"
+  },
+  {
+    "id": "lee-reynolds",
+    "name": "Lee Reynolds",
+    "type": "artist",
+    "section": "people",
+    "region": "Los Angeles and San Diego dance scenes",
+    "era": "Moontribe, Moonshake and Desert Hearts",
+    "summary": "Desert Hearts co-founder whose own artist biography names Moontribe and Moonshake as formative experiences in West Coast dance music.",
+    "aliases": [],
+    "sources": [
+      "lee-reynolds-desert-hearts",
+      "desert-hearts-founders",
+      "desert-hearts-origins"
+    ],
+    "links": [],
+    "media": [],
+    "status": "source_checked",
+    "last_verified": "2026-12-29",
+    "profile": {
+      "source": "lee-reynolds-desert-hearts",
+      "platform": "Desert Hearts"
+    }
   }
 ]

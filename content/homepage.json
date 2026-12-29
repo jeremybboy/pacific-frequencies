@@ -27,8 +27,7 @@
       "story": "how-melt-builds-a-room",
       "category": "Organizer",
       "related": [
-        "melt",
-        "la-warehouse-parties"
+        "melt"
       ]
     },
     {
@@ -51,6 +50,25 @@
       "related": [
         "adam-rose"
       ]
+    }
+  ],
+  "shop_stories": {
+    "vinyl-shops": ["at-the-agora-bins"],
+    "synth-shops": ["the-drum-machine-in-the-room"]
+  },
+  "event_history": "la-warehouse-desert-history",
+  "featured_artists": [
+    {
+      "entity": "adam-rose",
+      "note": "The Deep Steppe interview and Glendale Dub"
+    },
+    {
+      "entity": "lubelski",
+      "note": "An Artist.log conversation and Mungo Sound Machine"
+    },
+    {
+      "entity": "hank",
+      "note": "The People Passing By EP on Kopa Records"
     }
   ],
   "atmosphere": ["gathering-by-the-beach", "coast-at-dusk", "luke-under-bridge-80"],
