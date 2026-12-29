@@ -763,5 +763,14 @@
     "kind": "primary interview / radio",
     "last_verified": "2026-12-28",
     "verification": "Publisher page or indexed source text reviewed through web research on 2026-12-28; online playback, image permissions and availability from the local browser not verified."
+  },
+  {
+    "id": "maestropolis-vol-5",
+    "title": "Maestropolis Various Artists Vol. 5",
+    "publisher": "Maestropolis Records",
+    "url": "https://maestropolisrecords.bandcamp.com/album/maestropolis-various-artists-vol-5",
+    "kind": "label catalog",
+    "last_verified": "2026-12-28",
+    "verification": "Publisher page confirms the 2023 vinyl and digital release and identifies Lucas Moinet as the sleeve artist."
   }
 ]

@@ -37,3 +37,9 @@ The prototype passes local structural and browser interaction gates; publication
 - Chrome verified both editions at 320, 390, 768 and 1440 CSS pixels. All visible and lazy-loaded photographs decoded, and the cover, feature and article photographs kept their natural proportions. The local build rendered all 52 supplied references once.
 - The cover link, contents, citation targets, related stories, archive search and Reading Room worked locally. Public articles opened with JavaScript disabled. The article media lists use publisher links, with playback outside this review.
 - Fourteen of the 18 article reference URLs returned HTTP 200 to a HEAD request. The four that rejected that request were found through the publisher page or search index.
+
+## Documentary photo and navigation draft
+
+- A clean staging build matched the local site directory byte for byte. Five metadata-stripped WebPs are the only approved-candidate photos in the public artifact. No original media or private preview files are present in it.
+- Chrome verified the homepage, photographed Maestropolis release, archive tags, search, Reading Room, story pages and old article links at 320, 390, 768 and 1440 CSS pixels in both editions. Article navigation works without JavaScript.
+- The Maestropolis label page identifies the pictured vinyl release and provides its playback and official artwork. Playback was outside the automated checks.

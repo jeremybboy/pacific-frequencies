@@ -1,6 +1,7 @@
 import copy,sys,unittest,tempfile
 from pathlib import Path
 from html.parser import HTMLParser
+from urllib.parse import urlsplit
 ROOT=Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT/'scripts'))
 from validate_content import load,validate
 from build_site import build
@@ -34,12 +35,40 @@ class TestArchive(unittest.TestCase):
   self.assertTrue(any('unknown source' in error for error in errors))
  def test_html(self):
   with tempfile.TemporaryDirectory() as t:
-   p=Path(t)/'index.html';build(p);html=p.read_text();page=Page();page.feed(html)
-   self.assertEqual(len(page.ids),len(set(page.ids)));self.assertEqual(page.h1,1);self.assertTrue(all(m.get('alt') for m in page.img));self.assertTrue(all(h[1:] in page.ids for h in page.hrefs if h.startswith('#')));self.assertIn('Future Music',html);self.assertIn('Perfect Circuit',html);self.assertIn('id="reading-room"',html);self.assertIn('https://torturetheartist.net/2026/08/30/interview-adam-rose/',html);self.assertNotIn('src="https://www.youtube',html)
+   root=Path(t)
+   build(root/'index.html')
+   html={path.name:path.read_text() for path in root.glob('*.html')}
+   pages={}
+   for name,body in html.items():
+    page=Page()
+    page.feed(body)
+    pages[name]=page
+    self.assertEqual(len(page.ids),len(set(page.ids)),name)
+    self.assertEqual(page.h1,1,name)
+    self.assertTrue(all(image.get('alt') for image in page.img),name)
+    self.assertNotIn('src="https://www.youtube',body)
+    self.assertNotIn('src="https://upload.wikimedia.org/wikipedia/commons/e/e8/Syd',body)
+   for name,page in pages.items():
+    for url in page.hrefs:
+     route=urlsplit(url)
+     if not route.scheme:
+      target=route.path or name
+      self.assertIn(target,pages,(name,url))
+      if route.fragment:
+       self.assertIn(route.fragment,pages[target].ids,(name,url))
+    for image in page.img:
+     path=urlsplit(image['src'])
+     if not path.scheme:
+      self.assertTrue((root/path.path).is_file(),image['src'])
+   self.assertIn('archive.html',pages['index.html'].hrefs)
+   self.assertIn('listen.html',pages['index.html'].hrefs)
+   self.assertNotIn('reading-room',pages['index.html'].ids)
+   self.assertNotIn('filters',pages['index.html'].ids)
+   self.assertIn('Future Music',html['archive.html'])
+   self.assertIn('Perfect Circuit',html['archive.html'])
+   self.assertIn('https://torturetheartist.net/2026/08/30/interview-adam-rose/',html['reading-room.html'])
+   self.assertIn('photos/maestropolis-volume-five.webp',html['listen.html'])
+   self.assertIn('https://maestropolisrecords.bandcamp.com/album/maestropolis-various-artists-vol-5',html['listen.html'])
    for story in load()['stories']:
-    self.assertIn(f'story-{story["id"]}',page.ids)
-    self.assertIn(f'#story-{story["id"]}',page.hrefs)
-   self.assertLess(page.ids.index('cover'),page.ids.index('featured'))
-   self.assertLess(page.ids.index('featured'),page.ids.index('issue-contents'))
-   self.assertLess(page.ids.index('issue-contents'),page.ids.index('journey'))
+    self.assertIn(f'story-{story["id"]}',pages[f'story-{story["id"]}.html'].ids)
 if __name__=='__main__':unittest.main()

@@ -55,13 +55,28 @@ def validate(data):
    sid=item.get('source_id');check(sid in ss,f'Reading room: unknown source {sid}')
    check(sid not in seen_reading,f'Reading room: duplicate source {sid}');seen_reading.add(sid)
    check(item.get('format') in {'Read','Watch','Listen','Explore'} and bool(item.get('why')) and bool(item.get('label')),f'Reading room: incomplete annotation {sid}')
+ photos=index(data['public_photos'],'public photos')
+ photo_files=set()
+ for photo_id,photo in photos.items():
+  filename=photo.get('file','')
+  size=photo.get('dimensions',[])
+  check(bool(re.fullmatch(r'[a-z0-9-]+\.webp',filename)) and filename not in photo_files and (ROOT/'frontend/public-photos'/filename).is_file(),f'{photo_id}: invalid public photo file')
+  photo_files.add(filename)
+  check(len(size)==2 and all(isinstance(value,int) and value>0 for value in size) and all(photo.get(k) for k in ('title','caption','alt')),f'{photo_id}: incomplete public photo metadata')
+  for tag in photo.get('tags',[]):
+   check(bool(tag.get('label')) and ('entity' not in tag or tag['entity'] in es),f'{photo_id}: invalid photo tag')
+ release=data['journey'].get('featured_release',{})
+ if release:
+  check(all(release.get(k) for k in ('title','note')) and release.get('source') in ss and release.get('photo') in photos,'Invalid featured vinyl release')
  stories=index(data['stories'],'stories')
- check(bool(stories),'At least one cover story required')
+ check(bool(stories) and bool(data['stories'][0].get('image')),'A photograph is required for the cover story')
  for story_id,story in stories.items():
   check(story.get('section') in sec and all(story.get(k) for k in ('title','intro','kind','body','related','links')),f'{story_id}: incomplete editorial story')
-  photo=ms.get(story.get('image'),{})
-  dimensions=photo.get('dimensions',[])
-  check(photo.get('display')=='remote_image' and len(dimensions)==2 and all(isinstance(size,int) and size>0 for size in dimensions),f'{story_id}: editorial image must be a credited public photo with dimensions')
+  primary=[story['image']] if story.get('image') else []
+  for image_id in primary+story.get('article_images',[]):
+   photo=ms.get(image_id,{})
+   dimensions=photo.get('dimensions',[])
+   check(image_id in photos or (photo.get('display')=='remote_image' and len(dimensions)==2 and all(isinstance(size,int) and size>0 for size in dimensions)),f'{story_id}: editorial image must be a credited public photo with dimensions')
   for paragraph in story.get('body',[]):
    paragraph_sources=paragraph.get('sources',[])
    check(bool(paragraph.get('text') and paragraph_sources) and all(source in ss for source in paragraph_sources),f'{story_id}: incomplete paragraph or unknown source')
@@ -73,7 +88,7 @@ def validate(data):
  for row in leads.values():check(row['status'] in {'candidate','partially_researched'} and ('entity_id' not in row or row['entity_id'] in es),f'Invalid backlog row {row["id"]}')
  return errors
 
-def load():return {**{n:read(f'data/{n}.json') for n in ('entities','sources','relationships','media')},'sections':read('content/sections.json'),'journey':read('content/listening-journey.json'),'reading_room':read('content/reading-room.json'),'stories':read('content/stories.json'),'backlog':read('data/research-backlog.json')}
+def load():return {**{n:read(f'data/{n}.json') for n in ('entities','sources','relationships','media')},'sections':read('content/sections.json'),'journey':read('content/listening-journey.json'),'reading_room':read('content/reading-room.json'),'stories':read('content/stories.json'),'public_photos':read('content/public-photos.json'),'backlog':read('data/research-backlog.json')}
 if __name__=='__main__':
  d=load();errors=validate(d)
  if errors:raise SystemExit('\n'.join(errors))
