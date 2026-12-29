@@ -412,6 +412,7 @@
 .artist-features li, .production-notes li { padding-block: .65rem; border-top: 1px solid var(--line); }
 .artist-features a { font-weight: 600; }
 .artist-features p { margin: .2rem 0 0; color: var(--muted); }
+.home-artist-index[open] summary { margin-bottom: .65rem; }
 .production-notes { margin-top: .85rem; }
 .production-notes p { margin-block: .5rem 0; }
 .subject-collection > h1 { margin-bottom: .55em; }

@@ -30,12 +30,12 @@ def main():
         item["display"] == "video" for item in json.loads((ROOT / "data/media.json").read_text())
     )
     destinations = {
+        "Artists": "artists",
         "Vinyl Shops": "vinyl-shops",
         "Synth Shops": "synth-shops",
         "Collectives": "collectives",
         "Venues": "venues",
         "West Coast DNA": "listen",
-        "Artists": "artists",
     }
     with sync_playwright() as playwright:
         options = {"args": ["--no-sandbox"]}
@@ -56,6 +56,7 @@ def main():
             assert 0 <= box["y"] and box["y"] + box["height"] <= height
             assert box["y"] < cover.bounding_box()["y"]
             assert page.locator(".masthead").inner_text() == "Pacific Frequencies"
+            assert page.locator("#featured > section").first.get_attribute("id") == "artists"
             for photo in page.locator("main img").all():
                 photo.scroll_into_view_if_needed()
                 assert photo.evaluate("async image => { await image.decode(); return image.naturalWidth > 0; }")
@@ -78,7 +79,12 @@ def main():
                 assert page.locator(f"#{section} .home-card h3").all_text_contents() == [
                     card["title"] for card in homepage[section]
                 ]
-            assert page.locator("#artists .artist-name").all_text_contents() == [artist["name"] for artist in homepage["artists"]]
+            roster = page.locator(".home-artist-index")
+            assert roster.get_attribute("open") is None
+            roster.get_by_text("All artists", exact=True).click()
+            assert page.locator("#artists .artist-name:visible").all_text_contents() == [
+                artist["name"] for artist in homepage["artists"]
+            ]
             artist_links = page.locator("#artists .artist-profile-link")
             expected = [sources[entities[artist["entity"]]["profile"]["source"]]["url"] for artist in homepage["artists"]]
             assert artist_links.evaluate_all("(links) => links.map(link => link.getAttribute('href'))") == expected

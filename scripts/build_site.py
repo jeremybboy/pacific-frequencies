@@ -378,12 +378,12 @@ def render_listen(data, entities, sources, media, image, opening_story):
 def render_page(title, body, css, font_license, page_name, private, script="", home_url="index.html"):
     choices = (
         (EDITORS_LETTER_PAGE, "About"),
+        ("artists.html", "Artists"),
         ("vinyl-shops.html", "Vinyl Shops"),
         ("synth-shops.html", "Synth Shops"),
         ("collectives.html", "Collectives"),
         ("venues.html", "Venues"),
         ("listen.html", "West Coast DNA"),
-        ("artists.html", "Artists"),
         ("archive.html", "Archive"),
     )
     nav = "".join(

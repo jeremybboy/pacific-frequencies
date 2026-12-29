@@ -166,6 +166,11 @@ def render_front(homepage, stories, entities, sources, local_photos, image):
       </div>
     </section>
     <div id="featured">
+      <section class="home-section" id="artists">
+        <h2><a href="artists.html">Artists</a></h2>
+        {artist_features}
+        <details class="home-artist-index"><summary>All artists</summary>{artists}</details>
+      </section>
       <div class="home-shop-grid" id="shops">
         <section class="home-section" id="vinyl-shops">
           <h2><a href="vinyl-shops.html">Vinyl Shops</a></h2>{vinyl_shops}
@@ -193,11 +198,6 @@ def render_front(homepage, stories, entities, sources, local_photos, image):
         <h2><a href="listen.html">West Coast DNA</a></h2>
         <p>Compare West Coast house with French Touch, German dub techno and other scenes.</p>
         <a class="story-action" href="listen.html#compare-scenes">Compare house scenes ↗</a>
-      </section>
-      <section class="home-section" id="artists">
-        <h2>Artists</h2>
-        {artist_features}
-        {artists}
       </section>
     </div>"""
 
