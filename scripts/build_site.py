@@ -34,8 +34,14 @@ def notes_md(path):
     return "".join(parts)
 
 
-def render_image(photo, documentary=False, eager=False):
-    classes = ' class="documentary-photo"' if documentary else ''
+def render_image(photo, documentary=False, eager=False, full_link=False):
+    attributes = ['class="documentary-photo"'] if documentary else []
+    if "photo_number" in photo:
+        attributes.append(f'data-photo-number="{photo["photo_number"]}"')
+        attributes.append(f'data-caption-basis="{escape(photo["caption_basis"], quote=True)}"')
+    if photo.get("date"):
+        attributes.append(f'data-capture-date="{escape(photo["date"], quote=True)}"')
+    classes = " " + " ".join(attributes) if attributes else ""
     loading = "eager" if eager else "lazy"
     width, height = photo["dimensions"]
     if "file" in photo:
@@ -47,12 +53,14 @@ def render_image(photo, documentary=False, eager=False):
         attribution = f'{escape(photo["creator"])} · {link(photo["license_url"], photo["rights"])} · {source_link(photo["source"], "Source")}'
         fallback = f'<div class="photo-fallback">{source_link(photo["source"], "View original photograph ↗")}</div>'
     credit = f' <span class="photo-credit">{attribution}</span>' if attribution else ""
+    image_markup = f'''<img src="{escape(url, quote=True)}" alt="{escape(photo["alt"], quote=True)}"
+        width="{width}" height="{height}" loading="{loading}" referrerpolicy="no-referrer" onerror="this.hidden=true">'''
+    if full_link:
+        image_markup = f'<a class="full-photograph" href="{escape(url, quote=True)}">{image_markup}</a>'
     return f'''<figure{classes}>
-      <div class="photo-frame">{fallback}<img src="{escape(url, quote=True)}" alt="{escape(photo["alt"], quote=True)}"
-        width="{width}" height="{height}" loading="{loading}" referrerpolicy="no-referrer" onerror="this.hidden=true"></div>
+      <div class="photo-frame">{fallback}{image_markup}</div>
       <figcaption>{escape(photo["caption"])}{credit}{render_tags(photo.get("tags", []))}</figcaption>
     </figure>'''
-
 
 def media_view(item, sources):
     source = sources[item["source_id"]]
@@ -136,6 +144,34 @@ def render_reading_room(groups, sources):
     return "".join(out) + '</section>'
 
 
+def render_photo_archive(photos):
+    subjects = (
+        ("music", "Record bins and shops"),
+        ("scenes", "Parties and spaces"),
+        ("people", "Behind the decks"),
+        ("sound-lab", "Sound systems and instruments"),
+        ("culture", "City and coast"),
+        ("field-notes", "Field notes"),
+    )
+    groups = [(section, title, [photo for photo in photos if photo["section"] == section])
+              for section, title in subjects]
+    links = []
+    sections = []
+    for section, title, rows in groups:
+        if not rows:
+            continue
+        anchor = f"photos-{section}"
+        links.append(link("#"+anchor, title))
+        figures = "".join(render_image(photo, documentary=True, full_link=True) for photo in rows)
+        sections.append(f'''<section id="{anchor}" class="photograph-group">
+          <h2>{escape(title)}</h2><div class="photograph-grid">{figures}</div></section>''')
+    return f'''<div class="destination photo-archive">
+      <h1>Photo archive</h1>
+      <nav class="photograph-index" aria-label="Photo subjects">{"".join(links)}</nav>
+      {"".join(sections)}
+    </div>'''
+
+
 def featured_record(release, sources, image, home=False):
     if not release:
         return ""
@@ -184,7 +220,7 @@ def render_listen(data, entities, sources, media, image):
 
 
 def render_page(title, body, css, font_license, page_name, private, script="", home_url="index.html"):
-    choices = ((home_url, "Home"), ("listen.html", "Listen"), ("listen.html#watch", "Watch"), ("archive.html#field-notes", "Field Notes"),
+    choices = ((home_url, "Home"), ("listen.html", "Listen"), ("listen.html#watch", "Watch"), ("photos.html", "Photos"),
                ("reading-room.html", "Reading Room"), ("archive.html", "Archive"))
     nav = "".join(
         f'<a href="{escape(url, quote=True)}"{" aria-current=page" if url == page_name else ""}>{label}</a>'
@@ -256,6 +292,7 @@ def build(output, field_photos=False):
 
     album = data["journey"].get("featured_release")
     home = render_front(stories, sections, local_photos, image)
+    home += '<p class="photo-archive-entry">' + link("photos.html", "Explore the photo archive ↗") + "</p>"
     home += '<section class="home-listening" aria-labelledby="home-listening"><h2 id="home-listening">Listening Room</h2>'
     home += featured_record(album, sources, image, home=True) + '</section>'
     legacy = {section_id: f"archive.html#{section_id}" for section_id in sections}
@@ -272,6 +309,7 @@ def build(output, field_photos=False):
     for photo in public_photos.values():
         copyfile(ROOT / "frontend/public-photos" / photo["file"], assets / photo["file"])
     write("index.html", "", home, redirects)
+    write("photos.html", "Photo archive", render_photo_archive(data["public_photos"]))
     write("listen.html", "Listening Room", render_listen(data, entities, sources, media, image))
     write("reading-room.html", "Reading Room", render_reading_room(data["reading_room"], sources))
     write("archive.html", "Archive", render_archive(data, entities, sources, media, remaining), (ROOT / "frontend/main.js").read_text())

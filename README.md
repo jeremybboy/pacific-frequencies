@@ -21,17 +21,17 @@ python -m unittest discover -s tests
 python -m http.server 8000 --bind 127.0.0.1 --directory site
 ```
 
-Visit <http://localhost:8000/> or open `site/index.html` directly. The build places the Listening Room, Reading Room, Archive, article pages and public photographs beside the homepage. Publisher playback and externally hosted media require an internet connection. No login, service credentials or local database are needed.
+Visit <http://localhost:8000/> or open `site/index.html` directly. The build places the Listening Room, Reading Room, research archive, photo archive, articles and public photographs beside the homepage. Publisher playback and externally hosted media require an internet connection. No login, service credentials or local database are needed.
 
 ## Local photo edition (private)
 
-If the owner-supplied `private/field-photos.json` and `private/photos/` assets are available, run `python scripts/build_site.py --with-field-photos` and open `private/preview/index.html` or serve `private/preview/` on loopback port 8001. This standalone edition embeds the selected photographs for offline review. An optional `private/editorial-photos.json` can place supplied photos in the cover, features, and articles. The public build copies only the photographs listed in `content/public-photos.json`. Keep the entire `private/` directory out of Git and public hosting until the owner approves rights and captions.
+If the owner-supplied `private/field-photos.json` and `private/photos/` assets are available, run `python scripts/build_site.py --with-field-photos` and open `private/preview/index.html` or serve `private/preview/` on loopback port 8001. This standalone edition embeds the selected photographs for offline review. An optional `private/editorial-photos.json` can place supplied photos in the cover, features, and articles. The public build copies the 47 original stills listed in `content/public-photos.json` into the [photo archive](site/photos.html). Keep the entire `private/` directory out of Git and public hosting until the owner approves rights and captions.
 
 ## Content map
 
 - `data/entities.json`, `data/relationships.json`, `data/sources.json`, `data/media.json`: canonical evidence records.
 - `data/research-backlog.json`: every original intake lead, including unresolved names and extra instrument shops; not a factual directory.
-- `content/`: editorial stories and citations, section introductions, listening route and editable Markdown notes.
+- `content/`: stories, listening and reading routes, and the public photo manifest with captions and tags.
 - `frontend/`: responsive styles and progressive enhancement.
 - `scripts/`: validation, generation and optional external link diagnostics.
 - `site/`: generated deliverable; rebuild instead of manually editing.

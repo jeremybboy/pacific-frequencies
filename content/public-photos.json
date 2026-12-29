@@ -1,5 +1,147 @@
 [
   {
+    "id": "bridge-at-twilight",
+    "file": "bridge-at-twilight.webp",
+    "title": "Sunday Sessions LA at twilight",
+    "caption": "Under the Bridge, Sunday Sessions LA on December 27, 2026, with HANK, Luke, Krane and others on the lineup.",
+    "alt": "An outdoor crowd beneath illuminated bridge arches at twilight.",
+    "dimensions": [
+      975,
+      1300
+    ],
+    "section": "scenes",
+    "photo_number": 42,
+    "caption_basis": "supplied_context",
+    "tags": [
+      {
+        "label": "HANK",
+        "entity": "hank"
+      },
+      {
+        "label": "Luke"
+      },
+      {
+        "label": "Krane",
+        "entity": "krane"
+      },
+      {
+        "label": "Sunday Sessions LA",
+        "entity": "sunday-sessions"
+      }
+    ],
+    "date": "2026-12-27"
+  },
+  {
+    "id": "record-fair",
+    "file": "record-fair.webp",
+    "title": "Record digging at Under the Bridge",
+    "caption": "Visitors browsing records at the Agora pop-up during Under the Bridge; part of the same series as photographs 26, 27 and 29.",
+    "alt": "Visitors browsing vinyl records in a bright indoor space.",
+    "dimensions": [
+      1300,
+      975
+    ],
+    "section": "music",
+    "photo_number": 28,
+    "caption_basis": "supplied_context",
+    "tags": [
+      {
+        "label": "Agora Records",
+        "entity": "agora"
+      },
+      {
+        "label": "Under the Bridge"
+      }
+    ]
+  },
+  {
+    "id": "warehouse-load-in",
+    "file": "warehouse-load-in.webp",
+    "title": "MELT: building the warehouse",
+    "caption": "MELT organizers preparing the warehouse venue before the event, with sound and lighting equipment being assembled.",
+    "alt": "Equipment cases and trusses inside a brick warehouse.",
+    "dimensions": [
+      1300,
+      975
+    ],
+    "section": "scenes",
+    "photo_number": 12,
+    "caption_basis": "supplied_context",
+    "tags": [
+      {
+        "label": "MELT",
+        "entity": "melt"
+      }
+    ]
+  },
+  {
+    "id": "sound-system-selector",
+    "file": "sound-system-selector.webp",
+    "title": "Channel One Dub Siren",
+    "caption": "Channel One Dub Siren at MELT / Agora Warehouse: reggae and dub sound-system culture, a point of interest in Harold Al Souk’s exploration of the LA scene.",
+    "alt": "A selector beside a turntable and stacked audio hardware.",
+    "dimensions": [
+      975,
+      1300
+    ],
+    "section": "sound-lab",
+    "photo_number": 75,
+    "caption_basis": "supplied_context",
+    "tags": [
+      {
+        "label": "Channel One Dub Siren"
+      },
+      {
+        "label": "MELT",
+        "entity": "melt"
+      }
+    ]
+  },
+  {
+    "id": "palms-and-public-space",
+    "file": "palms-and-public-space.webp",
+    "title": "Mochakk at Venice Skatepark",
+    "caption": "The beachside setting of Mochakk’s free Tricks & Tracks event at Venice Skatepark in May 2025, attended by Harold Al Souk. Skateboarding and electronic music shared the same public space.",
+    "alt": "A sandy beach, palms and people gathered near Venice Skatepark.",
+    "dimensions": [
+      975,
+      1300
+    ],
+    "section": "culture",
+    "photo_number": 17,
+    "caption_basis": "supplied_context",
+    "tags": [
+      {
+        "label": "Mochakk"
+      },
+      {
+        "label": "Harold Al Souk"
+      },
+      {
+        "label": "Venice Skatepark"
+      }
+    ]
+  },
+  {
+    "id": "outdoor-decks",
+    "file": "outdoor-decks.webp",
+    "title": "DJ culture at a Downtown LA record fair",
+    "caption": "A Downtown Los Angeles vinyl fair featuring DJ sets, scratching and record digging.",
+    "alt": "A DJ using two turntables at an outdoor booth.",
+    "dimensions": [
+      975,
+      1300
+    ],
+    "section": "music",
+    "photo_number": 10,
+    "caption_basis": "supplied_context",
+    "tags": [
+      {
+        "label": "Downtown Los Angeles"
+      }
+    ]
+  },
+  {
     "id": "san-vicente-sunset",
     "file": "san-vicente-sunset.webp",
     "title": "Sunset from San Vicente",
@@ -9,7 +151,10 @@
       1700,
       1275
     ],
-    "tags": []
+    "tags": [],
+    "section": "culture",
+    "photo_number": 49,
+    "caption_basis": "supplied_context"
   },
   {
     "id": "agora-record-bins",
@@ -29,8 +174,18 @@
       {
         "label": "Maestropolis Records",
         "entity": "maestropolis-records"
+      },
+      {
+        "label": "Harold Al Souk"
+      },
+      {
+        "label": "Lucas Moinet",
+        "entity": "lucas-moinet"
       }
-    ]
+    ],
+    "section": "music",
+    "photo_number": 13,
+    "caption_basis": "supplied_context"
   },
   {
     "id": "maestropolis-volume-five",
@@ -50,8 +205,19 @@
       {
         "label": "Maestropolis Records",
         "entity": "maestropolis-records"
+      },
+      {
+        "label": "Lucas Moinet",
+        "entity": "lucas-moinet"
+      },
+      {
+        "label": "Jeremy Groove",
+        "entity": "jeremy-groove"
       }
-    ]
+    ],
+    "section": "music",
+    "photo_number": 14,
+    "caption_basis": "supplied_context"
   },
   {
     "id": "future-music-effects",
@@ -68,7 +234,10 @@
         "label": "Future Music",
         "entity": "future-music"
       }
-    ]
+    ],
+    "section": "sound-lab",
+    "photo_number": 21,
+    "caption_basis": "supplied_context"
   },
   {
     "id": "namm-modular",
@@ -83,6 +252,671 @@
     "tags": [
       {
         "label": "NAMM Show"
+      }
+    ],
+    "section": "sound-lab",
+    "photo_number": 57,
+    "caption_basis": "supplied_context"
+  },
+  {
+    "id": "golden-light-in-the-room",
+    "file": "golden-light-in-the-room.webp",
+    "title": "Golden light around the decks",
+    "caption": "A mirror ball hangs above the crowd near the DJ booth.",
+    "alt": "A mirror ball hangs above the crowd near the DJ booth.",
+    "dimensions": [
+      900,
+      1350
+    ],
+    "section": "scenes",
+    "photo_number": 1,
+    "caption_basis": "visual_description",
+    "tags": []
+  },
+  {
+    "id": "shonky-under-bridge",
+    "file": "shonky-under-bridge.webp",
+    "title": "Shonky at Under the Bridge",
+    "caption": "A sunset party welcoming Shonky from France, with Lubelski on warm-up duties. Harold Al Souk recalls the atmosphere as especially memorable.",
+    "alt": "A daytime dancefloor beneath the bridge.",
+    "dimensions": [
+      731,
+      1300
+    ],
+    "section": "scenes",
+    "photo_number": 2,
+    "caption_basis": "supplied_context",
+    "tags": [
+      {
+        "label": "Shonky"
+      },
+      {
+        "label": "Lubelski",
+        "entity": "lubelski"
+      }
+    ]
+  },
+  {
+    "id": "sunday-sessions-bridge-night",
+    "file": "sunday-sessions-bridge-night.webp",
+    "title": "Sunday Sessions LA under the bridge",
+    "caption": "Sunday Sessions LA at Under the Bridge, with HANK, Luke, Krane and others on the lineup, December 27, 2026.",
+    "alt": "Red-lit crowd and stage.",
+    "dimensions": [
+      731,
+      1300
+    ],
+    "section": "scenes",
+    "photo_number": 4,
+    "caption_basis": "supplied_context",
+    "tags": [
+      {
+        "label": "HANK",
+        "entity": "hank"
+      },
+      {
+        "label": "Luke"
+      },
+      {
+        "label": "Krane",
+        "entity": "krane"
+      },
+      {
+        "label": "Sunday Sessions LA",
+        "entity": "sunday-sessions"
+      }
+    ],
+    "date": "2026-12-27"
+  },
+  {
+    "id": "paper-sleeves",
+    "file": "paper-sleeves.webp",
+    "title": "An inherited record collection",
+    "caption": "Harold Al Souk’s great-aunt’s vinyl collection, consisting mainly of older rock records. A personal entry point into record collecting.",
+    "alt": "A case of well-worn record sleeves with handwritten notes.",
+    "dimensions": [
+      975,
+      1300
+    ],
+    "section": "music",
+    "photo_number": 7,
+    "caption_basis": "supplied_context",
+    "tags": []
+  },
+  {
+    "id": "mountains-meet-sea",
+    "file": "mountains-meet-sea.webp",
+    "title": "Looking north from Palisades Park",
+    "caption": "The Pacific coast viewed from Palisades Park in Santa Monica, looking toward the mountains and the shoreline.",
+    "alt": "Beach and coastal mountains viewed from above in clear daylight.",
+    "dimensions": [
+      1300,
+      975
+    ],
+    "section": "culture",
+    "photo_number": 9,
+    "caption_basis": "supplied_context",
+    "tags": []
+  },
+  {
+    "id": "dtla-vinyl-fair-stalls",
+    "file": "dtla-vinyl-fair-stalls.webp",
+    "title": "Digging at the record fair",
+    "caption": "Record stalls at the same Downtown LA vinyl fair, alongside DJ sets and scratching demonstrations.",
+    "alt": "People browsing crates of vinyl records under a covered market stall.",
+    "dimensions": [
+      975,
+      1300
+    ],
+    "section": "music",
+    "photo_number": 11,
+    "caption_basis": "supplied_context",
+    "tags": []
+  },
+  {
+    "id": "sunset-over-the-sand",
+    "file": "sunset-over-the-sand.webp",
+    "title": "Sunset over the sand",
+    "caption": "The sun drops toward the horizon beyond the beach.",
+    "alt": "The sun drops toward the horizon beyond the beach.",
+    "dimensions": [
+      1012,
+      1350
+    ],
+    "section": "culture",
+    "photo_number": 16,
+    "caption_basis": "visual_description",
+    "tags": []
+  },
+  {
+    "id": "rotary-controls",
+    "file": "rotary-controls.webp",
+    "title": "Rotary mixing at Thatcher’s",
+    "caption": "A classic hi-fi rotary mixer at Thatcher’s Wine in Brentwood. The exact mixer make and model remain unconfirmed.",
+    "alt": "A dark rotary mixer with round meters and knobs next to a turntable.",
+    "dimensions": [
+      975,
+      1300
+    ],
+    "section": "sound-lab",
+    "photo_number": 20,
+    "caption_basis": "supplied_context",
+    "tags": [
+      {
+        "label": "Thatcher’s Wine",
+        "entity": "thatchers-wine"
+      }
+    ]
+  },
+  {
+    "id": "highland-park-record-shop",
+    "file": "highland-park-record-shop.webp",
+    "title": "Record digging in Highland Park",
+    "caption": "A vinyl shop in Highland Park, Los Angeles. The exact shop name has not yet been confirmed.",
+    "alt": "Wooden bins of vinyl and records displayed on the walls of a shop.",
+    "dimensions": [
+      975,
+      1300
+    ],
+    "section": "music",
+    "photo_number": 22,
+    "caption_basis": "supplied_context",
+    "tags": []
+  },
+  {
+    "id": "agora-under-bridge-26",
+    "file": "agora-under-bridge-26.webp",
+    "title": "Agora’s pop-up at Under the Bridge",
+    "caption": "Luke of Agora Records selling vinyl at an Under the Bridge event. The specific party and date are not yet confirmed.",
+    "alt": "Two people beside record crates and a turntable at a pop-up stall.",
+    "dimensions": [
+      1300,
+      975
+    ],
+    "section": "music",
+    "photo_number": 26,
+    "caption_basis": "supplied_context",
+    "tags": [
+      {
+        "label": "Agora Records",
+        "entity": "agora"
+      },
+      {
+        "label": "Luke"
+      },
+      {
+        "label": "Under the Bridge"
+      }
+    ]
+  },
+  {
+    "id": "agora-under-bridge-27",
+    "file": "agora-under-bridge-27.webp",
+    "title": "Luke behind the record table",
+    "caption": "Luke at the Agora Records pop-up during Under the Bridge, with a turntable and records on display.",
+    "alt": "A person standing behind a turntable and vinyl records at a pop-up stall.",
+    "dimensions": [
+      975,
+      1300
+    ],
+    "section": "music",
+    "photo_number": 27,
+    "caption_basis": "supplied_context",
+    "tags": [
+      {
+        "label": "Agora Records",
+        "entity": "agora"
+      },
+      {
+        "label": "Luke"
+      },
+      {
+        "label": "Under the Bridge"
+      }
+    ]
+  },
+  {
+    "id": "agora-under-bridge-29",
+    "file": "agora-under-bridge-29.webp",
+    "title": "Records and community",
+    "caption": "Another view of Agora Records selling vinyl during Under the Bridge. The specific event date remains unconfirmed.",
+    "alt": "Record shoppers beside crates and turntables in a bright room.",
+    "dimensions": [
+      975,
+      1300
+    ],
+    "section": "music",
+    "photo_number": 29,
+    "caption_basis": "supplied_context",
+    "tags": [
+      {
+        "label": "Agora Records",
+        "entity": "agora"
+      },
+      {
+        "label": "Under the Bridge"
+      }
+    ]
+  },
+  {
+    "id": "dtla-record-fair-2026-30",
+    "file": "dtla-record-fair-2026-30.webp",
+    "title": "Downtown LA record fair, 2026",
+    "caption": "A Downtown Los Angeles vinyl fair in 2026, with independent sellers and collectors browsing together.",
+    "alt": "A large indoor hall with record vendors and people browsing.",
+    "dimensions": [
+      1300,
+      975
+    ],
+    "section": "music",
+    "photo_number": 30,
+    "caption_basis": "supplied_context",
+    "tags": [],
+    "year": 2026
+  },
+  {
+    "id": "dtla-record-fair-2026-31",
+    "file": "dtla-record-fair-2026-31.webp",
+    "title": "The independent record market",
+    "caption": "Another view of the Downtown LA vinyl fair photographed in 2026.",
+    "alt": "Visitors inspecting crates of records beside vendors in a bright market hall.",
+    "dimensions": [
+      1300,
+      975
+    ],
+    "section": "music",
+    "photo_number": 31,
+    "caption_basis": "supplied_context",
+    "tags": [],
+    "year": 2026
+  },
+  {
+    "id": "listening-space",
+    "file": "listening-space.webp",
+    "title": "A vinyl café on Melrose",
+    "caption": "A record shop and café on Melrose, recalled by Harold Al Souk as Dialogue LA. The exact name and reported closure remain to be confirmed.",
+    "alt": "Records displayed against a brick wall in a wood-furnished listening space.",
+    "dimensions": [
+      975,
+      1300
+    ],
+    "section": "scenes",
+    "photo_number": 32,
+    "caption_basis": "supplied_context",
+    "tags": []
+  },
+  {
+    "id": "listening-architecture",
+    "file": "listening-architecture.webp",
+    "title": "Listening architecture on Melrose",
+    "caption": "The same Melrose vinyl shop and café, with dedicated loudspeakers and a listening area. Its exact name and current status remain unconfirmed.",
+    "alt": "A tall brick-and-wood interior with distinctive mounted loudspeakers.",
+    "dimensions": [
+      975,
+      1300
+    ],
+    "section": "scenes",
+    "photo_number": 33,
+    "caption_basis": "supplied_context",
+    "tags": []
+  },
+  {
+    "id": "quadraverb-front-panel",
+    "file": "quadraverb-front-panel.webp",
+    "title": "QuadraVerb front panel",
+    "caption": "The front controls of an Alesis QuadraVerb rack effects unit.",
+    "alt": "The front controls of an Alesis QuadraVerb rack effects unit.",
+    "dimensions": [
+      1012,
+      1350
+    ],
+    "section": "sound-lab",
+    "photo_number": 35,
+    "caption_basis": "visual_description",
+    "tags": []
+  },
+  {
+    "id": "hudl-hazy-capes-afterhours",
+    "file": "hudl-hazy-capes-afterhours.webp",
+    "title": "HUdL, Hazy Trip and Capes: after-hours",
+    "caption": "An afterparty featuring HUdL, Hazy Trip and Capes, recalled by Harold Al Souk as taking place in November or December 2026.",
+    "alt": "Crowd beneath large white fabric drapes.",
+    "dimensions": [
+      975,
+      1300
+    ],
+    "section": "scenes",
+    "photo_number": 36,
+    "caption_basis": "supplied_context",
+    "tags": [
+      {
+        "label": "HUdL"
+      },
+      {
+        "label": "Hazy Trip"
+      },
+      {
+        "label": "Capes"
+      }
+    ]
+  },
+  {
+    "id": "temporary-room",
+    "file": "temporary-room.webp",
+    "title": "A room transformed",
+    "caption": "White drapery suspended above a crowd creates a temporary interior.",
+    "alt": "Gathering beneath white fabric draped across the ceiling.",
+    "dimensions": [
+      975,
+      1300
+    ],
+    "section": "scenes",
+    "photo_number": 37,
+    "caption_basis": "visual_description",
+    "tags": []
+  },
+  {
+    "id": "silver-lake-speaker-installation",
+    "file": "silver-lake-speaker-installation.webp",
+    "title": "Sound systems in unexpected spaces",
+    "caption": "A sound-system installation inside a clothing store in Silver Lake. The store name has not yet been confirmed.",
+    "alt": "An open wooden audio cabinet containing electronics and cables.",
+    "dimensions": [
+      975,
+      1300
+    ],
+    "section": "sound-lab",
+    "photo_number": 40,
+    "caption_basis": "supplied_context",
+    "tags": []
+  },
+  {
+    "id": "speaker-cabinet",
+    "file": "speaker-cabinet.webp",
+    "title": "A loudspeaker in a Silver Lake clothing store",
+    "caption": "Another view of the same sound-system installation in a Silver Lake clothing store, showing the horn and driver within a wooden enclosure.",
+    "alt": "A wooden loudspeaker enclosure with a visible horn and large driver.",
+    "dimensions": [
+      975,
+      1300
+    ],
+    "section": "sound-lab",
+    "photo_number": 41,
+    "caption_basis": "supplied_context",
+    "tags": []
+  },
+  {
+    "id": "red-keyboard-controls",
+    "file": "red-keyboard-controls.webp",
+    "title": "Red keyboard controls",
+    "caption": "A close view of switches and displays on a red keyboard.",
+    "alt": "A close view of switches and displays on a red keyboard.",
+    "dimensions": [
+      1012,
+      1350
+    ],
+    "section": "sound-lab",
+    "photo_number": 43,
+    "caption_basis": "visual_description",
+    "tags": []
+  },
+  {
+    "id": "magenta-room",
+    "file": "magenta-room.webp",
+    "title": "DIY gathering at the Hangar",
+    "caption": "A small DIY party at the Hangar at Venice Airport, as described by Harold Al Souk.",
+    "alt": "A purple-lit gathering in an industrial interior.",
+    "dimensions": [
+      975,
+      1300
+    ],
+    "section": "scenes",
+    "photo_number": 46,
+    "caption_basis": "supplied_context",
+    "tags": []
+  },
+  {
+    "id": "thatchers-sound-system",
+    "file": "thatchers-sound-system.webp",
+    "title": "Thatcher’s Wine: a listening system in Brentwood",
+    "caption": "The audiophile setup at Thatcher’s Wine in Brentwood. Harold Al Souk helps with the sound-system and mixer setup, connecting his engineering practice with local listening culture.",
+    "alt": "Two turntables, a mixer with illuminated controls and wooden audio furniture.",
+    "dimensions": [
+      975,
+      1300
+    ],
+    "section": "sound-lab",
+    "photo_number": 50,
+    "caption_basis": "supplied_context",
+    "tags": [
+      {
+        "label": "Thatcher’s Wine",
+        "entity": "thatchers-wine"
+      },
+      {
+        "label": "Harold Al Souk"
+      }
+    ]
+  },
+  {
+    "id": "prophet-studio-visit",
+    "file": "prophet-studio-visit.webp",
+    "title": "Exploring a Prophet synthesizer",
+    "caption": "Harold Al Souk testing a Prophet synthesizer at a friend’s home. The exact model has not yet been confirmed.",
+    "alt": "A musician seated at a keyboard synthesizer in a home studio.",
+    "dimensions": [
+      975,
+      1300
+    ],
+    "section": "field-notes",
+    "photo_number": 51,
+    "caption_basis": "supplied_context",
+    "tags": [
+      {
+        "label": "Harold Al Souk"
+      }
+    ]
+  },
+  {
+    "id": "circular-light-in-the-studio",
+    "file": "circular-light-in-the-studio.webp",
+    "title": "Under the circular light",
+    "caption": "A circular ceiling light glows above an audio setup.",
+    "alt": "A circular ceiling light glows above an audio setup.",
+    "dimensions": [
+      1012,
+      1350
+    ],
+    "section": "sound-lab",
+    "photo_number": 58,
+    "caption_basis": "visual_description",
+    "tags": []
+  },
+  {
+    "id": "instruments-on-the-table",
+    "file": "instruments-on-the-table.webp",
+    "title": "Instruments on the table",
+    "caption": "Electronic instruments and their controls laid out on a table.",
+    "alt": "Electronic instruments and their controls laid out on a table.",
+    "dimensions": [
+      1012,
+      1350
+    ],
+    "section": "sound-lab",
+    "photo_number": 59,
+    "caption_basis": "visual_description",
+    "tags": []
+  },
+  {
+    "id": "blue-light-over-the-crowd",
+    "file": "blue-light-over-the-crowd.webp",
+    "title": "Blue light over the crowd",
+    "caption": "Blue spotlights sweep over an audience facing the stage.",
+    "alt": "Blue spotlights sweep over an audience facing the stage.",
+    "dimensions": [
+      1012,
+      1350
+    ],
+    "section": "scenes",
+    "photo_number": 62,
+    "caption_basis": "visual_description",
+    "tags": []
+  },
+  {
+    "id": "coastal-road",
+    "file": "coastal-road.webp",
+    "title": "Pacific Coast Highway",
+    "caption": "The Pacific Ocean seen along Pacific Coast Highway, a personal field observation of California’s coastal landscape.",
+    "alt": "Sunlight reflecting off the ocean next to the coastal highway.",
+    "dimensions": [
+      1300,
+      975
+    ],
+    "section": "culture",
+    "photo_number": 64,
+    "caption_basis": "supplied_context",
+    "tags": []
+  },
+  {
+    "id": "warm-room",
+    "file": "warm-room.webp",
+    "title": "Kapote at We Are on Air",
+    "caption": "Kapote radio show at We Are on Air, outdoors on Sunset Boulevard.",
+    "alt": "A DJ booth beneath warm globe lights.",
+    "dimensions": [
+      975,
+      1300
+    ],
+    "section": "people",
+    "photo_number": 70,
+    "caption_basis": "supplied_context",
+    "tags": [
+      {
+        "label": "Kapote"
+      }
+    ]
+  },
+  {
+    "id": "sound-system-details",
+    "file": "sound-system-details.webp",
+    "title": "Channel One: sound-system details",
+    "caption": "Another view of the Channel One Dub Siren event at MELT / Agora Warehouse.",
+    "alt": "Audio equipment in a blue and green-lit brick interior.",
+    "dimensions": [
+      975,
+      1300
+    ],
+    "section": "sound-lab",
+    "photo_number": 77,
+    "caption_basis": "supplied_context",
+    "tags": [
+      {
+        "label": "Channel One Dub Siren"
+      },
+      {
+        "label": "MELT",
+        "entity": "melt"
+      }
+    ]
+  },
+  {
+    "id": "luke-under-bridge-78",
+    "file": "luke-under-bridge-78.webp",
+    "title": "Luke at Under the Bridge",
+    "caption": "Luke playing at Under the Bridge. The specific party and date are not recalled.",
+    "alt": "A red-lit stage beneath a bridge.",
+    "dimensions": [
+      975,
+      1300
+    ],
+    "section": "scenes",
+    "photo_number": 78,
+    "caption_basis": "supplied_context",
+    "tags": [
+      {
+        "label": "Luke"
+      }
+    ]
+  },
+  {
+    "id": "bridge-after-dark",
+    "file": "bridge-after-dark.webp",
+    "title": "Under the Bridge",
+    "caption": "Luke playing at Under the Bridge; the specific party and date are not recalled.",
+    "alt": "Silhouettes in a red-lit gathering beneath a bridge.",
+    "dimensions": [
+      1275,
+      1700
+    ],
+    "section": "scenes",
+    "photo_number": 79,
+    "caption_basis": "supplied_context",
+    "tags": [
+      {
+        "label": "Luke"
+      },
+      {
+        "label": "Under the Bridge"
+      }
+    ]
+  },
+  {
+    "id": "luke-under-bridge-80",
+    "file": "luke-under-bridge-80.webp",
+    "title": "Under the Bridge: dancefloor",
+    "caption": "The dancefloor during Luke’s set at Under the Bridge; the specific party and date are unconfirmed.",
+    "alt": "A crowd facing a red-lit stage beneath bridge arches.",
+    "dimensions": [
+      975,
+      1300
+    ],
+    "section": "scenes",
+    "photo_number": 80,
+    "caption_basis": "supplied_context",
+    "tags": [
+      {
+        "label": "Luke"
+      }
+    ]
+  },
+  {
+    "id": "luke-under-bridge-81",
+    "file": "luke-under-bridge-81.webp",
+    "title": "Under the Bridge: the booth",
+    "caption": "A booth-side view from Luke’s appearance at Under the Bridge; the specific party and date are unconfirmed.",
+    "alt": "A DJ booth and lighting trusses at night.",
+    "dimensions": [
+      975,
+      1300
+    ],
+    "section": "people",
+    "photo_number": 81,
+    "caption_basis": "supplied_context",
+    "tags": [
+      {
+        "label": "Luke"
+      }
+    ]
+  },
+  {
+    "id": "wearabouts-justjoe",
+    "file": "wearabouts-justjoe.webp",
+    "title": "Wearabouts LA at Bar Franca",
+    "caption": "JustJoe at Wearabouts LA, Bar Franca. Harold Al Souk also played at the party and identifies himself behind JustJoe in this photograph.",
+    "alt": "Black-and-white photograph of a DJ booth beneath disco balls.",
+    "dimensions": [
+      1040,
+      1300
+    ],
+    "section": "field-notes",
+    "photo_number": 85,
+    "caption_basis": "supplied_context",
+    "tags": [
+      {
+        "label": "JustJoe"
+      },
+      {
+        "label": "Harold Al Souk"
       }
     ]
   }

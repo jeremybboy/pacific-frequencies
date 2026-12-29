@@ -462,12 +462,45 @@ details ul { padding-left: 1.2em; }
   .record-feature, .track-row { grid-template-columns: 1fr; }
   .record-feature .documentary-photo { max-width: 100%; }
 }
+
+.photo-archive-entry {
+  margin: 1.15rem 0 0;
+  font-weight: 600;
+}
+.photograph-index {
+  border-bottom: 1px solid var(--line);
+  margin-top: 1.3rem;
+  padding-bottom: 1.15rem;
+}
+.photograph-group {
+  margin-block: clamp(1.8rem, 5vw, 4.5rem);
+  scroll-margin-top: 1rem;
+}
+.photograph-group h2 { margin-bottom: .7em; }
+.photograph-grid {
+  columns: 3;
+  column-gap: clamp(14px, 3vw, 34px);
+}
+.photograph-grid figure {
+  display: inline-block;
+  width: 100%;
+  margin-bottom: 1.25rem;
+  break-inside: avoid;
+}
+.full-photograph { display: block; min-width: 0; }
+.full-photograph:focus-visible { outline-offset: -3px; z-index: 2; }
+@media (max-width: 780px) {
+  .photograph-grid { columns: 2; }
+}
+@media (max-width: 420px) {
+  .photograph-grid { columns: 1; }
+}
 </style>
 </head>
 <body>
  <a class="skip" href="#main">Skip to content</a>
  <header class="magazine-header" id="top"><div class="mast">
-  <div class="masthead masthead-compact"><a href="index.html">Pacific Frequencies</a></div><nav aria-label="Editorial sections"><a href="index.html">Home</a><a href="listen.html">Listen</a><a href="listen.html#watch">Watch</a><a href="archive.html#field-notes">Field Notes</a><a href="reading-room.html">Reading Room</a><a href="archive.html">Archive</a></nav>
+  <div class="masthead masthead-compact"><a href="index.html">Pacific Frequencies</a></div><nav aria-label="Editorial sections"><a href="index.html">Home</a><a href="listen.html">Listen</a><a href="listen.html#watch">Watch</a><a href="photos.html">Photos</a><a href="reading-room.html">Reading Room</a><a href="archive.html">Archive</a></nav>
  </div></header>
  <main id="main">
     <article class="editorial-article" id="story-los-angeles-on-record">
@@ -476,10 +509,14 @@ details ul { padding-left: 1.2em; }
         <p class="story-label">Scenes · Reported feature</p>
         <h1>Los Angeles, on record</h1>
         <p class="article-deck">From the bins at Agora to the dance floor at Sunday Sessions, follow the records that give people a place to meet.</p>
-      </header><div class="article-photographs"><figure class="documentary-photo">
-      <div class="photo-frame"><img src="photos/agora-record-bins.webp" alt="Records in a shop bin labeled Local Labels."
+      </header><div class="article-photographs"><figure class="documentary-photo" data-photo-number="42" data-caption-basis="supplied_context" data-capture-date="2026-12-27">
+      <div class="photo-frame"><img src="photos/bridge-at-twilight.webp" alt="An outdoor crowd beneath illuminated bridge arches at twilight."
         width="975" height="1300" loading="lazy" referrerpolicy="no-referrer" onerror="this.hidden=true"></div>
-      <figcaption>The record bins at Agora Records, where Harold Al Souk came across releases from Paris label Maestropolis.<small class="photo-tags"><a href="archive.html#agora">Agora Records</a> · <a href="archive.html#maestropolis-records">Maestropolis Records</a></small></figcaption>
+      <figcaption>Under the Bridge, Sunday Sessions LA on December 27, 2026, with HANK, Luke, Krane and others on the lineup.<small class="photo-tags"><a href="archive.html#hank">HANK</a> · Luke · <a href="archive.html#krane">Krane</a> · <a href="archive.html#sunday-sessions">Sunday Sessions LA</a></small></figcaption>
+    </figure><figure class="documentary-photo" data-photo-number="12" data-caption-basis="supplied_context">
+      <div class="photo-frame"><img src="photos/warehouse-load-in.webp" alt="Equipment cases and trusses inside a brick warehouse."
+        width="1300" height="975" loading="lazy" referrerpolicy="no-referrer" onerror="this.hidden=true"></div>
+      <figcaption>MELT organizers preparing the warehouse venue before the event, with sound and lighting equipment being assembled.<small class="photo-tags"><a href="archive.html#melt">MELT</a></small></figcaption>
     </figure></div>
       <div class="article-layout">
         <div class="article-prose"><p>In Tanzform’s interview with Agora Records, the shop describes what goes into its bins: domestic arrivals, international imports and secondhand records chosen with care. The selection gives a visitor a way into a scene through the records its participants are bringing back into circulation. <sup><a href="#story-los-angeles-on-record-source-1" aria-label="Source 1: Tanz Talks 009: Agora">1</a></sup></p><p>Sunday Sessions brings the same physical format into a different setting. As the organizers tell Trommel, vinyl is central to a recurring Sunday gathering. The TROI documentary follows the collective and puts it in conversation with Agora and MELT. <sup><a href="#story-los-angeles-on-record-source-2" aria-label="Source 2: Sunday Sessions LA: vinyl-only Sunday party">2</a>, <a href="#story-los-angeles-on-record-source-3" aria-label="Source 3: Sunday Sessions LA: TROI documentary">3</a></sup></p><p>Deep Steppe offers a point of entry through listening. Its Glendale Dub release credits Krane, Miro and Adam Rose. Start there, then read Rose’s account of the punk, surf and psychedelic influences he brings to the music and of the community he wants to build around it. <sup><a href="#story-los-angeles-on-record-source-4" aria-label="Source 4: Glendale Dub (DS004)">4</a>, <a href="#story-los-angeles-on-record-source-5" aria-label="Source 5: Interview: Adam Rose">5</a></sup></p></div>

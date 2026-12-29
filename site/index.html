@@ -462,19 +462,52 @@ details ul { padding-left: 1.2em; }
   .record-feature, .track-row { grid-template-columns: 1fr; }
   .record-feature .documentary-photo { max-width: 100%; }
 }
+
+.photo-archive-entry {
+  margin: 1.15rem 0 0;
+  font-weight: 600;
+}
+.photograph-index {
+  border-bottom: 1px solid var(--line);
+  margin-top: 1.3rem;
+  padding-bottom: 1.15rem;
+}
+.photograph-group {
+  margin-block: clamp(1.8rem, 5vw, 4.5rem);
+  scroll-margin-top: 1rem;
+}
+.photograph-group h2 { margin-bottom: .7em; }
+.photograph-grid {
+  columns: 3;
+  column-gap: clamp(14px, 3vw, 34px);
+}
+.photograph-grid figure {
+  display: inline-block;
+  width: 100%;
+  margin-bottom: 1.25rem;
+  break-inside: avoid;
+}
+.full-photograph { display: block; min-width: 0; }
+.full-photograph:focus-visible { outline-offset: -3px; z-index: 2; }
+@media (max-width: 780px) {
+  .photograph-grid { columns: 2; }
+}
+@media (max-width: 420px) {
+  .photograph-grid { columns: 1; }
+}
 </style>
 </head>
 <body>
  <a class="skip" href="#main">Skip to content</a>
  <header class="magazine-header" id="top"><div class="mast">
-  <div class="masthead"><h1>Pacific Frequencies</h1><p>A French musician’s exploration of California’s electronic soul.</p></div><nav aria-label="Editorial sections"><a href="listen.html">Listen</a><a href="listen.html#watch">Watch</a><a href="archive.html#field-notes">Field Notes</a><a href="reading-room.html">Reading Room</a><a href="archive.html">Archive</a></nav>
+  <div class="masthead"><h1>Pacific Frequencies</h1><p>A French musician’s exploration of California’s electronic soul.</p></div><nav aria-label="Editorial sections"><a href="listen.html">Listen</a><a href="listen.html#watch">Watch</a><a href="photos.html">Photos</a><a href="reading-room.html">Reading Room</a><a href="archive.html">Archive</a></nav>
  </div></header>
  <main id="main">
     <section class="cover-story" id="cover">
-      <figure class="documentary-photo">
-      <div class="photo-frame"><img src="photos/san-vicente-sunset.webp" alt="An orange sunset over the ocean beyond a dark coastal bluff."
-        width="1700" height="1275" loading="eager" referrerpolicy="no-referrer" onerror="this.hidden=true"></div>
-      <figcaption>The Pacific at sunset from San Vicente in the Los Angeles coastal area.</figcaption>
+      <figure class="documentary-photo" data-photo-number="28" data-caption-basis="supplied_context">
+      <div class="photo-frame"><img src="photos/record-fair.webp" alt="Visitors browsing vinyl records in a bright indoor space."
+        width="1300" height="975" loading="eager" referrerpolicy="no-referrer" onerror="this.hidden=true"></div>
+      <figcaption>Visitors browsing records at the Agora pop-up during Under the Bridge; part of the same series as photographs 26, 27 and 29.<small class="photo-tags"><a href="archive.html#agora">Agora Records</a> · Under the Bridge</small></figcaption>
     </figure>
       <div class="cover-copy">
         <p class="story-label">Cover story · Scenes</p>
@@ -486,10 +519,10 @@ details ul { padding-left: 1.2em; }
       <h2>Featured stories</h2>
       <div class="featured-grid">
         <article class="feature-teaser">
-          <figure class="documentary-photo">
+          <figure class="documentary-photo" data-photo-number="13" data-caption-basis="supplied_context">
       <div class="photo-frame"><img src="photos/agora-record-bins.webp" alt="Records in a shop bin labeled Local Labels."
         width="975" height="1300" loading="lazy" referrerpolicy="no-referrer" onerror="this.hidden=true"></div>
-      <figcaption>The record bins at Agora Records, where Harold Al Souk came across releases from Paris label Maestropolis.<small class="photo-tags"><a href="archive.html#agora">Agora Records</a> · <a href="archive.html#maestropolis-records">Maestropolis Records</a></small></figcaption>
+      <figcaption>The record bins at Agora Records, where Harold Al Souk came across releases from Paris label Maestropolis.<small class="photo-tags"><a href="archive.html#agora">Agora Records</a> · <a href="archive.html#maestropolis-records">Maestropolis Records</a> · Harold Al Souk · <a href="archive.html#lucas-moinet">Lucas Moinet</a></small></figcaption>
     </figure>
           <div class="teaser-copy">
             <p class="story-label">Scenes</p>
@@ -497,7 +530,7 @@ details ul { padding-left: 1.2em; }
           </div>
         </article>
         <article class="feature-teaser">
-          <figure class="documentary-photo">
+          <figure class="documentary-photo" data-photo-number="21" data-caption-basis="supplied_context">
       <div class="photo-frame"><img src="photos/future-music-effects.webp" alt="Stacked rack-mounted audio processors with knobs and displays."
         width="1300" height="975" loading="lazy" referrerpolicy="no-referrer" onerror="this.hidden=true"></div>
       <figcaption>A rack of audio effects at Future Music in Highland Park.<small class="photo-tags"><a href="archive.html#future-music">Future Music</a></small></figcaption>
@@ -507,11 +540,11 @@ details ul { padding-left: 1.2em; }
             <h3><a href="story-the-drum-machine-in-the-room.html">The drum machine in the room</a></h3>
           </div>
         </article></div>
-    </section><section class="home-listening" aria-labelledby="home-listening"><h2 id="home-listening">Listening Room</h2><section class="record-feature" id="featured-record">
-      <figure class="documentary-photo">
+    </section><p class="photo-archive-entry"><a href="photos.html">Explore the photo archive ↗</a></p><section class="home-listening" aria-labelledby="home-listening"><h2 id="home-listening">Listening Room</h2><section class="record-feature" id="featured-record">
+      <figure class="documentary-photo" data-photo-number="14" data-caption-basis="supplied_context">
       <div class="photo-frame"><img src="photos/maestropolis-volume-five.webp" alt="A Maestropolis record sleeve in the New Arrivals / Imports bin."
         width="975" height="1300" loading="lazy" referrerpolicy="no-referrer" onerror="this.hidden=true"></div>
-      <figcaption>Maestropolis Various Artists Vol. 5 in the new arrivals at Agora Records.<small class="photo-tags"><a href="archive.html#agora">Agora Records</a> · <a href="archive.html#maestropolis-records">Maestropolis Records</a></small></figcaption>
+      <figcaption>Maestropolis Various Artists Vol. 5 in the new arrivals at Agora Records.<small class="photo-tags"><a href="archive.html#agora">Agora Records</a> · <a href="archive.html#maestropolis-records">Maestropolis Records</a> · <a href="archive.html#lucas-moinet">Lucas Moinet</a> · <a href="archive.html#jeremy-groove">Jeremy Groove</a></small></figcaption>
     </figure>
       <div><p class="story-label">On vinyl · Maestropolis Records</p>
         <h3>Maestropolis Various Artists Vol. 5</h3><p>The 2023 pressing spotted in Agora’s imports. Start with Aline Umber’s “Qu’un Jour Ca Dure”.</p>

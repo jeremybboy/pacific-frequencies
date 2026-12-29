@@ -462,12 +462,45 @@ details ul { padding-left: 1.2em; }
   .record-feature, .track-row { grid-template-columns: 1fr; }
   .record-feature .documentary-photo { max-width: 100%; }
 }
+
+.photo-archive-entry {
+  margin: 1.15rem 0 0;
+  font-weight: 600;
+}
+.photograph-index {
+  border-bottom: 1px solid var(--line);
+  margin-top: 1.3rem;
+  padding-bottom: 1.15rem;
+}
+.photograph-group {
+  margin-block: clamp(1.8rem, 5vw, 4.5rem);
+  scroll-margin-top: 1rem;
+}
+.photograph-group h2 { margin-bottom: .7em; }
+.photograph-grid {
+  columns: 3;
+  column-gap: clamp(14px, 3vw, 34px);
+}
+.photograph-grid figure {
+  display: inline-block;
+  width: 100%;
+  margin-bottom: 1.25rem;
+  break-inside: avoid;
+}
+.full-photograph { display: block; min-width: 0; }
+.full-photograph:focus-visible { outline-offset: -3px; z-index: 2; }
+@media (max-width: 780px) {
+  .photograph-grid { columns: 2; }
+}
+@media (max-width: 420px) {
+  .photograph-grid { columns: 1; }
+}
 </style>
 </head>
 <body>
  <a class="skip" href="#main">Skip to content</a>
  <header class="magazine-header" id="top"><div class="mast">
-  <div class="masthead masthead-compact"><a href="index.html">Pacific Frequencies</a></div><nav aria-label="Editorial sections"><a href="index.html">Home</a><a href="listen.html">Listen</a><a href="listen.html#watch">Watch</a><a href="archive.html#field-notes">Field Notes</a><a href="reading-room.html">Reading Room</a><a href="archive.html">Archive</a></nav>
+  <div class="masthead masthead-compact"><a href="index.html">Pacific Frequencies</a></div><nav aria-label="Editorial sections"><a href="index.html">Home</a><a href="listen.html">Listen</a><a href="listen.html#watch">Watch</a><a href="photos.html">Photos</a><a href="reading-room.html">Reading Room</a><a href="archive.html">Archive</a></nav>
  </div></header>
  <main id="main">
     <article class="editorial-article" id="story-the-drum-machine-in-the-room">
@@ -476,14 +509,10 @@ details ul { padding-left: 1.2em; }
         <p class="story-label">Sound Lab · Listening essay</p>
         <h1>The drum machine in the room</h1>
         <p class="article-deck">An Egyptian Lover warehouse soundcheck opens a route into LA machine funk, drum machines and the shops that keep hardware within reach.</p>
-      </header><div class="article-photographs"><figure class="documentary-photo">
+      </header><div class="article-photographs"><figure class="documentary-photo" data-photo-number="57" data-caption-basis="supplied_context">
       <div class="photo-frame"><img src="photos/namm-modular.webp" alt="Rows of modular synthesizer panels and patch points above a keyboard."
         width="1300" height="975" loading="lazy" referrerpolicy="no-referrer" onerror="this.hidden=true"></div>
       <figcaption>A modular synthesizer display at the NAMM Show in Anaheim.<small class="photo-tags">NAMM Show</small></figcaption>
-    </figure><figure class="documentary-photo">
-      <div class="photo-frame"><div class="photo-fallback"><a href="https://commons.wikimedia.org/wiki/File:Roland_TR-08.jpg">View original photograph ↗</a></div><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e5/Roland_TR-08.jpg/1280px-Roland_TR-08.jpg" alt="Photograph of a Roland TR-08 drum machine."
-        width="3629" height="2040" loading="lazy" referrerpolicy="no-referrer" onerror="this.hidden=true"></div>
-      <figcaption>A Roland TR-08, a modern remake of the TR-808, photographed in 2019. <span class="photo-credit">Davidblurton · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> · <a href="https://commons.wikimedia.org/wiki/File:Roland_TR-08.jpg">Source</a></span></figcaption>
     </figure></div>
       <div class="article-layout">
         <div class="article-prose"><p>The Egyptian Lover’s notes for “Everything She Wants” trace the idea to an LA warehouse soundcheck with Brian Ellis and David Zylberman. An 808 beat was already playing as they worked through the idea. The account is a useful way into the track: listen for what the drum pattern leaves open for the musicians around it. <sup><a href="#story-the-drum-machine-in-the-room-source-1" aria-label="Source 1: Everything She Wants (Instrumental) studio notes">1</a></sup></p><p>For a present-day route into the hardware, Perfect Circuit’s Burbank showroom offers a look at instruments and effects in one room. Future Music in Highland Park is another point of entry for used instruments and repairs. <sup><a href="#story-the-drum-machine-in-the-room-source-2" aria-label="Source 2: Burbank showroom">2</a>, <a href="#story-the-drum-machine-in-the-room-source-3" aria-label="Source 3: Guide to Shopping in Highland Park">3</a></sup></p><p>The photographed Roland TR-08 is a later remake of the TR-808. It is a reference for the instrument family, not a photograph of the machine at that soundcheck. The Egyptian Lover’s lecture gives the artist his own space to describe his approach to the instrument. <sup><a href="#story-the-drum-machine-in-the-room-source-4" aria-label="Source 4: Roland TR-08.jpg">4</a>, <a href="#story-the-drum-machine-in-the-room-source-5" aria-label="Source 5: Egyptian Lover: 2013 lecture">5</a></sup></p></div>
